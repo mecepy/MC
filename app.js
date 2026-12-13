@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MECEPY — Studio Komend Minecraft (Etap 5: Logika UI, Podglądy, i18n PL/EN/ES)
+   MECEPY — Studio Komend Minecraft (Logika UI, Lista tekstowa bez emotek, i18n)
    Plik: app.js
    Wymaga: mc-data.js, mc-engine.js
    ========================================================================== */
@@ -42,16 +42,20 @@
       cmdBlockBadge: 'Wymaga Command Blocka',
       noLore: 'Brak linii opisu. Kliknij „+ Dodaj linię opisu”.',
       noAttrs: 'Brak własnych atrybutów. Kliknij „+ Dodaj atrybut”.',
+      itemsCount: (shown, total) => `Pozycji: ${shown} / ${total}`,
+      noItemsFound: 'Brak pozycji na liście dla tej frazy.',
+      useCustomIdBtn: (id) => `Użyj jako własne ID: minecraft:${id}`,
+      customIdApplied: (id) => `Ustawiono własne ID: minecraft:${id}`,
       lineLabel: 'Linia',
       pageLabel: 'Strona',
       pageOf: (cur, tot) => `Strona ${cur} z ${tot}`,
       pagesShort: (n) => `${n} str.`,
       frontSide: 'Przód',
       backSide: 'Tył',
-      waxedBadge: '🔒 Woskowana',
-      unwaxedBadge: '✏️ Edytowalna',
-      glowingBadge: '✨ Świecąca',
-      clickReadyBadge: '🖱️ Klikalna',
+      waxedBadge: 'Woskowana',
+      unwaxedBadge: 'Edytowalna',
+      glowingBadge: 'Świecąca',
+      clickReadyBadge: 'Klikalna',
       unbreakableText: 'Niezniszczalny',
       whenInSlot: {
         mainhand: 'Gdy w głównej ręce:',
@@ -145,16 +149,20 @@
       cmdBlockBadge: 'Command Block required',
       noLore: 'No lore lines yet. Click "+ Add lore line".',
       noAttrs: 'No custom attributes yet. Click "+ Add attribute".',
+      itemsCount: (shown, total) => `Items: ${shown} / ${total}`,
+      noItemsFound: 'No matching items in the catalog.',
+      useCustomIdBtn: (id) => `Use custom ID: minecraft:${id}`,
+      customIdApplied: (id) => `Custom ID applied: minecraft:${id}`,
       lineLabel: 'Line',
       pageLabel: 'Page',
       pageOf: (cur, tot) => `Page ${cur} of ${tot}`,
       pagesShort: (n) => `${n} pg.`,
       frontSide: 'Front',
       backSide: 'Back',
-      waxedBadge: '🔒 Waxed',
-      unwaxedBadge: '✏️ Editable',
-      glowingBadge: '✨ Glowing',
-      clickReadyBadge: '🖱️ Clickable',
+      waxedBadge: 'Waxed',
+      unwaxedBadge: 'Editable',
+      glowingBadge: 'Glowing',
+      clickReadyBadge: 'Clickable',
       unbreakableText: 'Unbreakable',
       whenInSlot: {
         mainhand: 'When in Main Hand:',
@@ -248,16 +256,20 @@
       cmdBlockBadge: 'Requiere Bloque de Comandos',
       noLore: 'Sin líneas de Lore. Pulsa "+ Añadir línea".',
       noAttrs: 'Sin atributos personalizados. Pulsa "+ Añadir atributo".',
+      itemsCount: (shown, total) => `Objetos: ${shown} / ${total}`,
+      noItemsFound: 'No se encontraron objetos en la lista.',
+      useCustomIdBtn: (id) => `Usar ID personalizado: minecraft:${id}`,
+      customIdApplied: (id) => `ID aplicado: minecraft:${id}`,
       lineLabel: 'Línea',
       pageLabel: 'Página',
       pageOf: (cur, tot) => `Página ${cur} de ${tot}`,
       pagesShort: (n) => `${n} pág.`,
       frontSide: 'Frente',
       backSide: 'Dorso',
-      waxedBadge: '🔒 Encerado',
-      unwaxedBadge: '✏️ Editable',
-      glowingBadge: '✨ Brillante',
-      clickReadyBadge: '🖱️ Clicable',
+      waxedBadge: 'Encerado',
+      unwaxedBadge: 'Editable',
+      glowingBadge: 'Brillante',
+      clickReadyBadge: 'Clicable',
       unbreakableText: 'Irrompible',
       whenInSlot: {
         mainhand: 'En mano principal:',
@@ -334,7 +346,130 @@
   };
 
   /* ------------------------------------------------------------------------
-     2. STAN DOMYŚLNY APLIKACJI (gotowe, bogate przykłady na start)
+     2. WSTRZYKNIĘCIE STYLÓW CZYSTEJ LISTY PRZEDMIOTÓW (ZERO EMOTEK)
+     ------------------------------------------------------------------------ */
+  function injectItemListStyles() {
+    if (document.getElementById('mcgenCleanItemListCSS')) return;
+    const style = document.createElement('style');
+    style.id = 'mcgenCleanItemListCSS';
+    style.textContent = `
+      #itemInvGrid.mc-inv-grid {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)) !important;
+        gap: 6px !important;
+        max-height: 320px !important;
+        overflow-y: auto !important;
+        padding: 8px !important;
+        align-content: start !important;
+      }
+      .mc-item-list-meta {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 2px 4px 4px;
+        font-size: 0.72rem;
+        color: var(--text-muted, #686e7e);
+      }
+      .mc-item-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+        padding: 7px 9px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 6px;
+        color: #f3f4f6;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+        min-width: 0;
+        transition: background 0.14s ease, border-color 0.14s ease;
+      }
+      .mc-item-row:hover {
+        background: #232838;
+        border-color: rgba(255, 255, 255, 0.25);
+      }
+      .mc-item-row.active {
+        background: rgba(56, 189, 248, 0.16);
+        border-color: #38bdf8;
+        box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+      }
+      .mc-item-bar {
+        width: 5px;
+        align-self: stretch;
+        min-height: 28px;
+        border-radius: 3px;
+        flex-shrink: 0;
+        opacity: 0.92;
+      }
+      .mc-item-row-main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        flex: 1;
+      }
+      .mc-item-row-name {
+        font-size: 0.79rem;
+        font-weight: 600;
+        color: #f3f4f6;
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mc-item-row-id {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.67rem;
+        color: #7c8497;
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mc-item-row.active .mc-item-row-id {
+        color: #bae6fd;
+      }
+      .mc-item-custom-bar {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 9px 11px;
+        border-radius: 6px;
+        background: rgba(56, 189, 248, 0.1);
+        border: 1px dashed rgba(56, 189, 248, 0.5);
+        font-size: 0.78rem;
+        color: #cbd5e1;
+      }
+      .mc-item-showcase-tag {
+        position: relative;
+        z-index: 1;
+        font-family: 'Pixelify Sans', 'JetBrains Mono', monospace;
+        font-size: 0.88rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: #f8fafc;
+        text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.85);
+        text-transform: uppercase;
+      }
+      @media (max-width: 560px) {
+        #itemInvGrid.mc-inv-grid {
+          grid-template-columns: 1fr !important;
+          max-height: 280px !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  /* ------------------------------------------------------------------------
+     3. STAN DOMYŚLNY APLIKACJI
      ------------------------------------------------------------------------ */
   function createDefaultItemState() {
     return {
@@ -354,24 +489,11 @@
       ],
       loreLines: [
         [
-          Engine.createDefaultSegment({
-            text: 'Wykuto w ',
-            colorMode: 'mc',
-            color: 'gray'
-          }),
-          Engine.createDefaultSegment({
-            text: 'Mecepy Studio',
-            colorMode: 'mc',
-            color: 'aqua',
-            bold: true
-          })
+          Engine.createDefaultSegment({ text: 'Wykuto w ', colorMode: 'mc', color: 'gray' }),
+          Engine.createDefaultSegment({ text: 'Mecepy Studio', colorMode: 'mc', color: 'aqua', bold: true })
         ],
         [
-          Engine.createDefaultSegment({
-            text: '★ Rzadki przedmiot serwerowy',
-            colorMode: 'mc',
-            color: 'gold'
-          })
+          Engine.createDefaultSegment({ text: 'Rzadki przedmiot serwerowy', colorMode: 'mc', color: 'gold' })
         ]
       ],
       enchants: [
@@ -394,17 +516,8 @@
       generation: 0,
       pages: [
         [
-          Engine.createDefaultSegment({
-            text: '=== MENU SERWERA ===\n\n',
-            colorMode: 'mc',
-            color: 'dark_purple',
-            bold: true
-          }),
-          Engine.createDefaultSegment({
-            text: 'Kliknij akcję poniżej:\n\n',
-            colorMode: 'mc',
-            color: 'dark_gray'
-          }),
+          Engine.createDefaultSegment({ text: '=== MENU SERWERA ===\n\n', colorMode: 'mc', color: 'dark_purple', bold: true }),
+          Engine.createDefaultSegment({ text: 'Kliknij akcję poniżej:\n\n', colorMode: 'mc', color: 'dark_gray' }),
           Engine.createDefaultSegment({
             text: '[Teleport na Spawn]\n',
             colorMode: 'mc',
@@ -429,17 +542,8 @@
           })
         ],
         [
-          Engine.createDefaultSegment({
-            text: 'Zasady gry:\n\n',
-            colorMode: 'mc',
-            color: 'dark_red',
-            bold: true
-          }),
-          Engine.createDefaultSegment({
-            text: '1. Szanuj innych graczy.\n2. Bez griefowania.\n\n',
-            colorMode: 'mc',
-            color: 'black'
-          }),
+          Engine.createDefaultSegment({ text: 'Zasady gry:\n\n', colorMode: 'mc', color: 'dark_red', bold: true }),
+          Engine.createDefaultSegment({ text: '1. Szanuj innych graczy.\n2. Bez griefowania.\n\n', colorMode: 'mc', color: 'black' }),
           Engine.createDefaultSegment({
             text: '[← Wróć na stronę 1]',
             colorMode: 'mc',
@@ -481,30 +585,10 @@
       stay: 70,
       fadeOut: 20,
       segments: [
-        Engine.createDefaultSegment({
-          text: '[SERWER] ',
-          colorMode: 'gradient',
-          gradientFrom: '#38bdf8',
-          gradientTo: '#10b981',
-          bold: true
-        }),
-        Engine.createDefaultSegment({
-          text: 'Witaj, ',
-          colorMode: 'mc',
-          color: 'white'
-        }),
-        Engine.createDefaultSegment({
-          type: 'selector',
-          selector: '@p',
-          colorMode: 'mc',
-          color: 'yellow',
-          bold: true
-        }),
-        Engine.createDefaultSegment({
-          text: '! ',
-          colorMode: 'mc',
-          color: 'white'
-        }),
+        Engine.createDefaultSegment({ text: '[SERWER] ', colorMode: 'gradient', gradientFrom: '#38bdf8', gradientTo: '#10b981', bold: true }),
+        Engine.createDefaultSegment({ text: 'Witaj, ', colorMode: 'mc', color: 'white' }),
+        Engine.createDefaultSegment({ type: 'selector', selector: '@p', colorMode: 'mc', color: 'yellow', bold: true }),
+        Engine.createDefaultSegment({ text: '! ', colorMode: 'mc', color: 'white' }),
         Engine.createDefaultSegment({
           text: '[Otwórz stronę]',
           colorMode: 'mc',
@@ -519,11 +603,7 @@
         })
       ],
       subtitleSegments: [
-        Engine.createDefaultSegment({
-          text: 'Powodzenia na serwerze!',
-          colorMode: 'mc',
-          color: 'gray'
-        })
+        Engine.createDefaultSegment({ text: 'Powodzenia na serwerze!', colorMode: 'mc', color: 'gray' })
       ]
     };
   }
@@ -541,12 +621,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. STAN RUNTIME + LOCALSTORAGE
+     4. STAN RUNTIME I LOCALSTORAGE
      ------------------------------------------------------------------------ */
   let state = loadState();
   let currentLang = loadLang();
 
-  // Indeksy aktywnych elementów w edytorach
   const ui = {
     itemCat: 'all',
     itemSearch: '',
@@ -592,9 +671,7 @@
   function scheduleSaveState() {
     if (saveTimer) clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
-      try {
-        global.localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { global.localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(state)); } catch (e) {}
     }, 220);
   }
 
@@ -621,13 +698,11 @@
   }
 
   function savePresets(list) {
-    try {
-      global.localStorage.setItem(STORAGE_PRESETS_KEY, JSON.stringify(list));
-    } catch (e) {}
+    try { global.localStorage.setItem(STORAGE_PRESETS_KEY, JSON.stringify(list)); } catch (e) {}
   }
 
   /* ------------------------------------------------------------------------
-     4. POMOCNIKI DOM, ESCAPING, KOPIOWANIE I TOAST
+     5. POMOCNIKI DOM, ESCAPING, KOPIOWANIE I TOAST
      ------------------------------------------------------------------------ */
   const $ = (id) => document.getElementById(id);
 
@@ -679,14 +754,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. JĘZYKI (PL / EN / ES) + SYNCHRONIZACJA Z /licencja.js I /regulamin.js
+     6. JĘZYKI (PL / EN / ES)
      ------------------------------------------------------------------------ */
   function applyLanguage(lang, rerenderAll) {
     currentLang = (lang === 'en' || lang === 'es') ? lang : 'pl';
     document.documentElement.lang = currentLang;
-    try {
-      global.localStorage.setItem(STORAGE_LANG_KEY, currentLang);
-    } catch (e) {}
+    try { global.localStorage.setItem(STORAGE_LANG_KEY, currentLang); } catch (e) {}
 
     document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.lang === currentLang);
@@ -712,7 +785,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. RENDEROWANIE SEGMENTÓW DO PODGLĄDU MINECRAFTA (HTML + HOVER/CLICK)
+     7. PODGLĄD SEGMENTÓW TEKSTU (HTML + HOVER/CLICK)
      ------------------------------------------------------------------------ */
   function renderSegmentsHtml(segments, options) {
     const opts = options || {};
@@ -720,15 +793,13 @@
     const expanded = Engine.expandSegments(segments, ver.supportsHex);
     const fallbackColor = opts.fallbackColor || '#ffffff';
 
-    if (expanded.length === 0) {
-      return opts.emptyHtml || '';
-    }
+    if (expanded.length === 0) return opts.emptyHtml || '';
 
     return expanded
       .map((seg, idx) => {
         let displayText = '';
         if (seg.type === 'selector') displayText = seg.selector || '@p';
-        else if (seg.type === 'score') displayText = `42`;
+        else if (seg.type === 'score') displayText = '42';
         else if (seg.type === 'keybind') {
           const kb = Data.KEYBINDS.find((k) => k.id === seg.keybind);
           displayText = kb ? `[${kb.label.split(' ')[0]}]` : `[${seg.keybind}]`;
@@ -738,11 +809,9 @@
           displayText = seg.text !== undefined ? String(seg.text) : '';
         }
 
-        const styles = [];
-        styles.push(`color:${seg.previewHex || fallbackColor}`);
+        const styles = [`color:${seg.previewHex || fallbackColor}`];
         if (seg.bold) styles.push('font-weight:700');
         if (seg.italic) styles.push('font-style:italic');
-
         const decs = [];
         if (seg.underlined) decs.push('underline');
         if (seg.strikethrough) decs.push('line-through');
@@ -759,8 +828,7 @@
           dataAttrs += ` data-click-action="${escapeHtml(seg.clickAction)}" data-click-value="${escapeHtml(seg.clickValue)}"`;
         }
         if (hasHover) {
-          const hoverSummary = buildHoverPreviewSummary(seg);
-          dataAttrs += ` data-hover-tip="${escapeHtml(hoverSummary)}"`;
+          dataAttrs += ` data-hover-tip="${escapeHtml(buildHoverPreviewSummary(seg))}"`;
         }
 
         const safeText = escapeHtml(displayText).replace(/\n/g, '<br>');
@@ -771,13 +839,12 @@
 
   function buildHoverPreviewSummary(seg) {
     const tr = t();
-    if (seg.hoverAction === 'show_text') {
-      return seg.hoverText || '';
-    }
+    if (seg.hoverAction === 'show_text') return seg.hoverText || '';
     if (seg.hoverAction === 'show_item') {
       const id = String(seg.hoverItemId || 'diamond_sword').replace(/^minecraft:/, '');
       const item = Data.getItem(id);
-      return `${tr.hoverItemLabel}: ${item ? `${item.icon} ${item.name}` : `minecraft:${id}`}`;
+      const label = item ? Data.getItemDisplayName(item, currentLang) : `minecraft:${id}`;
+      return `${tr.hoverItemLabel}: ${label}`;
     }
     if (seg.hoverAction === 'show_entity') {
       return `${tr.hoverEntityLabel}: ${seg.hoverEntityName || 'Gracz'} (${seg.hoverEntityType || 'minecraft:player'})`;
@@ -818,7 +885,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. WSPÓLNY, WIELOKROTNEGO UŻYTKU EDYTOR RICH TEXT (BEZ UTRATY FOKUSU)
+     8. WSPÓLNY EDYTOR RICH TEXT
      ------------------------------------------------------------------------ */
   function renderRichTextEditor(cfg) {
     const container = $(cfg.containerId);
@@ -826,9 +893,7 @@
 
     const tr = t().rte;
     const segments = cfg.getSegments();
-    if (segments.length === 0) {
-      segments.push(Engine.createDefaultSegment({ text: '' }));
-    }
+    if (segments.length === 0) segments.push(Engine.createDefaultSegment({ text: '' }));
 
     let activeIdx = ui.rteSegIdx[cfg.key] || 0;
     if (activeIdx >= segments.length) activeIdx = segments.length - 1;
@@ -843,7 +908,6 @@
     const clickScope = cfg.clickScope || 'chat';
     const availableClicks = Data.CLICK_ACTIONS.filter((c) => c.scopes.includes(clickScope));
 
-    // Pasek chipów segmentów
     const chipsHtml = segments
       .map((s, i) => {
         const dotBg =
@@ -865,76 +929,39 @@
           <button type="button" class="rte-seg-chip ${i === activeIdx ? 'active' : ''}" data-rte-pick="${i}">
             <span class="rte-seg-dot" style="background:${dotBg};"></span>
             <span class="rte-seg-label">${escapeHtml(rawLbl)}</span>
-            ${hasAction ? '<span class="rte-seg-badge">⚡</span>' : ''}
+            ${hasAction ? '<span class="rte-seg-badge">ACT</span>' : ''}
           </button>
         `;
       })
       .join('');
 
-    // Pola treści w zależności od typu segmentu
     let typeFieldsHtml = '';
     if (seg.type === 'text') {
-      const isMulti = Boolean(cfg.multiline);
-      typeFieldsHtml = isMulti
-        ? `<div class="field">
-             <label class="field-label">${tr.content}</label>
-             <textarea class="text-input" rows="2" data-rte-field="text" placeholder="${escapeHtml(tr.contentPh)}">${escapeHtml(seg.text)}</textarea>
-           </div>`
-        : `<div class="field">
-             <label class="field-label">${tr.content}</label>
-             <input class="text-input" type="text" data-rte-field="text" value="${escapeHtml(seg.text)}" placeholder="${escapeHtml(tr.contentPh)}" autocomplete="off" />
-           </div>`;
+      typeFieldsHtml = cfg.multiline
+        ? `<div class="field"><label class="field-label">${tr.content}</label><textarea class="text-input" rows="2" data-rte-field="text" placeholder="${escapeHtml(tr.contentPh)}">${escapeHtml(seg.text)}</textarea></div>`
+        : `<div class="field"><label class="field-label">${tr.content}</label><input class="text-input" type="text" data-rte-field="text" value="${escapeHtml(seg.text)}" placeholder="${escapeHtml(tr.contentPh)}" autocomplete="off" /></div>`;
     } else if (seg.type === 'selector') {
-      typeFieldsHtml = `
-        <div class="field">
-          <label class="field-label">${tr.selector}</label>
-          <input class="text-input" type="text" data-rte-field="selector" value="${escapeHtml(seg.selector)}" list="mcTargetPresets" autocomplete="off" />
-        </div>`;
+      typeFieldsHtml = `<div class="field"><label class="field-label">${tr.selector}</label><input class="text-input" type="text" data-rte-field="selector" value="${escapeHtml(seg.selector)}" list="mcTargetPresets" autocomplete="off" /></div>`;
     } else if (seg.type === 'score') {
       typeFieldsHtml = `
         <div class="field-grid-2">
-          <div class="field">
-            <label class="field-label">${tr.scoreTarget}</label>
-            <input class="text-input" type="text" data-rte-field="scoreName" value="${escapeHtml(seg.scoreName)}" list="mcTargetPresets" autocomplete="off" />
-          </div>
-          <div class="field">
-            <label class="field-label">${tr.scoreObj}</label>
-            <input class="text-input" type="text" data-rte-field="scoreObjective" value="${escapeHtml(seg.scoreObjective)}" autocomplete="off" />
-          </div>
+          <div class="field"><label class="field-label">${tr.scoreTarget}</label><input class="text-input" type="text" data-rte-field="scoreName" value="${escapeHtml(seg.scoreName)}" list="mcTargetPresets" autocomplete="off" /></div>
+          <div class="field"><label class="field-label">${tr.scoreObj}</label><input class="text-input" type="text" data-rte-field="scoreObjective" value="${escapeHtml(seg.scoreObjective)}" autocomplete="off" /></div>
         </div>`;
     } else if (seg.type === 'keybind') {
-      const kbOpts = Data.KEYBINDS.map(
-        (k) => `<option value="${k.id}" ${seg.keybind === k.id ? 'selected' : ''}>${escapeHtml(k.label)} (${k.id})</option>`
-      ).join('');
-      typeFieldsHtml = `
-        <div class="field">
-          <label class="field-label">${tr.keybind}</label>
-          <select class="select-input" data-rte-field="keybind">${kbOpts}</select>
-        </div>`;
+      const kbOpts = Data.KEYBINDS.map((k) => `<option value="${k.id}" ${seg.keybind === k.id ? 'selected' : ''}>${escapeHtml(k.label)} (${k.id})</option>`).join('');
+      typeFieldsHtml = `<div class="field"><label class="field-label">${tr.keybind}</label><select class="select-input" data-rte-field="keybind">${kbOpts}</select></div>`;
     } else if (seg.type === 'translate') {
-      typeFieldsHtml = `
-        <div class="field">
-          <label class="field-label">${tr.translateKey}</label>
-          <input class="text-input" type="text" data-rte-field="translate" value="${escapeHtml(seg.translate)}" placeholder="item.minecraft.diamond_sword" autocomplete="off" />
-        </div>`;
+      typeFieldsHtml = `<div class="field"><label class="field-label">${tr.translateKey}</label><input class="text-input" type="text" data-rte-field="translate" value="${escapeHtml(seg.translate)}" placeholder="item.minecraft.diamond_sword" autocomplete="off" /></div>`;
     }
 
-    // Sekcja koloru
     let colorPickerHtml = '';
     if (seg.colorMode === 'mc') {
-      colorPickerHtml = `
-        <div class="rte-color-swatches">
-          ${Data.MC_COLORS.map(
-            (c) => `<button type="button" class="mc-swatch ${seg.color === c.id ? 'active' : ''}" data-rte-mc-color="${c.id}" style="background:${c.hex};" title="${escapeHtml(c.name)} (${c.id})"></button>`
-          ).join('')}
-        </div>`;
+      colorPickerHtml = `<div class="rte-color-swatches">${Data.MC_COLORS.map((c) => `<button type="button" class="mc-swatch ${seg.color === c.id ? 'active' : ''}" data-rte-mc-color="${c.id}" style="background:${c.hex};" title="${escapeHtml(c.name)} (${c.id})"></button>`).join('')}</div>`;
     } else if (seg.colorMode === 'hex') {
       colorPickerHtml = `
         <div class="rte-hex-row">
-          <label class="color-picker-pill">
-            <span>HEX:</span>
-            <input type="color" data-rte-field="hex" value="${Engine.normalizeHex(seg.hex)}" />
-          </label>
+          <label class="color-picker-pill"><span>HEX:</span><input type="color" data-rte-field="hex" value="${Engine.normalizeHex(seg.hex)}" /></label>
           <input class="text-input" style="max-width:120px;font-family:'JetBrains Mono',monospace;" type="text" data-rte-hex-text value="${Engine.normalizeHex(seg.hex)}" maxlength="7" />
         </div>`;
     } else if (seg.colorMode === 'gradient') {
@@ -942,103 +969,50 @@
       const toHex = Engine.normalizeHex(seg.gradientTo);
       colorPickerHtml = `
         <div class="rte-hex-row">
-          <label class="color-picker-pill">
-            <span>${tr.gradFrom}</span>
-            <input type="color" data-rte-field="gradientFrom" value="${fromHex}" />
-          </label>
-          <label class="color-picker-pill">
-            <span>${tr.gradTo}</span>
-            <input type="color" data-rte-field="gradientTo" value="${toHex}" />
-          </label>
+          <label class="color-picker-pill"><span>${tr.gradFrom}</span><input type="color" data-rte-field="gradientFrom" value="${fromHex}" /></label>
+          <label class="color-picker-pill"><span>${tr.gradTo}</span><input type="color" data-rte-field="gradientTo" value="${toHex}" /></label>
           <div class="rte-gradient-preview" data-rte-grad-preview style="background:linear-gradient(90deg, ${fromHex}, ${toHex});"></div>
         </div>`;
     }
 
-    // Sekcja Click Event
     let clickHtml = '';
     if (allowClick) {
       const clickMeta = availableClicks.find((c) => c.id === seg.clickAction) || availableClicks[0];
-      const clickOpts = availableClicks
-        .map((c) => `<option value="${c.id}" ${seg.clickAction === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`)
-        .join('');
+      const clickOpts = availableClicks.map((c) => `<option value="${c.id}" ${seg.clickAction === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('');
       clickHtml = `
         <div class="rte-subpanel">
           <div class="field-grid-2">
-            <div class="field">
-              <label class="field-label">${tr.clickEvent}</label>
-              <select class="select-input" data-rte-select-rerender="clickAction">${clickOpts}</select>
-            </div>
-            ${
-              seg.clickAction && seg.clickAction !== 'none'
-                ? `<div class="field">
-                     <label class="field-label">${tr.clickValue}</label>
-                     <input class="text-input" type="text" data-rte-field="clickValue" value="${escapeHtml(seg.clickValue)}" placeholder="${escapeHtml(clickMeta.placeholder || '')}" autocomplete="off" />
-                   </div>`
-                : ''
-            }
+            <div class="field"><label class="field-label">${tr.clickEvent}</label><select class="select-input" data-rte-select-rerender="clickAction">${clickOpts}</select></div>
+            ${seg.clickAction && seg.clickAction !== 'none' ? `<div class="field"><label class="field-label">${tr.clickValue}</label><input class="text-input" type="text" data-rte-field="clickValue" value="${escapeHtml(seg.clickValue)}" placeholder="${escapeHtml(clickMeta.placeholder || '')}" autocomplete="off" /></div>` : ''}
           </div>
         </div>`;
     }
 
-    // Sekcja Hover Event
     let hoverHtml = '';
     if (allowHover) {
-      const hoverOpts = Data.HOVER_ACTIONS.map(
-        (h) => `<option value="${h.id}" ${seg.hoverAction === h.id ? 'selected' : ''}>${escapeHtml(h.label)}</option>`
-      ).join('');
-
+      const hoverOpts = Data.HOVER_ACTIONS.map((h) => `<option value="${h.id}" ${seg.hoverAction === h.id ? 'selected' : ''}>${escapeHtml(h.label)}</option>`).join('');
       let hoverDetail = '';
       if (seg.hoverAction === 'show_text') {
-        const colOpts = Data.MC_COLORS.map(
-          (c) => `<option value="${c.id}" ${seg.hoverColor === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`
-        ).join('');
+        const colOpts = Data.MC_COLORS.map((c) => `<option value="${c.id}" ${seg.hoverColor === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
         hoverDetail = `
           <div class="field-grid-2">
-            <div class="field">
-              <label class="field-label">${tr.hoverText}</label>
-              <input class="text-input" type="text" data-rte-field="hoverText" value="${escapeHtml(seg.hoverText)}" placeholder="${escapeHtml(tr.hoverTextPh)}" autocomplete="off" />
-            </div>
-            <div class="field">
-              <label class="field-label">${tr.hoverColor}</label>
-              <select class="select-input" data-rte-field="hoverColor">${colOpts}</select>
-            </div>
+            <div class="field"><label class="field-label">${tr.hoverText}</label><input class="text-input" type="text" data-rte-field="hoverText" value="${escapeHtml(seg.hoverText)}" placeholder="${escapeHtml(tr.hoverTextPh)}" autocomplete="off" /></div>
+            <div class="field"><label class="field-label">${tr.hoverColor}</label><select class="select-input" data-rte-field="hoverColor">${colOpts}</select></div>
           </div>`;
       } else if (seg.hoverAction === 'show_item') {
-        hoverDetail = `
-          <div class="field">
-            <label class="field-label">${tr.hoverItem}</label>
-            <input class="text-input" type="text" data-rte-field="hoverItemId" value="${escapeHtml(seg.hoverItemId)}" placeholder="diamond_sword" autocomplete="off" />
-          </div>`;
+        hoverDetail = `<div class="field"><label class="field-label">${tr.hoverItem}</label><input class="text-input" type="text" data-rte-field="hoverItemId" value="${escapeHtml(seg.hoverItemId)}" placeholder="diamond_sword" autocomplete="off" /></div>`;
       } else if (seg.hoverAction === 'show_entity') {
-        const entOpts = Data.ENTITIES.map(
-          (en) => `<option value="${en.id}" ${seg.hoverEntityType === en.id ? 'selected' : ''}>${escapeHtml(en.label)}</option>`
-        ).join('');
+        const entOpts = Data.ENTITIES.map((en) => `<option value="${en.id}" ${seg.hoverEntityType === en.id ? 'selected' : ''}>${escapeHtml(en.label)}</option>`).join('');
         hoverDetail = `
           <div class="field-grid-2">
-            <div class="field">
-              <label class="field-label">${tr.hoverEntityType}</label>
-              <select class="select-input" data-rte-field="hoverEntityType">${entOpts}</select>
-            </div>
-            <div class="field">
-              <label class="field-label">${tr.hoverEntityName}</label>
-              <input class="text-input" type="text" data-rte-field="hoverEntityName" value="${escapeHtml(seg.hoverEntityName)}" autocomplete="off" />
-            </div>
+            <div class="field"><label class="field-label">${tr.hoverEntityType}</label><select class="select-input" data-rte-field="hoverEntityType">${entOpts}</select></div>
+            <div class="field"><label class="field-label">${tr.hoverEntityName}</label><input class="text-input" type="text" data-rte-field="hoverEntityName" value="${escapeHtml(seg.hoverEntityName)}" autocomplete="off" /></div>
           </div>`;
       }
-
-      hoverHtml = `
-        <div class="rte-subpanel">
-          <div class="field">
-            <label class="field-label">${tr.hoverEvent}</label>
-            <select class="select-input" data-rte-select-rerender="hoverAction">${hoverOpts}</select>
-          </div>
-          ${hoverDetail}
-        </div>`;
+      hoverHtml = `<div class="rte-subpanel"><div class="field"><label class="field-label">${tr.hoverEvent}</label><select class="select-input" data-rte-select-rerender="hoverAction">${hoverOpts}</select></div>${hoverDetail}</div>`;
     }
 
-    const segTypeOpts = Data.SEGMENT_TYPES.map(
-      (st) => `<option value="${st.id}" ${seg.type === st.id ? 'selected' : ''}>${escapeHtml(st.label)}</option>`
-    ).join('');
+    const segTypeOpts = Data.SEGMENT_TYPES.map((st) => `<option value="${st.id}" ${seg.type === st.id ? 'selected' : ''}>${escapeHtml(st.label)}</option>`).join('');
 
     container.innerHTML = `
       <div class="rte-box">
@@ -1052,14 +1026,9 @@
             <button type="button" class="btn-link-subtle" style="color:#fca5a5;" data-rte-act="del" ${segments.length <= 1 ? 'disabled style="opacity:0.4;"' : ''}>${tr.delSeg}</button>
           </div>
         </div>
-
         <div class="rte-seg-bar">${chipsHtml}</div>
-
         <div class="field-grid-2">
-          <div class="field">
-            <label class="field-label">${tr.segType}</label>
-            <select class="select-input" data-rte-select-rerender="type">${segTypeOpts}</select>
-          </div>
+          <div class="field"><label class="field-label">${tr.segType}</label><select class="select-input" data-rte-select-rerender="type">${segTypeOpts}</select></div>
           <div class="field">
             <span class="field-label">${tr.styles}</span>
             <div class="rte-style-bar">
@@ -1071,9 +1040,7 @@
             </div>
           </div>
         </div>
-
         ${typeFieldsHtml}
-
         <div class="field">
           <div class="field-label">
             <span>${tr.colorMode}</span>
@@ -1086,13 +1053,11 @@
           </div>
           ${colorPickerHtml}
         </div>
-
         ${clickHtml}
         ${hoverHtml}
       </div>
     `;
 
-    // Podpięcie zdarzeń bez niszczenia fokusu podczas wpisywania
     container.querySelectorAll('[data-rte-pick]').forEach((btn) => {
       btn.addEventListener('click', () => {
         ui.rteSegIdx[cfg.key] = parseInt(btn.dataset.rtePick, 10) || 0;
@@ -1107,21 +1072,16 @@
           segments.push(Engine.createDefaultSegment({ text: ' ', colorMode: seg.colorMode, color: seg.color, hex: seg.hex }));
           ui.rteSegIdx[cfg.key] = segments.length - 1;
         } else if (act === 'dup') {
-          const clone = JSON.parse(JSON.stringify(seg));
-          segments.splice(activeIdx + 1, 0, clone);
+          segments.splice(activeIdx + 1, 0, JSON.parse(JSON.stringify(seg)));
           ui.rteSegIdx[cfg.key] = activeIdx + 1;
         } else if (act === 'del' && segments.length > 1) {
           segments.splice(activeIdx, 1);
           ui.rteSegIdx[cfg.key] = Math.max(0, activeIdx - 1);
         } else if (act === 'left' && activeIdx > 0) {
-          const tmp = segments[activeIdx - 1];
-          segments[activeIdx - 1] = segments[activeIdx];
-          segments[activeIdx] = tmp;
+          [segments[activeIdx - 1], segments[activeIdx]] = [segments[activeIdx], segments[activeIdx - 1]];
           ui.rteSegIdx[cfg.key] = activeIdx - 1;
         } else if (act === 'right' && activeIdx < segments.length - 1) {
-          const tmp = segments[activeIdx + 1];
-          segments[activeIdx + 1] = segments[activeIdx];
-          segments[activeIdx] = tmp;
+          [segments[activeIdx + 1], segments[activeIdx]] = [segments[activeIdx], segments[activeIdx + 1]];
           ui.rteSegIdx[cfg.key] = activeIdx + 1;
         }
         renderRichTextEditor(cfg);
@@ -1134,9 +1094,7 @@
       sel.addEventListener('change', () => {
         const field = sel.dataset.rteSelectRerender;
         seg[field] = sel.value;
-        if (field === 'type' && seg.type !== 'text' && seg.colorMode === 'gradient') {
-          seg.colorMode = 'mc';
-        }
+        if (field === 'type' && seg.type !== 'text' && seg.colorMode === 'gradient') seg.colorMode = 'mc';
         renderRichTextEditor(cfg);
         if (cfg.onListChange) cfg.onListChange();
         updateAll();
@@ -1190,9 +1148,7 @@
       input.addEventListener(evName, () => {
         const field = input.dataset.rteField;
         seg[field] = input.value;
-        if (field === 'hex' && hexTextEl) {
-          hexTextEl.value = Engine.normalizeHex(input.value);
-        }
+        if (field === 'hex' && hexTextEl) hexTextEl.value = Engine.normalizeHex(input.value);
         if (field === 'gradientFrom' || field === 'gradientTo') {
           const gradPrev = container.querySelector('[data-rte-grad-preview]');
           if (gradPrev) {
@@ -1230,7 +1186,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. RENDEROWANIE MODUŁU 1: PRZEDMIOTY (/give)
+     9. MODUŁ 1: PRZEDMIOTY (/give) — CZYSTA LISTA TEKSTOWA BEZ EMOTEK
      ------------------------------------------------------------------------ */
   function renderItemModule() {
     const it = state.item;
@@ -1256,9 +1212,11 @@
 
   function renderItemCategories() {
     const wrap = $('itemCatPills');
-    wrap.innerHTML = Data.ITEM_CATEGORIES.map(
-      (c) => `<button type="button" class="cat-pill ${ui.itemCat === c.id ? 'active' : ''}" data-item-cat="${c.id}">${escapeHtml(c.label)}</button>`
-    ).join('');
+    wrap.innerHTML = Data.ITEM_CATEGORIES.map((c) => {
+      const label = Data.getCategoryLabel ? Data.getCategoryLabel(c, currentLang) : c.label;
+      return `<button type="button" class="cat-pill ${ui.itemCat === c.id ? 'active' : ''}" data-item-cat="${c.id}">${escapeHtml(label)}</button>`;
+    }).join('');
+
     wrap.querySelectorAll('[data-item-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
         ui.itemCat = btn.dataset.itemCat;
@@ -1270,37 +1228,53 @@
 
   function renderItemGrid() {
     const grid = $('itemInvGrid');
-    const q = ui.itemSearch.trim().toLowerCase();
+    const qRaw = ui.itemSearch.trim();
+    const q = qRaw.toLowerCase();
+    const qIdCandidate = q.replace(/^minecraft:/, '').replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+
     const filtered = Data.ITEMS.filter((item) => {
       if (ui.itemCat !== 'all' && item.cat !== ui.itemCat) return false;
       if (!q) return true;
-      return item.name.toLowerCase().includes(q) || item.id.toLowerCase().includes(q);
+      const enName = Data.formatIdToEnglish ? Data.formatIdToEnglish(item.id).toLowerCase() : item.id;
+      return (
+        item.name.toLowerCase().includes(q) ||
+        item.id.toLowerCase().includes(q) ||
+        enName.includes(q)
+      );
     });
 
-    grid.innerHTML = filtered
-      .map((item) => {
-        const isActive = !state.item.customItemId && state.item.itemId === item.id;
-        return `
-          <button type="button" class="mc-slot ${isActive ? 'active' : ''}" data-pick-item="${item.id}" title="${escapeHtml(item.name)} (minecraft:${item.id})">
-            <span class="mc-slot-tint" style="background:${item.tint};"></span>
-            <span class="mc-slot-icon">${item.icon}</span>
+    const parts = [];
+    parts.push(`<div class="mc-item-list-meta"><span>${escapeHtml(t().itemsCount(filtered.length, Data.ITEMS.length))}</span></div>`);
+
+    // Jeśli użytkownik wpisał ID, którego dokładnie nie ma w katalogu — szybki przycisk użycia własnego ID
+    if (qIdCandidate.length >= 2 && !Data.getItem(qIdCandidate)) {
+      parts.push(`
+        <div class="mc-item-custom-bar">
+          <span>${filtered.length === 0 ? escapeHtml(t().noItemsFound) : 'Nie ma na liście?'}</span>
+          <button type="button" class="mc-btn mc-btn-sm mc-btn-green" data-use-custom-id="${escapeHtml(qIdCandidate)}">
+            ${escapeHtml(t().useCustomIdBtn(qIdCandidate))}
           </button>
-        `;
-      })
-      .join('');
+        </div>
+      `);
+    }
 
-    grid.querySelectorAll('[data-pick-item]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.item.itemId = btn.dataset.pickItem;
-        state.item.customItemId = '';
-        $('itemCustomId').value = '';
-        $('itemSelectedBadge').textContent = state.item.itemId;
-        $('itemHeadWrap').style.display = state.item.itemId === 'player_head' ? 'flex' : 'none';
-        renderItemGrid();
-        renderEnchantList();
-        updateAll();
-      });
-    });
+    const activeCustom = Boolean(state.item.customItemId);
+    for (let i = 0; i < filtered.length; i++) {
+      const item = filtered[i];
+      const isActive = !activeCustom && state.item.itemId === item.id;
+      const displayName = Data.getItemDisplayName ? Data.getItemDisplayName(item, currentLang) : item.name;
+      parts.push(`
+        <button type="button" class="mc-item-row ${isActive ? 'active' : ''}" data-pick-item="${item.id}" title="${escapeHtml(displayName)} (minecraft:${item.id})">
+          <span class="mc-item-bar" style="background:${item.tint || '#64748b'};"></span>
+          <span class="mc-item-row-main">
+            <span class="mc-item-row-name">${escapeHtml(displayName)}</span>
+            <span class="mc-item-row-id">minecraft:${item.id}</span>
+          </span>
+        </button>
+      `);
+    }
+
+    grid.innerHTML = parts.join('');
   }
 
   function renderItemNameRTE() {
@@ -1329,7 +1303,10 @@
 
     listEl.innerHTML = lines
       .map((line, i) => {
-        const prevHtml = renderSegmentsHtml(line, { fallbackColor: '#aa00aa', emptyHtml: `<span style="color:var(--text-muted);">${escapeHtml(t().rte.emptySeg)}</span>` });
+        const prevHtml = renderSegmentsHtml(line, {
+          fallbackColor: '#aa00aa',
+          emptyHtml: `<span style="color:var(--text-muted);">${escapeHtml(t().rte.emptySeg)}</span>`
+        });
         return `
           <div class="lore-row ${i === ui.activeLoreIdx ? 'active' : ''}" data-lore-pick="${i}">
             <span class="lore-line-num">#${i + 1}</span>
@@ -1352,8 +1329,7 @@
     listEl.querySelectorAll('[data-lore-del]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const idx = parseInt(btn.dataset.loreDel, 10);
-        state.item.loreLines.splice(idx, 1);
+        state.item.loreLines.splice(parseInt(btn.dataset.loreDel, 10), 1);
         ui.activeLoreIdx = Math.max(0, ui.activeLoreIdx - 1);
         ui.rteSegIdx.itemLore = 0;
         renderItemLoreSection();
@@ -1369,7 +1345,6 @@
       allowHover: false,
       multiline: false,
       onListChange: () => {
-        // Aktualizujemy tylko tekst podglądu wybranej linii bez przeładowania RTE
         const activeRowPrev = listEl.querySelector(`[data-lore-pick="${ui.activeLoreIdx}"] .lore-line-preview`);
         if (activeRowPrev && state.item.loreLines[ui.activeLoreIdx]) {
           activeRowPrev.innerHTML = renderSegmentsHtml(state.item.loreLines[ui.activeLoreIdx], {
@@ -1404,9 +1379,8 @@
     listEl.innerHTML = visible
       .map((enc) => {
         const lvl = activeMap.get(enc.id) || 0;
-        const isOn = lvl > 0;
         return `
-          <div class="enchant-row ${isOn ? 'active' : ''} ${enc.curse ? 'is-curse' : ''}" data-ench-row="${enc.id}">
+          <div class="enchant-row ${lvl > 0 ? 'active' : ''} ${enc.curse ? 'is-curse' : ''}" data-ench-row="${enc.id}">
             <div class="enchant-info" data-ench-toggle="${enc.id}">
               <span class="enchant-name">${escapeHtml(enc.name)}</span>
               <span class="enchant-meta">${enc.id} • max ${enc.maxVanilla}</span>
@@ -1449,7 +1423,6 @@
         setEnchantLevel(id, cur ? 0 : (meta ? meta.maxVanilla : 1));
       });
     });
-
     listEl.querySelectorAll('[data-ench-step]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.enchStep;
@@ -1458,23 +1431,15 @@
         setEnchantLevel(id, (cur ? cur.level : 0) + delta);
       });
     });
-
     listEl.querySelectorAll('[data-ench-input]').forEach((inp) => {
-      inp.addEventListener('input', () => {
-        setEnchantLevel(inp.dataset.enchInput, inp.value);
-      });
+      inp.addEventListener('input', () => setEnchantLevel(inp.dataset.enchInput, inp.value));
     });
   }
 
   function renderHideFlagsGrid() {
     const grid = $('itemHideFlagsGrid');
     grid.innerHTML = Data.HIDE_FLAGS.map(
-      (f) => `
-        <label class="check-pill">
-          <input type="checkbox" data-hide-flag="${f.id}" ${state.item.hideFlags.includes(f.id) ? 'checked' : ''} />
-          <span>${escapeHtml(f.label)}</span>
-        </label>
-      `
+      (f) => `<label class="check-pill"><input type="checkbox" data-hide-flag="${f.id}" ${state.item.hideFlags.includes(f.id) ? 'checked' : ''} /><span>${escapeHtml(f.label)}</span></label>`
     ).join('');
 
     grid.querySelectorAll('[data-hide-flag]').forEach((cb) => {
@@ -1493,7 +1458,6 @@
   function renderAttributesList() {
     const list = $('itemAttrList');
     const attrs = state.item.attributes;
-
     if (!attrs.length) {
       list.innerHTML = `<div style="font-size:0.76rem;color:var(--text-muted);padding:4px 2px;">${escapeHtml(t().noAttrs)}</div>`;
       return;
@@ -1501,16 +1465,9 @@
 
     list.innerHTML = attrs
       .map((a, idx) => {
-        const attrOpts = Data.ATTRIBUTES.map(
-          (m) => `<option value="${m.id}" ${a.id === m.id ? 'selected' : ''}>${escapeHtml(m.name)}</option>`
-        ).join('');
-        const opOpts = Data.ATTRIBUTE_OPS.map(
-          (o) => `<option value="${o.id}" ${a.operation === o.id ? 'selected' : ''}>${escapeHtml(o.label)}</option>`
-        ).join('');
-        const slotOpts = Data.ATTRIBUTE_SLOTS.map(
-          (s) => `<option value="${s.id}" ${a.slot === s.id ? 'selected' : ''}>${escapeHtml(s.label)}</option>`
-        ).join('');
-
+        const attrOpts = Data.ATTRIBUTES.map((m) => `<option value="${m.id}" ${a.id === m.id ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
+        const opOpts = Data.ATTRIBUTE_OPS.map((o) => `<option value="${o.id}" ${a.operation === o.id ? 'selected' : ''}>${escapeHtml(o.label)}</option>`).join('');
+        const slotOpts = Data.ATTRIBUTE_SLOTS.map((s) => `<option value="${s.id}" ${a.slot === s.id ? 'selected' : ''}>${escapeHtml(s.label)}</option>`).join('');
         return `
           <div class="attr-row" data-attr-idx="${idx}">
             <select class="select-input" data-attr-field="id">${attrOpts}</select>
@@ -1526,8 +1483,7 @@
     list.querySelectorAll('.attr-row').forEach((row) => {
       const idx = parseInt(row.dataset.attrIdx, 10);
       row.querySelectorAll('[data-attr-field]').forEach((el) => {
-        const ev = el.tagName === 'SELECT' ? 'change' : 'input';
-        el.addEventListener(ev, () => {
+        el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
           const f = el.dataset.attrField;
           state.item.attributes[idx][f] = f === 'amount' ? Number(el.value) : el.value;
           updateAll();
@@ -1545,7 +1501,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. RENDEROWANIE MODUŁU 2: KSIĄŻKI (written_book)
+     10. MODUŁ 2: KSIĄŻKI, MODUŁ 3: TABLICZKI, MODUŁ 4: CZAT
      ------------------------------------------------------------------------ */
   function renderBookModule() {
     const bk = state.book;
@@ -1561,9 +1517,7 @@
 
     const bar = $('bookPagesBar');
     bar.innerHTML = bk.pages
-      .map(
-        (_, idx) => `<button type="button" class="book-page-tab ${idx === ui.activeBookPage ? 'active' : ''}" data-book-page="${idx}">${escapeHtml(t().pageLabel)} ${idx + 1}</button>`
-      )
+      .map((_, idx) => `<button type="button" class="book-page-tab ${idx === ui.activeBookPage ? 'active' : ''}" data-book-page="${idx}">${escapeHtml(t().pageLabel)} ${idx + 1}</button>`)
       .join('');
 
     bar.querySelectorAll('[data-book-page]').forEach((btn) => {
@@ -1588,17 +1542,12 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     10. RENDEROWANIE MODUŁU 3: TABLICZKI
-     ------------------------------------------------------------------------ */
   function renderSignModule() {
     const sg = state.sign;
     const ver = Data.getVersion(state.versionId);
 
     const modeSel = $('signMode');
-    modeSel.innerHTML = Data.SIGN_MODES.map(
-      (m) => `<option value="${m.id}" ${sg.signMode === m.id ? 'selected' : ''}>${escapeHtml(m.label)}</option>`
-    ).join('');
+    modeSel.innerHTML = Data.SIGN_MODES.map((m) => `<option value="${m.id}" ${sg.signMode === m.id ? 'selected' : ''}>${escapeHtml(m.label)}</option>`).join('');
 
     const modeMeta = Data.SIGN_MODES.find((m) => m.id === sg.signMode) || Data.SIGN_MODES[0];
     $('signTargetWrap').style.display = modeMeta.cmd === 'give' ? 'flex' : 'none';
@@ -1612,12 +1561,7 @@
 
     const woodGrid = $('signWoodGrid');
     woodGrid.innerHTML = Data.SIGN_WOODS.map(
-      (w) => `
-        <button type="button" class="wood-chip ${sg.wood === w.id ? 'active' : ''}" data-sign-wood="${w.id}">
-          <span class="wood-swatch" style="background:${w.board};border-color:${w.border};"></span>
-          <span>${escapeHtml(w.name)}</span>
-        </button>
-      `
+      (w) => `<button type="button" class="wood-chip ${sg.wood === w.id ? 'active' : ''}" data-sign-wood="${w.id}"><span class="wood-swatch" style="background:${w.board};border-color:${w.border};"></span><span>${escapeHtml(w.name)}</span></button>`
     ).join('');
     woodGrid.querySelectorAll('[data-sign-wood]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1627,12 +1571,8 @@
       });
     });
 
-    $('signSideSeg').querySelectorAll('[data-side]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.side === ui.activeSignSide);
-    });
-    $('signLinesTabs').querySelectorAll('[data-line]').forEach((btn) => {
-      btn.classList.toggle('active', parseInt(btn.dataset.line, 10) === ui.activeSignLine);
-    });
+    $('signSideSeg').querySelectorAll('[data-side]').forEach((btn) => btn.classList.toggle('active', btn.dataset.side === ui.activeSignSide));
+    $('signLinesTabs').querySelectorAll('[data-line]').forEach((btn) => btn.classList.toggle('active', parseInt(btn.dataset.line, 10) === ui.activeSignLine));
 
     const sideText = ui.activeSignSide === 'back' ? t().backSide : t().frontSide;
     $('signSideBadge').textContent = `${sideText} • ${t().lineLabel} ${ui.activeSignLine + 1}`;
@@ -1652,9 +1592,6 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     11. RENDEROWANIE MODUŁU 4: CZAT I NAPISY (/tellraw, /title, actionbar)
-     ------------------------------------------------------------------------ */
   function renderChatModule() {
     const ch = state.chat;
     $('chatTarget').value = ch.target || '@a';
@@ -1663,9 +1600,7 @@
     $('chatStay').value = ch.stay ?? 70;
     $('chatFadeOut').value = ch.fadeOut ?? 20;
 
-    $('chatModeSeg').querySelectorAll('[data-chat-mode]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.chatMode === ch.chatMode);
-    });
+    $('chatModeSeg').querySelectorAll('[data-chat-mode]').forEach((btn) => btn.classList.toggle('active', btn.dataset.chatMode === ch.chatMode));
 
     const isTellraw = ch.chatMode === 'tellraw';
     const isTitle = ch.chatMode === 'title';
@@ -1697,31 +1632,40 @@
   }
 
   /* ------------------------------------------------------------------------
-     12. AKTUALIZACJA PODGLĄDÓW MINECRAFTA I KOMPILACJA KOMENDY
+     11. PODGLĄDY MINECRAFTA I KOMPILACJA KOMEND
      ------------------------------------------------------------------------ */
+  function makeItemShortTag(id) {
+    const clean = String(id || 'item').replace(/^minecraft:/, '');
+    const words = clean.split('_').filter(Boolean);
+    if (words.length === 1) return words[0].slice(0, 4).toUpperCase();
+    return words.slice(0, 2).map((w) => w.slice(0, 2)).join('').toUpperCase();
+  }
+
   function renderItemPreview() {
     const it = state.item;
     const activeId = (it.customItemId || it.itemId || 'diamond_sword').replace(/^minecraft:/, '');
     const meta = Data.getItem(activeId);
 
-    $('prevItemIcon').textContent = meta ? meta.icon : '📦';
+    const iconEl = $('prevItemIcon');
+    iconEl.className = 'mc-item-showcase-tag';
+    iconEl.textContent = makeItemShortTag(activeId);
     $('prevItemTint').style.background = meta ? meta.tint : '#38bdf8';
+    $('prevItemTint').style.opacity = '0.32';
     $('prevItemGlint').style.display = it.enchants.length > 0 || activeId === 'enchanted_golden_apple' || activeId === 'nether_star' ? 'block' : 'none';
     $('prevItemCount').textContent = it.count > 1 ? String(it.count) : '';
 
     const hide = it.hideFlags || [];
     const lines = [];
 
-    // Nazwa przedmiotu
     const hasCustomName = Engine.hasAnyContent(it.nameSegments);
     const defaultNameColor = it.enchants.length > 0 ? '#55ffff' : '#ffffff';
     if (hasCustomName) {
       lines.push(`<div class="mc-tooltip-name">${renderSegmentsHtml(it.nameSegments, { fallbackColor: defaultNameColor })}</div>`);
     } else {
-      lines.push(`<div class="mc-tooltip-name" style="color:${defaultNameColor};">${escapeHtml(meta ? meta.name : activeId)}</div>`);
+      const displayName = meta ? Data.getItemDisplayName(meta, currentLang) : Data.formatIdToEnglish(activeId);
+      lines.push(`<div class="mc-tooltip-name" style="color:${defaultNameColor};">${escapeHtml(displayName)}</div>`);
     }
 
-    // Zaklęcia
     if (it.enchants.length > 0 && !hide.includes('enchantments')) {
       it.enchants.forEach((e) => {
         const em = Data.getEnchant(e.id);
@@ -1731,18 +1675,15 @@
       });
     }
 
-    // Lore
     (it.loreLines || []).forEach((line) => {
       if (!Engine.hasAnyContent(line)) return;
       lines.push(`<div class="mc-tooltip-lore">${renderSegmentsHtml(line, { fallbackColor: '#aa00aa' })}</div>`);
     });
 
-    // Unbreakable
     if (it.unbreakable && !hide.includes('unbreakable')) {
       lines.push(`<div class="mc-tooltip-unbreakable">${escapeHtml(t().unbreakableText)}</div>`);
     }
 
-    // Atrybuty
     if (it.attributes.length > 0 && !hide.includes('attributes')) {
       const grouped = {};
       it.attributes.forEach((a) => {
@@ -1807,23 +1748,15 @@
     for (let i = 0; i < 4; i++) {
       const lineEl = $(`prevSignLine${i}`);
       const segs = linesArr[i] || [];
-      if (segs.some((s) => s.clickAction === 'run_command' && String(s.clickValue || '').trim())) {
-        hasClick = true;
-      }
+      if (segs.some((s) => s.clickAction === 'run_command' && String(s.clickValue || '').trim())) hasClick = true;
       lineEl.classList.toggle('is-active-line', i === ui.activeSignLine);
-      lineEl.innerHTML = renderSegmentsHtml(segs, {
-        fallbackColor: wood.text,
-        interactive: true,
-        emptyHtml: '&nbsp;'
-      });
+      lineEl.innerHTML = renderSegmentsHtml(segs, { fallbackColor: wood.text, interactive: true, emptyHtml: '&nbsp;' });
       bindInteractivePreview(lineEl, $('prevSignHoverTip'));
     }
 
-    const pills = [
-      `<span class="header-stat-pill">${sg.waxed ? t().waxedBadge : t().unwaxedBadge}</span>`
-    ];
-    if (isGlowing) pills.push(`<span class="header-stat-pill">${t().glowingBadge}</span>`);
-    if (hasClick) pills.push(`<span class="header-stat-pill" style="color:#fde68a;border-color:rgba(251,191,36,0.4);">${t().clickReadyBadge}</span>`);
+    const pills = [`<span class="header-stat-pill">${escapeHtml(sg.waxed ? t().waxedBadge : t().unwaxedBadge)}</span>`];
+    if (isGlowing) pills.push(`<span class="header-stat-pill">${escapeHtml(t().glowingBadge)}</span>`);
+    if (hasClick) pills.push(`<span class="header-stat-pill" style="color:#fde68a;border-color:rgba(251,191,36,0.4);">${escapeHtml(t().clickReadyBadge)}</span>`);
     $('prevSignMetaBar').innerHTML = pills.join('');
   }
 
@@ -1857,7 +1790,6 @@
   function updateAll() {
     scheduleSaveState();
 
-    // Przełączanie widocznego podglądu
     ['item', 'book', 'sign', 'chat'].forEach((m) => {
       const el = $(`preview-${m}`);
       if (el) el.style.display = state.activeModule === m ? (m === 'chat' ? 'block' : 'flex') : 'none';
@@ -1866,7 +1798,6 @@
     const badgeKey = state.activeModule === 'chat' ? state.chat.chatMode : state.activeModule;
     $('previewModeBadge').textContent = t().previewBadges[badgeKey] || badgeKey;
 
-    // Render podglądu i kompilacja
     let compiled;
     if (state.activeModule === 'item') {
       renderItemPreview();
@@ -1902,53 +1833,33 @@
                  <button type="button" class="btn-link-subtle" data-copy-single="${idx}">${escapeHtml(t().copyBtn)}</button>
                </div>`
             : '';
-        return `
-          <div class="output-code-item">
-            ${multiHeader}
-            <div class="output-code" tabindex="0">${escapeHtml(cmd)}</div>
-          </div>
-        `;
+        return `<div class="output-code-item">${multiHeader}<div class="output-code" tabindex="0">${escapeHtml(cmd)}</div></div>`;
       })
       .join('');
 
     codeList.querySelectorAll('[data-copy-single]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = parseInt(btn.dataset.copySingle, 10);
-        copyText(compiled.commands[idx], t().copiedCmd);
-      });
+      btn.addEventListener('click', () => copyText(compiled.commands[parseInt(btn.dataset.copySingle, 10)], t().copiedCmd));
     });
 
-    // Ostrzeżenia i wskazówki
     const alerts = [];
-    if (stats.needsCommandBlock) {
-      alerts.push(`<div class="alert-warn">⚠️ ${escapeHtml(t().chatLimitWarn)}</div>`);
-    }
-    (compiled.warnings || []).forEach((w) => {
-      alerts.push(`<div class="alert-warn">⚠️ ${escapeHtml(w)}</div>`);
-    });
-    (compiled.notes || []).forEach((n) => {
-      alerts.push(`<div class="alert-note">ℹ️ ${escapeHtml(n)}</div>`);
-    });
+    if (stats.needsCommandBlock) alerts.push(`<div class="alert-warn">⚠️ ${escapeHtml(t().chatLimitWarn)}</div>`);
+    (compiled.warnings || []).forEach((w) => alerts.push(`<div class="alert-warn">⚠️ ${escapeHtml(w)}</div>`));
+    (compiled.notes || []).forEach((n) => alerts.push(`<div class="alert-note">ℹ️ ${escapeHtml(n)}</div>`));
     $('outputAlerts').innerHTML = alerts.join('');
   }
 
   /* ------------------------------------------------------------------------
-     13. GLOBALNY PASEK WERSJI, TRYBU SERWERA I PRESETÓW
+     12. GLOBALNY PASEK, PRESETY I TŁO KOSMOSU
      ------------------------------------------------------------------------ */
   function renderGlobalMeta() {
     const ver = Data.getVersion(state.versionId);
     const srv = Data.getServerMode(state.serverModeId);
 
-    $('selectMcVersion').innerHTML = Data.VERSIONS.map(
-      (v) => `<option value="${v.id}" ${v.id === state.versionId ? 'selected' : ''}>${escapeHtml(v.label)}</option>`
-    ).join('');
+    $('selectMcVersion').innerHTML = Data.VERSIONS.map((v) => `<option value="${v.id}" ${v.id === state.versionId ? 'selected' : ''}>${escapeHtml(v.label)}</option>`).join('');
+    $('selectServerMode').innerHTML = Data.SERVER_MODES.map((m) => `<option value="${m.id}" ${m.id === state.serverModeId ? 'selected' : ''}>${escapeHtml(m.label)}</option>`).join('');
 
-    $('selectServerMode').innerHTML = Data.SERVER_MODES.map(
-      (m) => `<option value="${m.id}" ${m.id === state.serverModeId ? 'selected' : ''}>${escapeHtml(m.label)}</option>`
-    ).join('');
-
-    $('headerVersionPill').textContent = `⚙️ ${ver.shortLabel}`;
-    $('headerServerPill').textContent = `🧩 ${srv.shortLabel}`;
+    $('headerVersionPill').textContent = ver.shortLabel;
+    $('headerServerPill').textContent = srv.shortLabel;
 
     $('versionInfoBox').innerHTML = `
       <div><strong>${escapeHtml(t().verInfoFormat)}</strong> ${escapeHtml(ver.shortLabel)}</div>
@@ -1961,14 +1872,8 @@
   function switchModule(modId) {
     if (!['item', 'book', 'sign', 'chat'].includes(modId)) return;
     state.activeModule = modId;
-
-    document.querySelectorAll('.module-btn[data-module]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.module === modId);
-    });
-    document.querySelectorAll('.gen-panel').forEach((p) => {
-      p.classList.toggle('active', p.id === `panel-${modId}`);
-    });
-
+    document.querySelectorAll('.module-btn[data-module]').forEach((btn) => btn.classList.toggle('active', btn.dataset.module === modId));
+    document.querySelectorAll('.gen-panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${modId}`));
     renderActiveModuleEditor();
     updateAll();
   }
@@ -1987,9 +1892,6 @@
     renderChatModule();
   }
 
-  /* ------------------------------------------------------------------------
-     14. MODAL BIBLIOTEKI PROJEKTÓW (localStorage: mcgen_presets_v1)
-     ------------------------------------------------------------------------ */
   function renderPresetsModal() {
     const list = loadPresets();
     const wrap = $('presetsList');
@@ -2074,9 +1976,6 @@
     showToast(t().presetSaved);
   }
 
-  /* ------------------------------------------------------------------------
-     15. TŁO KOSMOSU (#spaceCanvas — lekkie, spójne z Mecepy)
-     ------------------------------------------------------------------------ */
   function initSpaceCanvas() {
     const canvas = $('spaceCanvas');
     if (!canvas) return;
@@ -2120,10 +2019,7 @@
           s.a += s.da;
           if (s.a < 0.12 || s.a > 0.85) s.da *= -1;
           s.y -= s.vy;
-          if (s.y < -2) {
-            s.y = h + 2;
-            s.x = Math.random() * w;
-          }
+          if (s.y < -2) { s.y = h + 2; s.x = Math.random() * w; }
         }
         ctx.fillStyle = `rgba(226, 232, 240, ${s.a.toFixed(3)})`;
         ctx.beginPath();
@@ -2137,25 +2033,19 @@
 
     resize();
     global.addEventListener('resize', resize);
-
     if (!reduceMotion) {
       rafId = global.requestAnimationFrame(() => drawFrame(true));
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden && rafId) {
-          global.cancelAnimationFrame(rafId);
-          rafId = null;
-        } else if (!document.hidden && !rafId) {
-          rafId = global.requestAnimationFrame(() => drawFrame(true));
-        }
+        if (document.hidden && rafId) { global.cancelAnimationFrame(rafId); rafId = null; }
+        else if (!document.hidden && !rafId) { rafId = global.requestAnimationFrame(() => drawFrame(true)); }
       });
     }
   }
 
   /* ------------------------------------------------------------------------
-     16. PODPIĘCIE WSZYSTKICH ZDARZEŃ INTERFEJSU
+     13. PODPIĘCIE ZDARZEŃ INTERFEJSU (w tym delegacja na liście 650+ itemów)
      ------------------------------------------------------------------------ */
   function bindEvents() {
-    // Globalne selektory wersji i trybu serwera
     $('selectMcVersion').addEventListener('change', (e) => {
       state.versionId = e.target.value;
       renderGlobalMeta();
@@ -2169,16 +2059,39 @@
       updateAll();
     });
 
-    // Języki PL / EN / ES
     document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyLanguage(btn.dataset.lang, true);
-      });
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang, true));
     });
 
-    // Przełącznik modułów
     document.querySelectorAll('.module-btn[data-module]').forEach((btn) => {
       btn.addEventListener('click', () => switchModule(btn.dataset.module));
+    });
+
+    // Delegacja kliknięć w liście przedmiotów (błyskawiczne działanie dla 650+ pozycji)
+    $('itemInvGrid').addEventListener('click', (e) => {
+      const customBtn = e.target.closest('[data-use-custom-id]');
+      if (customBtn) {
+        const cid = customBtn.dataset.useCustomId;
+        state.item.customItemId = cid;
+        $('itemCustomId').value = cid;
+        $('itemSelectedBadge').textContent = cid;
+        $('itemHeadWrap').style.display = cid === 'player_head' ? 'flex' : 'none';
+        renderItemGrid();
+        renderEnchantList();
+        updateAll();
+        showToast(t().customIdApplied(cid));
+        return;
+      }
+      const row = e.target.closest('[data-pick-item]');
+      if (!row) return;
+      state.item.itemId = row.dataset.pickItem;
+      state.item.customItemId = '';
+      $('itemCustomId').value = '';
+      $('itemSelectedBadge').textContent = state.item.itemId;
+      $('itemHeadWrap').style.display = state.item.itemId === 'player_head' ? 'flex' : 'none';
+      renderItemGrid();
+      renderEnchantList();
+      updateAll();
     });
 
     // --- ITEM ---
@@ -2190,6 +2103,7 @@
       $('itemSelectedBadge').textContent = activeId;
       $('itemHeadWrap').style.display = activeId === 'player_head' ? 'flex' : 'none';
       renderItemGrid();
+      renderEnchantList();
       updateAll();
     });
     $('itemHeadOwner').addEventListener('input', (e) => { state.item.headOwner = e.target.value; updateAll(); });
@@ -2220,12 +2134,7 @@
     });
 
     $('btnAddAttr').addEventListener('click', () => {
-      state.item.attributes.push({
-        id: 'attack_damage',
-        amount: 10,
-        operation: 'add_value',
-        slot: 'mainhand'
-      });
+      state.item.attributes.push({ id: 'attack_damage', amount: 10, operation: 'add_value', slot: 'mainhand' });
       renderAttributesList();
       updateAll();
     });
@@ -2244,8 +2153,7 @@
       updateAll();
     });
     $('btnBookDupPage').addEventListener('click', () => {
-      const clone = JSON.parse(JSON.stringify(state.book.pages[ui.activeBookPage]));
-      state.book.pages.splice(ui.activeBookPage + 1, 0, clone);
+      state.book.pages.splice(ui.activeBookPage + 1, 0, JSON.parse(JSON.stringify(state.book.pages[ui.activeBookPage])));
       ui.activeBookPage++;
       ui.rteSegIdx.bookPage = 0;
       renderBookModule();
@@ -2302,11 +2210,7 @@
     });
 
     // --- SIGN ---
-    $('signMode').addEventListener('change', (e) => {
-      state.sign.signMode = e.target.value;
-      renderSignModule();
-      updateAll();
-    });
+    $('signMode').addEventListener('change', (e) => { state.sign.signMode = e.target.value; renderSignModule(); updateAll(); });
     $('signTarget').addEventListener('input', (e) => { state.sign.target = e.target.value; updateAll(); });
     $('signCoords').addEventListener('input', (e) => { state.sign.coords = e.target.value; updateAll(); });
     $('signWaxed').addEventListener('change', (e) => { state.sign.waxed = e.target.checked; updateAll(); });
@@ -2314,34 +2218,14 @@
     $('signGlowingBack').addEventListener('change', (e) => { state.sign.glowingBack = e.target.checked; updateAll(); });
 
     $('signSideSeg').querySelectorAll('[data-side]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        ui.activeSignSide = btn.dataset.side;
-        ui.rteSegIdx.signLine = 0;
-        renderSignModule();
-        updateAll();
-      });
+      btn.addEventListener('click', () => { ui.activeSignSide = btn.dataset.side; ui.rteSegIdx.signLine = 0; renderSignModule(); updateAll(); });
     });
-
     $('signLinesTabs').querySelectorAll('[data-line]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        ui.activeSignLine = parseInt(btn.dataset.line, 10) || 0;
-        ui.rteSegIdx.signLine = 0;
-        renderSignModule();
-        updateAll();
-      });
+      btn.addEventListener('click', () => { ui.activeSignLine = parseInt(btn.dataset.line, 10) || 0; ui.rteSegIdx.signLine = 0; renderSignModule(); updateAll(); });
     });
-
-    // Kliknięcie linii bezpośrednio na podglądzie tabliczki przełącza aktywną linię edytora
     for (let i = 0; i < 4; i++) {
       const lineEl = $(`prevSignLine${i}`);
-      if (lineEl) {
-        lineEl.addEventListener('click', () => {
-          ui.activeSignLine = i;
-          ui.rteSegIdx.signLine = 0;
-          renderSignModule();
-          updateAll();
-        });
-      }
+      if (lineEl) lineEl.addEventListener('click', () => { ui.activeSignLine = i; ui.rteSegIdx.signLine = 0; renderSignModule(); updateAll(); });
     }
 
     // --- CHAT / TITLE ---
@@ -2352,12 +2236,7 @@
     $('chatFadeOut').addEventListener('input', (e) => { state.chat.fadeOut = Math.max(0, parseInt(e.target.value, 10) || 0); updateAll(); });
 
     $('chatModeSeg').querySelectorAll('[data-chat-mode]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.chat.chatMode = btn.dataset.chatMode;
-        ui.rteSegIdx.chatMain = 0;
-        renderChatModule();
-        updateAll();
-      });
+      btn.addEventListener('click', () => { state.chat.chatMode = btn.dataset.chatMode; ui.rteSegIdx.chatMain = 0; renderChatModule(); updateAll(); });
     });
 
     $('btnChatInsertButton').addEventListener('click', () => {
@@ -2380,64 +2259,44 @@
       updateAll();
     });
 
-    // --- AKCJE KOMEND I PROJEKTÓW ---
+    // --- KOMENDY I PRESETY ---
     $('btnCopyAllCommands').addEventListener('click', () => {
       const cmds = ui.lastCompiled.commands || [];
       if (!cmds.length) return;
       copyText(cmds.join('\n'), cmds.length > 1 ? t().copiedAll : t().copiedCmd);
     });
-
-    $('btnCopyCmdBlock').addEventListener('click', () => {
-      copyText(Engine.getCommandBlockGive(state.serverModeId), t().copiedCmdBlock);
-    });
-
+    $('btnCopyCmdBlock').addEventListener('click', () => copyText(Engine.getCommandBlockGive(state.serverModeId), t().copiedCmdBlock));
     $('btnOpenPresets').addEventListener('click', openPresetsModal);
     $('btnQuickSavePreset').addEventListener('click', openPresetsModal);
     $('btnClosePresets').addEventListener('click', closePresetsModal);
     $('btnSavePresetConfirm').addEventListener('click', saveCurrentAsPreset);
-    $('presetNameInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') saveCurrentAsPreset();
-    });
-    $('modalPresets').addEventListener('click', (e) => {
-      if (e.target === $('modalPresets')) closePresetsModal();
-    });
+    $('presetNameInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveCurrentAsPreset(); });
+    $('modalPresets').addEventListener('click', (e) => { if (e.target === $('modalPresets')) closePresetsModal(); });
 
     $('btnResetModule').addEventListener('click', () => {
-      if (state.activeModule === 'item') {
-        state.item = createDefaultItemState();
-        ui.activeLoreIdx = 0;
-      } else if (state.activeModule === 'book') {
-        state.book = createDefaultBookState();
-        ui.activeBookPage = 0;
-      } else if (state.activeModule === 'sign') {
-        state.sign = createDefaultSignState();
-        ui.activeSignSide = 'front';
-        ui.activeSignLine = 0;
-      } else {
-        state.chat = createDefaultChatState();
-      }
+      if (state.activeModule === 'item') { state.item = createDefaultItemState(); ui.activeLoreIdx = 0; }
+      else if (state.activeModule === 'book') { state.book = createDefaultBookState(); ui.activeBookPage = 0; }
+      else if (state.activeModule === 'sign') { state.sign = createDefaultSignState(); ui.activeSignSide = 'front'; ui.activeSignLine = 0; }
+      else { state.chat = createDefaultChatState(); }
       Object.keys(ui.rteSegIdx).forEach((k) => { ui.rteSegIdx[k] = 0; });
       renderActiveModuleEditor();
       updateAll();
       showToast(t().moduleReset);
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closePresetsModal();
-    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePresetsModal(); });
   }
 
   /* ------------------------------------------------------------------------
-     17. START APLIKACJI
+     14. START APLIKACJI
      ------------------------------------------------------------------------ */
   function init() {
+    injectItemListStyles();
     initSpaceCanvas();
     bindEvents();
     applyLanguage(currentLang, false);
     renderGlobalMeta();
     switchModule(state.activeModule);
-
-    // Sygnał gotowości dla strażnika skryptów w index.html
     global.__MECEPY_MC_READY__ = true;
   }
 
