@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080c" />
+  <title>Minecraft Studio Komend — MECEPY</title>
+  <meta name="description" content="Zaawansowany generator komend do Minecraft Java Edition (1.8–26.x) z obsługą EssentialsX: przedmioty, zaklęcia, klikalne książki, tabliczki, /tellraw i /title." />
+  <meta name="author" content="Mecepy" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=1" />
+
+  <!-- Krytyczne style przełącznika języków oraz strażnika blokerów (działają nawet bez JS i style.css) -->
+  <style>
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 9px;
+      background: rgba(14, 16, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.74rem;
+      color: #686e7e;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #a1a7b5;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+    .lang-btn:hover {
+      color: #f3f4f6;
+    }
+    .lang-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    html.mecepy-guard-lock,
+    body.mecepy-guard-lock {
+      overflow: hidden !important;
+    }
+    .mecepy-guard-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(4, 5, 9, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #f3f4f6;
+    }
+    .mecepy-noscript-backdrop {
+      z-index: 9999;
+      background: #07080c;
+    }
+    .mecepy-guard-box {
+      width: 100%;
+      max-width: 500px;
+      background: #0f1117;
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .mecepy-guard-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.36);
+      color: #fca5a5;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .mecepy-guard-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #f3f4f6;
+    }
+    .mecepy-guard-text {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #a1a7b5;
+    }
+    .mecepy-guard-text strong {
+      color: #f3f4f6;
+      font-weight: 600;
+    }
+    .mecepy-guard-files {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(6, 7, 11, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mecepy-guard-file {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      color: #fecaca;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+    }
+    .mecepy-guard-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 9px;
+      padding-top: 4px;
+    }
+    .mecepy-guard-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
+    }
+    .mecepy-guard-btn:active {
+      transform: scale(0.98);
+    }
+    .mecepy-guard-primary {
+      background: #f3f4f6;
+      border: 1px solid #f3f4f6;
+      color: #07080c;
+      font-weight: 700;
+    }
+    .mecepy-guard-primary:hover {
+      background: #ffffff;
+    }
+    .mecepy-guard-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #a1a7b5;
+    }
+    .mecepy-guard-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #f3f4f6;
+    }
+    @media (max-width: 480px) {
+      .mecepy-guard-box { padding: 18px; }
+      .mecepy-guard-actions { grid-template-columns: 1fr; }
+      .mecepy-guard-primary { order: -1; }
+    }
+  </style>
+
+  <script>
+    window.__MECEPY_BLOCKED_SCRIPTS__ = [];
+    window.__mecepyScriptErr = function (file) {
+      if (window.__MECEPY_BLOCKED_SCRIPTS__.indexOf(file) === -1) {
+        window.__MECEPY_BLOCKED_SCRIPTS__.push(file);
+      }
+    };
+  </script>
+</head>
+<body>
+  <!-- WARSTWA 1: Pełna blokada przy wyłączonym JavaScript / NoScript -->
+  <noscript>
+    <div class="mecepy-guard-backdrop mecepy-noscript-backdrop" role="alertdialog" aria-modal="true">
+      <div class="mecepy-guard-box">
+        <span class="mecepy-guard-badge">Blokada skryptów wykryta</span>
+        <h2 class="mecepy-guard-title">Włącz JavaScript, aby korzystać z Minecraft Studio Komend</h2>
+        <p class="mecepy-guard-text">
+          Twoja przeglądarka lub wtyczka całkowicie blokuje działanie skryptów. Ta strona <strong>nie zawiera reklam</strong>, ale kompilator komend, podglądy Minecrafta, motywy, licencja i regulamin działają w całości lokalnie w JavaScript.
+        </p>
+        <p class="mecepy-guard-text">
+          Wyłącz bloker skryptów (lub dodaj <strong>mecepy.github.io</strong> do wyjątków), a następnie odśwież stronę.
+        </p>
+        <div class="mecepy-guard-actions">
+          <a href="https://www.google.com" class="mecepy-guard-btn mecepy-guard-secondary">Wyjdź ze strony</a>
+          <a href="" class="mecepy-guard-btn mecepy-guard-primary">Wyłączyłem bloker — odśwież</a>
+        </div>
+      </div>
+    </div>
+  </noscript>
+
+  <canvas id="spaceCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- GÓRNY PASEK NAWIGACJI, WERSJI, TRYBU SERWERA I JĘZYKÓW -->
+    <nav class="topbar" aria-label="Nawigacja i ustawienia globalne">
+      <a class="home-link" href="/">
+        <span>←</span>
+        <span data-pl="Strona główna" data-en="Home" data-es="Inicio">Strona główna</span>
+      </a>
+
+      <div class="topbar-controls">
+        <div class="topbar-select-group">
+          <label class="topbar-select-lbl" for="selectMcVersion" data-pl="Wersja" data-en="Version" data-es="Versión">Wersja</label>
+          <select id="selectMcVersion" class="topbar-select" aria-label="Wersja Minecraft Java Edition"></select>
+        </div>
+
+        <div class="topbar-select-group">
+          <label class="topbar-select-lbl" for="selectServerMode" data-pl="Serwer" data-en="Server" data-es="Servidor">Serwer</label>
+          <select id="selectServerMode" class="topbar-select" aria-label="Tryb serwera / EssentialsX"></select>
+        </div>
+
+        <button id="btnOpenPresets" class="icon-btn" type="button" title="Zapisane projekty">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          <span class="btn-lbl" data-pl="Projekty" data-en="Presets" data-es="Proyectos">Projekty</span>
+        </button>
+
+        <div class="lang-switcher" aria-label="Wybór języka / Language">
+          <button type="button" class="lang-btn active" data-lang="pl">PL</button>
+          <span>/</span>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <span>/</span>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- BEZRAMKOWY NAGŁÓWEK W STYLU MECEPY -->
+    <header class="page-header">
+      <div class="page-header-left">
+        <div class="page-title-row">
+          <h1 class="page-title" data-pl="STUDIO KOMEND MC" data-en="MC COMMAND STUDIO" data-es="ESTUDIO COMANDOS MC">STUDIO KOMEND MC</h1>
+        </div>
+        <p class="page-subtitle" data-pl="Klikalny generator komend Minecraft Java (1.8–26.x) z obsługą Vanilla i EssentialsX." data-en="Interactive Minecraft Java command generator (1.8–26.x) with Vanilla and EssentialsX support." data-es="Generador interactivo de comandos para Minecraft Java (1.8–26.x) con soporte Vanilla y EssentialsX.">Klikalny generator komend Minecraft Java (1.8–26.x) z obsługą Vanilla i EssentialsX.</p>
+      </div>
+      <div class="page-header-meta">
+        <span id="seasonPillBadge" class="season-pill-badge"></span>
+        <span id="headerVersionPill" class="header-stat-pill">⚙️ 1.21.5+</span>
+        <span id="headerServerPill" class="header-stat-pill">🧩 Vanilla</span>
+      </div>
+    </header>
+
+    <!-- GŁÓWNA PRZESTRZEŃ ROBOCZA 16:9 -->
+    <div class="studio-layout">
+      <!-- LEWY PASEK MODUŁÓW -->
+      <aside class="module-rail" aria-label="Wybór generatora">
+        <div class="panel-box">
+          <div class="section-title">
+            <span data-pl="Generatory" data-en="Generators" data-es="Generadores">Generatory</span>
+            <span>4</span>
+          </div>
+          <div class="module-list">
+            <button type="button" class="module-btn active" data-module="item">
+              <span class="module-btn-icon" aria-hidden="true">⚒️</span>
+              <span class="module-btn-text">
+                <span class="module-btn-name" data-pl="Przedmioty" data-en="Items" data-es="Objetos">Przedmioty</span>
+                <span class="module-btn-sub">/give • Kowadło • NBT</span>
+              </span>
+            </button>
+
+            <button type="button" class="module-btn" data-module="book">
+              <span class="module-btn-icon" aria-hidden="true">📖</span>
+              <span class="module-btn-text">
+                <span class="module-btn-name" data-pl="Książki" data-en="Books" data-es="Libros">Książki</span>
+                <span class="module-btn-sub" data-pl="Klikalne strony i akcje" data-en="Clickable pages & actions" data-es="Páginas y acciones clicables">Klikalne strony i akcje</span>
+              </span>
+            </button>
+
+            <button type="button" class="module-btn" data-module="sign">
+              <span class="module-btn-icon" aria-hidden="true">🪧</span>
+              <span class="module-btn-text">
+                <span class="module-btn-name" data-pl="Tabliczki" data-en="Signs" data-es="Carteles">Tabliczki</span>
+                <span class="module-btn-sub" data-pl="Przód/tył • komendy" data-en="Front/back • commands" data-es="Frente/dorso • comandos">Przód/tył • komendy</span>
+              </span>
+            </button>
+
+            <button type="button" class="module-btn" data-module="chat">
+              <span class="module-btn-icon" aria-hidden="true">💬</span>
+              <span class="module-btn-text">
+                <span class="module-btn-name" data-pl="Czat i napisy" data-en="Chat & Titles" data-es="Chat y Títulos">Czat i napisy</span>
+                <span class="module-btn-sub">/tellraw • /title • bar</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="section-title">
+            <span data-pl="Aktywny profil" data-en="Active profile" data-es="Perfil activo">Aktywny profil</span>
+          </div>
+          <div id="versionInfoBox" class="version-info-box"></div>
+        </div>
+      </aside>
+
+      <!-- ŚRODKOWA KOLUMNA: EDYTORY W STYLU GUI MINECRAFTA -->
+      <main class="editor-column">
+
+        <!-- ==================== MODUŁ 1: PRZEDMIOTY (/give) ==================== -->
+        <section id="panel-item" class="gen-panel active" aria-label="Generator przedmiotów">
+          <!-- OKNO 1: EKWIPUNEK I WYBÓR PRZEDMIOTU -->
+          <div class="mc-gui-window">
+            <div class="mc-gui-header">
+              <span class="mc-gui-title">
+                <span aria-hidden="true">🎒</span>
+                <span data-pl="Ekwipunek — Wybór przedmiotu" data-en="Inventory — Item Picker" data-es="Inventario — Selector de objeto">Ekwipunek — Wybór przedmiotu</span>
+              </span>
+              <span id="itemSelectedBadge" class="mc-gui-badge">diamond_sword</span>
+            </div>
+
+            <div class="field-grid-3">
+              <div class="field">
+                <label class="field-label" for="itemTarget" data-pl="Odbiorca (@p / nick)" data-en="Target (@p / player)" data-es="Objetivo (@p / jugador)">Odbiorca (@p / nick)</label>
+                <input id="itemTarget" class="text-input" type="text" value="@p" list="mcTargetPresets" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="itemCount" data-pl="Ilość" data-en="Count" data-es="Cantidad">Ilość</label>
+                <input id="itemCount" class="num-input" type="number" value="1" min="1" max="6400" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="itemCustomId" data-pl="Własne ID (opcjonalnie)" data-en="Custom ID (optional)" data-es="ID personalizado (opcional)">Własne ID (opcjonalnie)</label>
+                <input id="itemCustomId" class="text-input" type="text" data-ph-pl="np. netherite_chestplate" data-ph-en="e.g. netherite_chestplate" data-ph-es="ej. netherite_chestplate" placeholder="np. netherite_chestplate" autocomplete="off" />
+              </div>
+            </div>
+
+            <div id="itemHeadWrap" class="field" style="display:none;">
+              <label class="field-label" for="itemHeadOwner" data-pl="Nick właściciela głowy (player_head)" data-en="Player head owner name" data-es="Nombre del dueño de la cabeza">Nick właściciela głowy (player_head)</label>
+              <input id="itemHeadOwner" class="text-input" type="text" data-ph-pl="np. Mecepy, Notch, MHF_Chest..." data-ph-en="e.g. Mecepy, Notch, MHF_Chest..." data-ph-es="ej. Mecepy, Notch, MHF_Chest..." placeholder="np. Mecepy, Notch, MHF_Chest..." autocomplete="off" />
+            </div>
+
+            <div class="field-grid-2">
+              <div class="field">
+                <label class="field-label" for="itemSearch" data-pl="Szukaj przedmiotu" data-en="Search item" data-es="Buscar objeto">Szukaj przedmiotu</label>
+                <input id="itemSearch" class="text-input" type="text" data-ph-pl="Wpisz nazwę lub ID..." data-ph-en="Type name or ID..." data-ph-es="Escribe nombre o ID..." placeholder="Wpisz nazwę lub ID..." autocomplete="off" />
+              </div>
+              <div class="field">
+                <span class="field-label" data-pl="Kategoria" data-en="Category" data-es="Categoría">Kategoria</span>
+                <div id="itemCatPills" class="cat-pills"></div>
+              </div>
+            </div>
+
+            <div id="itemInvGrid" class="mc-inv-grid" role="listbox" aria-label="Lista przedmiotów Minecraft"></div>
+          </div>
+
+          <!-- OKNO 2: KOWADŁO — NAZWA I LORE -->
+          <div class="mc-gui-window">
+            <div class="mc-gui-header">
+              <span class="mc-gui-title">
+                <span aria-hidden="true">⚒️</span>
+                <span data-pl="Kowadło — Nazwa i opis (Lore)" data-en="Anvil — Custom Name & Lore" data-es="Yunque — Nombre y descripción (Lore)">Kowadło — Nazwa i opis (Lore)</span>
+              </span>
+              <span class="mc-gui-badge">HEX / Gradient</span>
+            </div>
+
+            <div class="mc-anvil-strip">
+              <div class="mc-anvil-icon" aria-hidden="true">⚒️</div>
+              <div style="font-size:0.78rem;color:var(--text-secondary);line-height:1.4;">
+                <strong style="color:var(--text);" data-pl="Nazwa własna przedmiotu" data-en="Custom item name" data-es="Nombre personalizado del objeto">Nazwa własna przedmiotu</strong><br />
+                <span data-pl="Możesz łączyć dowolne kolory, gradienty HEX i style w jednej nazwie." data-en="Combine multiple colors, HEX gradients, and styles in one item name." data-es="Combina colores, degradados HEX y estilos en un mismo nombre.">Możesz łączyć dowolne kolory, gradienty HEX i style w jednej nazwie.</span>
+              </div>
+            </div>
+
+            <div id="rteItemName"></div>
+
+            <div class="mc-panel-inset" style="display:flex;flex-direction:column;gap:9px;">
+              <div class="rte-head">
+                <span class="rte-title" data-pl="Linie opisu (Lore)" data-en="Lore lines" data-es="Líneas de Lore">Linie opisu (Lore)</span>
+                <button id="btnAddLoreLine" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-pl="+ Dodaj linię opisu" data-en="+ Add lore line" data-es="+ Añadir línea">+ Dodaj linię opisu</button>
+              </div>
+              <div id="itemLoreList" class="lore-list"></div>
+              <div id="rteItemLore"></div>
+            </div>
+          </div>
+
+          <!-- OKNO 3: STÓŁ DO ZAKLINANIA -->
+          <div class="mc-gui-window">
+            <div class="mc-gui-header">
+              <span class="mc-gui-title">
+                <span aria-hidden="true">✨</span>
+                <span data-pl="Stół do zaklinania (Enchants)" data-en="Enchanting Table" data-es="Mesa de encantamientos">Stół do zaklinania (Enchants)</span>
+              </span>
+              <span id="itemEnchantCountBadge" class="mc-gui-badge">0</span>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <input id="enchantSearch" class="text-input" style="flex:1;min-width:170px;" type="text" data-ph-pl="Szukaj zaklęcia (np. ostrość, sharpness)..." data-ph-en="Search enchant (e.g. sharpness, mending)..." data-ph-es="Buscar encantamiento..." placeholder="Szukaj zaklęcia (np. ostrość, sharpness)..." autocomplete="off" />
+
+              <div id="enchantFilterSeg" class="seg-control">
+                <button type="button" class="seg-btn active" data-filter="matching" data-pl="Pasujące" data-en="Matching" data-es="Compatibles">Pasujące</button>
+                <button type="button" class="seg-btn" data-filter="all" data-pl="Wszystkie (42)" data-en="All (42)" data-es="Todos (42)">Wszystkie (42)</button>
+              </div>
+
+              <button id="btnClearEnchants" type="button" class="btn-outline" data-pl="Wyczyść" data-en="Clear" data-es="Limpiar">Wyczyść</button>
+            </div>
+
+            <div id="enchantList" class="enchant-list"></div>
+          </div>
+
+          <!-- OKNO 4: ATRYBUTY, HIDEFLAGS, UNBREAKABLE, CUSTOMMODELDATA -->
+          <div class="mc-gui-window">
+            <div class="mc-gui-header">
+              <span class="mc-gui-title">
+                <span aria-hidden="true">🧪</span>
+                <span data-pl="Zaawansowane — Atrybuty i flagi" data-en="Advanced — Attributes & Flags" data-es="Avanzado — Atributos y banderas">Zaawansowane — Atrybuty i flagi</span>
+              </span>
+              <span class="mc-gui-badge">NBT / Components</span>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="field">
+                <span class="field-label" data-pl="Trwałość" data-en="Durability" data-es="Durabilidad">Trwałość</span>
+                <label class="check-pill" style="width:fit-content;">
+                  <input id="itemUnbreakable" type="checkbox" />
+                  <span data-pl="Niezniszczalny (Unbreakable)" data-en="Unbreakable" data-es="Irrompible (Unbreakable)">Niezniszczalny (Unbreakable)</span>
+                </label>
+              </div>
+              <div class="field">
+                <label class="field-label" for="itemCustomModelData" data-pl="CustomModelData (Resource Pack)" data-en="CustomModelData (Resource Pack)" data-es="CustomModelData (Pack de recursos)">CustomModelData (Resource Pack)</label>
+                <input id="itemCustomModelData" class="text-input" type="text" data-ph-pl="np. 1001 lub tekst (1.21.4+)" data-ph-en="e.g. 1001 or string (1.21.4+)" data-ph-es="ej. 1001 o texto (1.21.4+)" placeholder="np. 1001 lub tekst (1.21.4+)" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label" data-pl="Ukrywanie elementów opisu (HideFlags / tooltip_display)" data-en="Hide tooltip elements (HideFlags / tooltip_display)" data-es="Ocultar elementos del tooltip (HideFlags)">Ukrywanie elementów opisu (HideFlags / tooltip_display)</span>
+              <div id="itemHideFlagsGrid" class="check-grid"></div>
+            </div>
+
+            <div class="mc-panel-inset" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="rte-head">
+                <span class="rte-title" data-pl="Modyfikatory atrybutów (Obrażenia, HP, Pancerz, Skala)" data-en="Attribute Modifiers (Damage, HP, Armor, Scale)" data-es="Modificadores de atributos (Daño, Vida, Armadura)">Modyfikatory atrybutów (Obrażenia, HP, Pancerz, Skala)</span>
+                <button id="btnAddAttr" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-pl="+ Dodaj atrybut" data-en="+ Add attribute" data-es="+ Añadir atributo">+ Dodaj atrybut</button>
+              </div>
+              <div id="itemAttrList" class="attr-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MODUŁ 2: KLIKALNE KSIĄŻKI ==================== -->
+        <section id="panel-book" class="gen-panel" aria-label="Generator książek">
+          <div class="mc-gui-window">
+            <div class="mc-gui-header">
+              <span class="mc-gui-title">
+                <span aria-hidden="true">📖</span>
+                <span data-pl="Okładka i dane książki" data-en="Book Cover & Metadata" data-es="Portada y metadatos del libro">Okładka i dane książki</span>
+              </span>
+              <span class="mc-gui-badge">written_book</span>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="field">
+                <label class="field-label" for="bookTarget" data-pl="Odbiorca (@p / nick)" data-en="Target (@p / player)" data-es="Objetivo (@p / jugador)">Odbiorca (@p / nick)</label>
+                <input id="bookTarget" class="text-input" type="text" value="@p" list="mcTargetPresets" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="bookGeneration" data-pl="Pokolenie książki" data-en="Book generation" data-es="Generación del libro">Pokolenie książki</label>
+                <select id="bookGeneration" class="select-input">
+                  <option value="0" data-pl="Oryginał (0)" data-en="Original (0)" data-es="Original (0)">Oryginał (0)</option>
+                  <option value="1" data-pl="Kopia oryginału (1)" data-en="Copy of original (1)" data-es="Copia del original (1)">Kopia oryginału (1)</option>
+                  <option value="2" data-pl="Kopia kopii (2)" data-en="Copy of a copy (2)" data-es="Copia de copia (2)">Kopia kopii (2)</option>
+                  <option value="3" data-pl="Podarta (3)" data-en="Tattered (3)" data-es="Destrozado (3)">Podarta (3)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="bookTitle" data-pl="Tytuł (maks. 32 znaki)" data-en="Title (max 32 chars)" data-es="Título (máx. 32 caracteres)">Tytuł (maks. 32 znaki)</label>
+                <input id="bookTitle" class="text-input" type="text" maxlength="32" value="Menu Serwera" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="bookAuthor" data-pl="Autor" data-en="Author" data-es="Autor">Autor</label>
+                <input id="bookAuthor" class="text-input" type="text" maxlength="32" value="Mecepy" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+
+          <div class="mc-gui-window">
+            <div class="mc-gui-header">
+              <span class="mc-gui-title">
+                <span aria-hidden="true">✒️</span>
+                <span data-pl="Strony i klikalne guziki" data-en="Pages & Clickable Buttons" data-es="Páginas y botones clicables">Strony i klikalne guziki</span>
+              </span>
+              <span id="bookPageCountBadge" class="mc-gui-badge">1 str.</span>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div id="bookPagesBar" class="book-pages-bar"></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button id="btnBookAddPage" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-pl="+ Strona" data-en="+ Page" data-es="+ Página">+ Strona</button>
+                <button id="btnBookDupPage" type="button" class="mc-btn mc-btn-sm" data-pl="Duplikuj" data-en="Duplicate" data-es="Duplicar">Duplikuj</button>
+                <button id="btnBookDelPage" type="button" class="mc-btn mc-btn-sm mc-btn-danger" data-pl="Usuń" data-en="Delete" data-es="Eliminar">Usuń</button>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btnBookInsertNewline" type="button" class="btn-outline" data-pl="↵ Dodaj nową linię" data-en="↵ Insert newline" data-es="↵ Insertar salto de línea">↵ Dodaj nową linię</button>
+              <button id="btnBookInsertButton" type="button" class="btn-outline" data-pl="🔘 Wstaw gotowy klikalny guzik" data-en="🔘 Insert clickable button" data-es="🔘 Insertar botón clicable">🔘 Wstaw gotowy klikalny guzik</button>
+            </div>
+
+            <div id="rteBookPage"></div>
+          </div>
+        </section>
+
+        <!-- ==================== MODUŁ 3: KLIKALNE TABLICZKI ==================== -->
+        <section id="panel-sign" class="gen-panel" aria-label="Generator tabliczek">
+          <div class="mc-gui-window">
+            <div class="mc-gui-header">
+              <span class="mc-gui-title">
+                <span aria-hidden="true">🪧</span>
+                <span data-pl="Typ, drewno i blokada tabliczki" data-en="Sign Type, Wood & Lock" data-es="Tipo, madera y bloqueo del cartel">Typ, drewno i blokada tabliczki</span>
+              </span>
+              <span class="mc-gui-badge">front / back</span>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="field">
+                <label class="field-label" for="signMode" data-pl="Sposób uzyskania" data-en="Generation mode" data-es="Modo de generación">Sposób uzyskania</label>
+                <select id="signMode" class="select-input"></select>
+              </div>
+              <div id="signTargetWrap" class="field">
+                <label class="field-label" for="signTarget" data-pl="Odbiorca (/give)" data-en="Target (/give)" data-es="Objetivo (/give)">Odbiorca (/give)</label>
+                <input id="signTarget" class="text-input" type="text" value="@p" list="mcTargetPresets" autocomplete="off" />
+              </div>
+              <div id="signCoordsWrap" class="field" style="display:none;">
+                <label class="field-label" for="signCoords" data-pl="Współrzędne (/setblock)" data-en="Coordinates (/setblock)" data-es="Coordenadas (/setblock)">Współrzędne (/setblock)</label>
+                <input id="signCoords" class="text-input" type="text" value="~ ~1 ~" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label" data-pl="Rodzaj drewna" data-en="Wood type" data-es="Tipo de madera">Rodzaj drewna</span>
+              <div id="signWoodGrid" class="wood-grid"></div>
+            </div>
+
+            <div class="check-grid">
+              <label class="check-pill">
+                <input id="signWaxed" type="checkbox" checked />
+                <span data-pl="Woskowana (zablokuj edycję — wymagane do klikania w 1.20+)" data-en="Waxed (lock editing — required for clicking in 1.20+)" data-es="Encerado (bloquear edición — necesario para clic en 1.20+)">Woskowana (zablokuj edycję — wymagane do klikania w 1.20+)</span>
+              </label>
+              <label class="check-pill">
+                <input id="signGlowingFront" type="checkbox" />
+                <span data-pl="Świecący tekst (Przód)" data-en="Glowing text (Front)" data-es="Texto brillante (Frente)">Świecący tekst (Przód)</span>
+              </label>
+              <label id="signGlowingBackWrap" class="check-pill">
+                <input id="signGlowingBack" type="checkbox" />
+                <span data-pl="Świecący tekst (Tył)" data-en="Glowing text (Back)" data-es="Texto brillante (Dorso)">Świecący tekst (Tył)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mc-gui-window">
+            <div class="mc-gui-header">
+              <span class="mc-gui-title">
+                <span aria-hidden="true">✏️</span>
+                <span data-pl="Edytor 4 linii + komendy kliknięcia" data-en="4-Line Editor + Click Commands" data-es="Editor de 4 líneas + comandos al clic">Edytor 4 linii + komendy kliknięcia</span>
+              </span>
+              <span id="signSideBadge" class="mc-gui-badge">Przód • Linia 1</span>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div id="signSideSeg" class="seg-control">
+                <button type="button" class="seg-btn active" data-side="front" data-pl="Przód tabliczki" data-en="Front side" data-es="Frente">Przód tabliczki</button>
+                <button type="button" class="seg-btn" data-side="back" data-pl="Tył (1.20+)" data-en="Back (1.20+)" data-es="Dorso (1.20+)">Tył (1.20+)</button>
+              </div>
+              <span style="font-size:0.74rem;color:var(--text-muted);" data-pl="Każda linia może odpalać własną komendę po kliknięciu PPM." data-en="Each line can run its own command on right-click." data-es="Cada línea puede ejecutar su propio comando al hacer clic derecho.">Każda linia może odpalać własną komendę po kliknięciu PPM.</span>
+            </div>
+
+            <div id="signLinesTabs" class="sign-lines-tabs">
+              <button type="button" class="sign-line-tab active" data-line="0" data-pl="Linia 1" data-en="Line 1" data-es="Línea 1">Linia 1</button>
+              <button type="button" class="sign-line-tab" data-line="1" data-pl="Linia 2" data-en="Line 2" data-es="Línea 2">Linia 2</button>
+              <button type="button" class="sign-line-tab" data-line="2" data-pl="Linia 3" data-en="Line 3" data-es="Línea 3">Linia 3</button>
+              <button type="button" class="sign-line-tab" data-line="3" data-pl="Linia 4" data-en="Line 4" data-es="Línea 4">Linia 4</button>
+            </div>
+
+            <div id="rteSignLine"></div>
+          </div>
+        </section>
+
+        <!-- ==================== MODUŁ 4: CZAT I NAPISY (/tellraw, /title) ==================== -->
+        <section id="panel-chat" class="gen-panel" aria-label="Generator czatu i napisów">
+          <div class="mc-gui-window">
+            <div class="mc-gui-header">
+              <span class="mc-gui-title">
+                <span aria-hidden="true">💬</span>
+                <span data-pl="Tryb wiadomości i odbiorcy" data-en="Message Mode & Target" data-es="Modo de mensaje y objetivo">Tryb wiadomości i odbiorcy</span>
+              </span>
+              <span class="mc-gui-badge">/tellraw • /title</span>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="field">
+                <span class="field-label" data-pl="Rodzaj komendy" data-en="Command type" data-es="Tipo de comando">Rodzaj komendy</span>
+                <div id="chatModeSeg" class="seg-control">
+                  <button type="button" class="seg-btn active" data-chat-mode="tellraw">/tellraw (Czat)</button>
+                  <button type="button" class="seg-btn" data-chat-mode="title">/title (Ekran)</button>
+                  <button type="button" class="seg-btn" data-chat-mode="actionbar">Actionbar</button>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="chatTarget" data-pl="Odbiorca (@a / @p / nick)" data-en="Target (@a / @p / player)" data-es="Objetivo (@a / @p / jugador)">Odbiorca (@a / @p / nick)</label>
+                <input id="chatTarget" class="text-input" type="text" value="@a" list="mcTargetPresets" autocomplete="off" />
+              </div>
+            </div>
+
+            <div id="chatTimesWrap" class="mc-panel-inset" style="display:none;flex-direction:column;gap:9px;">
+              <label class="check-pill" style="width:fit-content;">
+                <input id="chatIncludeTimes" type="checkbox" checked />
+                <span data-pl="Dołącz komendę czasu wyświetlania (/title ... times)" data-en="Include timing command (/title ... times)" data-es="Incluir comando de tiempos (/title ... times)">Dołącz komendę czasu wyświetlania (/title ... times)</span>
+              </label>
+              <div class="field-grid-3">
+                <div class="field">
+                  <label class="field-label" for="chatFadeIn" data-pl="Pojawienie (ticki, 20=1s)" data-en="Fade In (ticks, 20=1s)" data-es="Entrada (ticks, 20=1s)">Pojawienie (ticki, 20=1s)</label>
+                  <input id="chatFadeIn" class="num-input" type="number" value="10" min="0" max="1200" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="chatStay" data-pl="Czas na ekranie (ticki)" data-en="Stay (ticks)" data-es="Permanencia (ticks)">Czas na ekranie (ticki)</label>
+                  <input id="chatStay" class="num-input" type="number" value="70" min="0" max="6000" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="chatFadeOut" data-pl="Zanikanie (ticki)" data-en="Fade Out (ticks)" data-es="Salida (ticks)">Zanikanie (ticki)</label>
+                  <input id="chatFadeOut" class="num-input" type="number" value="20" min="0" max="1200" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mc-gui-window">
+            <div class="mc-gui-header">
+              <span class="mc-gui-title">
+                <span aria-hidden="true">🎨</span>
+                <span id="chatMainEditorHeading" data-pl="Treść komunikatu (Rich Text + Click/Hover)" data-en="Message Content (Rich Text + Click/Hover)" data-es="Contenido del mensaje (Texto rico + Clic/Hover)">Treść komunikatu (Rich Text + Click/Hover)</span>
+              </span>
+              <button id="btnChatInsertButton" type="button" class="mc-btn mc-btn-sm" data-pl="🔘 Dodaj klikalny guzik" data-en="🔘 Add clickable button" data-es="🔘 Añadir botón clicable">🔘 Dodaj klikalny guzik</button>
+            </div>
+            <div id="rteChatMain"></div>
+          </div>
+
+          <div id="chatSubtitleWindow" class="mc-gui-window" style="display:none;">
+            <div class="mc-gui-header">
+              <span class="mc-gui-title">
+                <span aria-hidden="true">📝</span>
+                <span data-pl="Podtytuł (Subtitle — opcjonalny)" data-en="Subtitle (optional)" data-es="Subtítulo (opcional)">Podtytuł (Subtitle — opcjonalny)</span>
+              </span>
+              <span class="mc-gui-badge">subtitle</span>
+            </div>
+            <div id="rteChatSubtitle"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- PRAWA KOLUMNA: PRZYPIĘTY PODGLĄD MINECRAFTA + GOTOWA KOMENDA -->
+      <aside class="preview-column" aria-label="Podgląd i wynikowa komenda">
+        <!-- PODGLĄD NA ŻYWO -->
+        <div class="mc-gui-window">
+          <div class="mc-gui-header">
+            <span class="mc-gui-title">
+              <span aria-hidden="true">👁️</span>
+              <span data-pl="Podgląd w grze" data-en="In-Game Preview" data-es="Vista previa en el juego">Podgląd w grze</span>
+            </span>
+            <span id="previewModeBadge" class="mc-gui-badge">Tooltip</span>
+          </div>
+
+          <!-- Podgląd 1: Przedmiot + Fioletowy Tooltip -->
+          <div id="preview-item" class="mc-item-preview-wrap">
+            <div class="mc-item-showcase">
+              <div id="prevItemSlot" class="mc-item-showcase-slot">
+                <span id="prevItemTint" class="mc-slot-tint"></span>
+                <span id="prevItemGlint" class="mc-slot-glint" style="display:none;"></span>
+                <span id="prevItemIcon" class="mc-slot-icon">🗡️</span>
+                <span id="prevItemCount" class="mc-slot-count"></span>
+              </div>
+            </div>
+            <div id="prevItemTooltip" class="mc-tooltip"></div>
+          </div>
+
+          <!-- Podgląd 2: Pergamin Książki -->
+          <div id="preview-book" class="mc-book-frame" style="display:none;">
+            <div class="mc-book-page">
+              <div id="prevBookPageNum" class="mc-book-page-num">Strona 1 z 1</div>
+              <div id="prevBookContent" class="mc-book-content"></div>
+              <div class="mc-book-nav">
+                <button id="btnPrevBookPage" type="button" class="mc-book-arrow" aria-label="Poprzednia strona">◀</button>
+                <button id="btnNextBookPage" type="button" class="mc-book-arrow" aria-label="Następna strona">▶</button>
+              </div>
+            </div>
+            <div id="prevBookHoverTip" class="mc-live-hover-tip"></div>
+          </div>
+
+          <!-- Podgląd 3: Deska Tabliczki -->
+          <div id="preview-sign" class="mc-sign-wrap" style="display:none;">
+            <div id="prevSignChains" class="mc-sign-chains">
+              <span class="mc-sign-chain"></span>
+              <span class="mc-sign-chain"></span>
+            </div>
+            <div id="prevSignBoard" class="mc-sign-board">
+              <div id="prevSignLine0" class="mc-sign-line is-active-line" data-line="0"></div>
+              <div id="prevSignLine1" class="mc-sign-line" data-line="1"></div>
+              <div id="prevSignLine2" class="mc-sign-line" data-line="2"></div>
+              <div id="prevSignLine3" class="mc-sign-line" data-line="3"></div>
+            </div>
+            <div id="prevSignPost" class="mc-sign-post"></div>
+            <div id="prevSignMetaBar" class="mc-sign-meta-bar"></div>
+            <div id="prevSignHoverTip" class="mc-live-hover-tip"></div>
+          </div>
+
+          <!-- Podgląd 4: Okno gry (Czat / Title / Actionbar) -->
+          <div id="preview-chat" style="display:none;">
+            <div id="prevChatViewport" class="mc-viewport">
+              <div id="prevTitleOverlay" class="mc-title-overlay">
+                <div id="prevTitleMain" class="mc-title-main"></div>
+                <div id="prevTitleSub" class="mc-title-sub"></div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div id="prevChatBox" class="mc-chat-box"></div>
+                <div id="prevActionbar" class="mc-actionbar-text" style="display:none;"></div>
+                <div class="mc-hotbar" aria-hidden="true">
+                  <div class="mc-hotbar-slot selected"></div>
+                  <div class="mc-hotbar-slot"></div>
+                  <div class="mc-hotbar-slot"></div>
+                  <div class="mc-hotbar-slot"></div>
+                  <div class="mc-hotbar-slot"></div>
+                  <div class="mc-hotbar-slot"></div>
+                  <div class="mc-hotbar-slot"></div>
+                  <div class="mc-hotbar-slot"></div>
+                  <div class="mc-hotbar-slot"></div>
+                </div>
+              </div>
+            </div>
+            <div id="prevChatHoverTip" class="mc-live-hover-tip"></div>
+          </div>
+        </div>
+
+        <!-- PANEL WYGENEROWANEJ KOMENDY -->
+        <div class="panel-box" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="output-head">
+            <div class="section-title" style="margin-bottom:0;">
+              <span data-pl="Wygenerowana komenda" data-en="Generated command" data-es="Comando generado">Wygenerowana komenda</span>
+            </div>
+            <span id="outputCharBadge" class="output-char-badge">0 / 256</span>
+          </div>
+
+          <div id="outputCodeList" class="output-code-list"></div>
+
+          <div class="output-actions">
+            <button id="btnCopyAllCommands" type="button" class="btn-primary" style="flex:1;" data-pl="Kopiuj komendę" data-en="Copy command" data-es="Copiar comando">Kopiuj komendę</button>
+            <button id="btnCopyCmdBlock" type="button" class="btn-outline" title="Skopiuj /give @p command_block" data-pl="Command Block" data-en="Command Block" data-es="Bloque de comandos">Command Block</button>
+          </div>
+
+          <div class="output-actions">
+            <button id="btnQuickSavePreset" type="button" class="btn-outline" style="flex:1;" data-pl="💾 Zapisz projekt" data-en="💾 Save preset" data-es="💾 Guardar proyecto">💾 Zapisz projekt</button>
+            <button id="btnResetModule" type="button" class="btn-danger" data-pl="Reset" data-en="Reset" data-es="Reiniciar">Reset</button>
+          </div>
+
+          <div id="outputAlerts" class="output-alerts"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- PODPOWIEDZI SELEKTORÓW -->
+  <datalist id="mcTargetPresets">
+    <option value="@p"></option>
+    <option value="@s"></option>
+    <option value="@a"></option>
+    <option value="@r"></option>
+  </datalist>
+
+  <!-- MODAL: BIBLIOTEKA ZAPISANYCH PROJEKTÓW (localStorage: mcgen_*) -->
+  <div id="modalPresets" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalPresetsTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div id="modalPresetsTitle" class="modal-title" data-pl="💾 Zapisane projekty (lokalnie)" data-en="💾 Saved presets (local)" data-es="💾 Proyectos guardados (local)">💾 Zapisane projekty (lokalnie)</div>
+        <button id="btnClosePresets" class="icon-btn" type="button" aria-label="Zamknij">✕</button>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="presetNameInput" class="text-input" style="flex:1;min-width:180px;" type="text" maxlength="40" data-ph-pl="Nazwa projektu (np. Miecz VIP, Tabliczka Spawn)..." data-ph-en="Preset name (e.g. VIP Sword, Spawn Sign)..." data-ph-es="Nombre del proyecto (ej. Espada VIP)..." placeholder="Nazwa projektu (np. Miecz VIP, Tabliczka Spawn)..." autocomplete="off" />
+        <button id="btnSavePresetConfirm" class="btn-primary" type="button" data-pl="Zapisz bieżący" data-en="Save current" data-es="Guardar actual">Zapisz bieżący</button>
+      </div>
+
+      <div id="presetsList" class="preset-list"></div>
+    </div>
+  </div>
+
+  <!-- STOPKA EKOSYSTEMU MECEPY (synchronizowana z /licencja.js?v=2) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span
+        data-pl="© 2026 Mecepy • Wszelkie prawa zastrzeżone. Zakaz kopiowania oraz wykorzystywania plików, grafik i treści w celach komercyjnych i marketingowych."
+        data-en="© 2026 Mecepy • All rights reserved. Copying or using files, graphics, and content for commercial or marketing purposes is prohibited."
+        data-es="© 2026 Mecepy • Todos los derechos reservados. Se prohíbe copiar o utilizar archivos, gráficos y contenidos con fines comerciales o de marketing."
+      >© 2026 Mecepy • Wszelkie prawa zastrzeżone. Zakaz kopiowania oraz wykorzystywania plików, grafik i treści w celach komercyjnych i marketingowych.</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- SKRYPTY STUDIO KOMEND -->
+  <script src="mc-data.js?v=1" defer onerror="window.__mecepyScriptErr('mc-data.js')"></script>
+  <script src="mc-engine.js?v=1" defer onerror="window.__mecepyScriptErr('mc-engine.js')"></script>
+  <script src="app.js?v=1" defer onerror="window.__mecepyScriptErr('app.js')"></script>
+
+  <!-- WSPÓLNE SKRYPTY EKOSYSTEMU MECEPY ZE STRONY GŁÓWNEJ -->
+  <script src="/motywy.js" defer onerror="window.__mecepyScriptErr('motywy.js')"></script>
+  <script src="/licencja.js?v=2" defer onerror="window.__mecepyScriptErr('licencja.js')"></script>
+  <script src="/regulamin.js?v=2" defer onerror="window.__mecepyScriptErr('regulamin.js')"></script>
+
+  <!-- WARSTWA 2: Strażnik częściowego blokowania skryptów i localStorage (PL / EN / ES) -->
+  <script>
+    (function () {
+      'use strict';
+
+      var TERMS_STORAGE_KEY = 'mecepy_terms_accepted_v1';
+      var DECLINE_URL = 'https://www.google.com';
+
+      var GUARD_COPY = {
+        pl: {
+          badge: 'Wykryto bloker skryptów',
+          title: 'Wyłącz bloker skryptów, aby korzystać z generatora',
+          desc: 'Wymagane skrypty na <strong>mecepy.github.io</strong> zostały zablokowane. Strona <strong>nie zawiera reklam</strong>, ale skrypty są niezbędne do kompilacji komend, podglądów, licencji i regulaminu. Akceptacja regulaminu została zresetowana.',
+          storage: '<strong>Zablokowano również pamięć przeglądarki (localStorage)</strong>, przez co nie można zapisać projektów ani akceptacji regulaminu.',
+          hint: 'Dodaj <strong>mecepy.github.io</strong> do wyjątków blokera skryptów, odśwież stronę i zaakceptuj regulamin ponownie.',
+          exit: 'Wyjdź ze strony',
+          reload: 'Wyłączyłem bloker — odśwież'
+        },
+        en: {
+          badge: 'Script blocker detected',
+          title: 'Disable your script blocker to continue',
+          desc: 'Required scripts on <strong>mecepy.github.io</strong> were blocked. This site contains <strong>no ads</strong>, but its scripts are required to compile commands, render previews, and load terms. Your terms acceptance has been reset.',
+          storage: '<strong>Browser storage (localStorage) is also blocked</strong>, which prevents saving presets and terms acceptance.',
+          hint: 'Add <strong>mecepy.github.io</strong> to your script blocker exceptions, reload the page, and accept the terms again.',
+          exit: 'Leave site',
+          reload: 'Blocker disabled — reload'
+        },
+        es: {
+          badge: 'Bloqueador de scripts detectado',
+          title: 'Desactiva el bloqueador de scripts para continuar',
+          desc: 'Se bloquearon scripts necesarios en <strong>mecepy.github.io</strong>. Este sitio <strong>no tiene anuncios</strong>, pero los scripts son obligatorios para generar comandos, vistas previas y términos. Se ha reiniciado la aceptación de términos.',
+          storage: '<strong>El almacenamiento local (localStorage) también está bloqueado</strong>, lo que impide guardar proyectos y términos.',
+          hint: 'Añade <strong>mecepy.github.io</strong> a las excepciones de tu bloqueador, recarga la página y vuelve a aceptar los términos.',
+          exit: 'Salir del sitio',
+          reload: 'Bloqueador desactivado — recargar'
+        }
+      };
+
+      function resetTermsAcceptance() {
+        try {
+          window.localStorage.removeItem(TERMS_STORAGE_KEY);
+        } catch (e) {}
+      }
+
+      function canUseLocalStorage() {
+        try {
+          var key = '__mecepy_mc_guard_test__';
+          window.localStorage.setItem(key, '1');
+          var ok = window.localStorage.getItem(key) === '1';
+          window.localStorage.removeItem(key);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function getLang() {
+        var activeBtn = document.querySelector('.lang-btn.active[data-lang]');
+        var raw = (activeBtn && activeBtn.dataset.lang) || document.documentElement.lang || 'pl';
+        raw = raw.toLowerCase();
+        if (raw.indexOf('en') === 0) return 'en';
+        if (raw.indexOf('es') === 0) return 'es';
+        return 'pl';
+      }
+
+      function pushUnique(arr, item) {
+        if (arr.indexOf(item) === -1) arr.push(item);
+      }
+
+      function showGuardModal(blockedFiles, storageBlocked) {
+        resetTermsAcceptance();
+        if (document.getElementById('mecepyScriptGuard')) return;
+
+        var t = GUARD_COPY[getLang()] || GUARD_COPY.pl;
+        var backdrop = document.createElement('div');
+        backdrop.id = 'mecepyScriptGuard';
+        backdrop.className = 'mecepy-guard-backdrop';
+        backdrop.setAttribute('role', 'alertdialog');
+        backdrop.setAttribute('aria-modal', 'true');
+
+        var filesHtml = '';
+        if (blockedFiles.length > 0) {
+          filesHtml = '<div class="mecepy-guard-files">' + blockedFiles.map(function (f) {
+            return '<span class="mecepy-guard-file">' + f + '</span>';
+          }).join('') + '</div>';
+        }
+
+        var storageNote = storageBlocked ? '<p class="mecepy-guard-text">' + t.storage + '</p>' : '';
+
+        backdrop.innerHTML =
+          '<div class="mecepy-guard-box">' +
+            '<span class="mecepy-guard-badge">' + t.badge + '</span>' +
+            '<h2 class="mecepy-guard-title">' + t.title + '</h2>' +
+            '<p class="mecepy-guard-text">' + t.desc + '</p>' +
+            filesHtml +
+            storageNote +
+            '<p class="mecepy-guard-text">' + t.hint + '</p>' +
+            '<div class="mecepy-guard-actions">' +
+              '<button type="button" id="btnMecepyGuardExit" class="mecepy-guard-btn mecepy-guard-secondary">' + t.exit + '</button>' +
+              '<button type="button" id="btnMecepyGuardReload" class="mecepy-guard-btn mecepy-guard-primary">' + t.reload + '</button>' +
+            '</div>' +
+          '</div>';
+
+        document.documentElement.classList.add('mecepy-guard-lock');
+        document.body.classList.add('mecepy-guard-lock');
+        document.body.appendChild(backdrop);
+
+        var btnReload = document.getElementById('btnMecepyGuardReload');
+        var btnExit = document.getElementById('btnMecepyGuardExit');
+
+        if (btnReload) {
+          btnReload.addEventListener('click', function () {
+            resetTermsAcceptance();
+            window.location.reload();
+          });
+        }
+        if (btnExit) {
+          btnExit.addEventListener('click', function () {
+            resetTermsAcceptance();
+            window.location.replace(DECLINE_URL);
+          });
+        }
+      }
+
+      function verifyScripts() {
+        var blocked = (window.__MECEPY_BLOCKED_SCRIPTS__ || []).slice();
+
+        if (typeof window.MecepyMCData === 'undefined') pushUnique(blocked, 'mc-data.js');
+        if (typeof window.MecepyMCEngine === 'undefined') pushUnique(blocked, 'mc-engine.js');
+        if (!window.__MECEPY_MC_READY__) pushUnique(blocked, 'app.js');
+        if (typeof window.MecepyLicense === 'undefined') pushUnique(blocked, 'licencja.js');
+        if (typeof window.MecepyTerms === 'undefined') pushUnique(blocked, 'regulamin.js');
+
+        var storageBlocked = !canUseLocalStorage();
+        if (blocked.length > 0 || storageBlocked) {
+          showGuardModal(blocked, storageBlocked);
+        }
+      }
+
+      window.addEventListener('load', function () {
+        setTimeout(verifyScripts, 1200);
+      });
+    })();
+  </script>
+</body>
+</html>
