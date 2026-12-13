@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MECEPY — Studio Komend Minecraft (Etap 1: Baza danych i mapowania wersji)
+   MECEPY — Studio Komend Minecraft (Baza danych: ~650+ bloków i przedmiotów)
    Plik: mc-data.js
    Eksport globalny: window.MecepyMCData
    ========================================================================== */
@@ -137,7 +137,7 @@
       label: 'Natywna składnia EssentialsX',
       shortLabel: 'EssentialsX',
       prefix: '/essentials:',
-      desc: 'Dla przedmiotów generuje krótką komendę /essentials:give (name:, lore:, enchant:poziom, kody & i &#HEX) mieszczącą się na czacie. Dla książek/tabliczek/czatu automatycznie używa /minecraft:.'
+      desc: 'Dla przedmiotów generuje krótką komendę /essentials:give (name:, lore:, enchant:poziom, kody & i &#HEX). Dla książek/tabliczek/czatu automatycznie używa /minecraft:.'
     }
   ];
 
@@ -164,306 +164,586 @@
   ];
 
   /* ------------------------------------------------------------------------
-     4. KATEGORIE I ROZSZERZONY KATALOG PRZEDMIOTÓW I BLOKÓW (~220 pozycji)
+     4. KATEGORIE I PEŁNY KATALOG PRZEDMIOTÓW I BLOKÓW (~650+ pozycji, bez emotek)
      ------------------------------------------------------------------------ */
   const ITEM_CATEGORIES = [
-    { id: 'all',      label: 'Wszystkie',   labelEn: 'All',         labelEs: 'Todos' },
-    { id: 'weapons',  label: 'Broń',        labelEn: 'Weapons',     labelEs: 'Armas' },
-    { id: 'tools',    label: 'Narzędzia',   labelEn: 'Tools',       labelEs: 'Herramientas' },
-    { id: 'armor',    label: 'Zbroja',      labelEn: 'Armor',       labelEs: 'Armadura' },
-    { id: 'blocks',   label: 'Bloki',       labelEn: 'Blocks',      labelEs: 'Bloques' },
-    { id: 'redstone', label: 'Redstone i stacje', labelEn: 'Redstone & Stations', labelEs: 'Redstone y estaciones' },
-    { id: 'utility',  label: 'Surowce i jaja',    labelEn: 'Utility & Eggs',      labelEs: 'Recursos y huevos' },
+    { id: 'all',      label: 'Wszystkie',          labelEn: 'All',                labelEs: 'Todos' },
+    { id: 'weapons',  label: 'Broń',               labelEn: 'Weapons',            labelEs: 'Armas' },
+    { id: 'tools',    label: 'Narzędzia',          labelEn: 'Tools',              labelEs: 'Herramientas' },
+    { id: 'armor',    label: 'Zbroja',             labelEn: 'Armor',              labelEs: 'Armadura' },
+    { id: 'blocks',   label: 'Bloki i teren',      labelEn: 'Blocks & Terrain',   labelEs: 'Bloques y terreno' },
+    { id: 'wood',     label: 'Drewno i rośliny',   labelEn: 'Wood & Nature',      labelEs: 'Madera y naturaleza' },
+    { id: 'colored',  label: 'Bloki kolorowe',     labelEn: 'Colored Blocks',     labelEs: 'Bloques de color' },
+    { id: 'redstone', label: 'Redstone i stacje',  labelEn: 'Redstone & Work',    labelEs: 'Redstone y mesas' },
+    { id: 'utility',  label: 'Surowce i użytkowe', labelEn: 'Materials & Items',  labelEs: 'Recursos y útiles' },
     { id: 'food',     label: 'Jedzenie i mikstury', labelEn: 'Food & Potions',    labelEs: 'Comida y pociones' },
-    { id: 'admin',    label: 'Admin i specjalne',   labelEn: 'Admin & Special',   labelEs: 'Admin y especiales' }
+    { id: 'admin',    label: 'Admin i jaja mobów', labelEn: 'Admin & Spawn Eggs', labelEs: 'Admin y huevos' }
   ];
 
-  const ITEMS = [
-    // ==================== BROŃ ====================
-    { id: 'netherite_sword',   name: 'Netherytowy miecz',       cat: 'weapons', slotTag: 'sword',    icon: '🗡️', tint: '#574d56', essName: 'netherite_sword' },
-    { id: 'diamond_sword',     name: 'Diamentowy miecz',        cat: 'weapons', slotTag: 'sword',    icon: '🗡️', tint: '#38bdf8', essName: 'diamond_sword' },
-    { id: 'iron_sword',        name: 'Żelazny miecz',           cat: 'weapons', slotTag: 'sword',    icon: '🗡️', tint: '#d4d4d8', essName: 'iron_sword' },
-    { id: 'golden_sword',      name: 'Złoty miecz',             cat: 'weapons', slotTag: 'sword',    icon: '🗡️', tint: '#facc15', essName: 'golden_sword' },
-    { id: 'stone_sword',       name: 'Kamienny miecz',          cat: 'weapons', slotTag: 'sword',    icon: '🗡️', tint: '#9ca3af', essName: 'stone_sword' },
-    { id: 'wooden_sword',      name: 'Drewniany miecz',         cat: 'weapons', slotTag: 'sword',    icon: '🗡️', tint: '#a16207', essName: 'wooden_sword' },
-    { id: 'bow',               name: 'Łuk',                     cat: 'weapons', slotTag: 'bow',      icon: '🏹', tint: '#b45309', essName: 'bow' },
-    { id: 'crossbow',          name: 'Kusza',                   cat: 'weapons', slotTag: 'crossbow', icon: '🏹', tint: '#92400e', essName: 'crossbow' },
-    { id: 'trident',           name: 'Trójząb',                 cat: 'weapons', slotTag: 'trident',  icon: '🔱', tint: '#2dd4bf', essName: 'trident' },
-    { id: 'mace',              name: 'Buzdygan (1.21+)',        cat: 'weapons', slotTag: 'mace',     icon: '🔨', tint: '#94a3b8', essName: 'mace' },
-    { id: 'shield',            name: 'Tarcza',                  cat: 'weapons', slotTag: 'shield',   icon: '🛡️', tint: '#a8a29e', essName: 'shield' },
-    { id: 'netherite_axe',     name: 'Netherytowa siekiera',    cat: 'weapons', slotTag: 'axe',      icon: '🪓', tint: '#574d56', essName: 'netherite_axe' },
-    { id: 'diamond_axe',       name: 'Diamentowa siekiera',     cat: 'weapons', slotTag: 'axe',      icon: '🪓', tint: '#38bdf8', essName: 'diamond_axe' },
-    { id: 'iron_axe',          name: 'Żelazna siekiera',        cat: 'weapons', slotTag: 'axe',      icon: '🪓', tint: '#d4d4d8', essName: 'iron_axe' },
-    { id: 'golden_axe',        name: 'Złota siekiera',          cat: 'weapons', slotTag: 'axe',      icon: '🪓', tint: '#facc15', essName: 'golden_axe' },
-    { id: 'stone_axe',         name: 'Kamienna siekiera',       cat: 'weapons', slotTag: 'axe',      icon: '🪓', tint: '#9ca3af', essName: 'stone_axe' },
-    { id: 'wooden_axe',        name: 'Drewniana siekiera',      cat: 'weapons', slotTag: 'axe',      icon: '🪓', tint: '#a16207', essName: 'wooden_axe' },
+  const ITEMS = [];
+  const itemSeen = new Set();
 
-    // ==================== NARZĘDZIA ====================
-    { id: 'netherite_pickaxe', name: 'Netherytowy kilof',       cat: 'tools', slotTag: 'pickaxe', icon: '⛏️', tint: '#574d56', essName: 'netherite_pickaxe' },
-    { id: 'diamond_pickaxe',   name: 'Diamentowy kilof',        cat: 'tools', slotTag: 'pickaxe', icon: '⛏️', tint: '#38bdf8', essName: 'diamond_pickaxe' },
-    { id: 'iron_pickaxe',      name: 'Żelazny kilof',           cat: 'tools', slotTag: 'pickaxe', icon: '⛏️', tint: '#d4d4d8', essName: 'iron_pickaxe' },
-    { id: 'golden_pickaxe',    name: 'Złoty kilof',             cat: 'tools', slotTag: 'pickaxe', icon: '⛏️', tint: '#facc15', essName: 'golden_pickaxe' },
-    { id: 'stone_pickaxe',     name: 'Kamienny kilof',          cat: 'tools', slotTag: 'pickaxe', icon: '⛏️', tint: '#9ca3af', essName: 'stone_pickaxe' },
-    { id: 'wooden_pickaxe',    name: 'Drewniany kilof',         cat: 'tools', slotTag: 'pickaxe', icon: '⛏️', tint: '#a16207', essName: 'wooden_pickaxe' },
-    { id: 'netherite_shovel',  name: 'Netherytowa łopata',      cat: 'tools', slotTag: 'tool',    icon: '🪏', tint: '#574d56', essName: 'netherite_shovel' },
-    { id: 'diamond_shovel',    name: 'Diamentowa łopata',       cat: 'tools', slotTag: 'tool',    icon: '🪏', tint: '#38bdf8', essName: 'diamond_shovel' },
-    { id: 'iron_shovel',       name: 'Żelazna łopata',          cat: 'tools', slotTag: 'tool',    icon: '🪏', tint: '#d4d4d8', essName: 'iron_shovel' },
-    { id: 'netherite_hoe',     name: 'Netherytowa motyka',      cat: 'tools', slotTag: 'tool',    icon: '🌾', tint: '#574d56', essName: 'netherite_hoe' },
-    { id: 'diamond_hoe',       name: 'Diamentowa motyka',       cat: 'tools', slotTag: 'tool',    icon: '🌾', tint: '#38bdf8', essName: 'diamond_hoe' },
-    { id: 'iron_hoe',          name: 'Żelazna motyka',          cat: 'tools', slotTag: 'tool',    icon: '🌾', tint: '#d4d4d8', essName: 'iron_hoe' },
-    { id: 'fishing_rod',       name: 'Wędka',                   cat: 'tools', slotTag: 'rod',     icon: '🎣', tint: '#ca8a04', essName: 'fishing_rod' },
-    { id: 'shears',            name: 'Nożyce',                  cat: 'tools', slotTag: 'tool',    icon: '✂️', tint: '#cbd5e1', essName: 'shears' },
-    { id: 'flint_and_steel',   name: 'Krzesiwo',                cat: 'tools', slotTag: 'tool',    icon: '🔥', tint: '#fb923c', essName: 'flint_and_steel' },
-    { id: 'brush',             name: 'Pędzel',                  cat: 'tools', slotTag: 'tool',    icon: '🖌️', tint: '#d97706', essName: 'brush' },
-    { id: 'spyglass',          name: 'Luneta',                  cat: 'tools', slotTag: 'all',     icon: '🔭', tint: '#a855f7', essName: 'spyglass' },
+  function addItem(id, name, cat, slotTag, tint, extra) {
+    if (itemSeen.has(id)) return;
+    itemSeen.add(id);
+    ITEMS.push(
+      Object.assign(
+        {
+          id,
+          name,
+          cat,
+          slotTag: slotTag || 'all',
+          tint: tint || '#64748b',
+          essName: id
+        },
+        extra || {}
+      )
+    );
+  }
 
-    // ==================== ZBROJA ====================
-    { id: 'netherite_helmet',     name: 'Netherytowy hełm',       cat: 'armor', slotTag: 'helmet',   icon: '🪖', tint: '#574d56', essName: 'netherite_helmet' },
-    { id: 'netherite_chestplate', name: 'Netherytowy napierśnik', cat: 'armor', slotTag: 'armor',    icon: '🦺', tint: '#574d56', essName: 'netherite_chestplate' },
-    { id: 'netherite_leggings',   name: 'Netherytowe nogawice',   cat: 'armor', slotTag: 'leggings', icon: '👖', tint: '#574d56', essName: 'netherite_leggings' },
-    { id: 'netherite_boots',      name: 'Netherytowe buty',       cat: 'armor', slotTag: 'boots',    icon: '🥾', tint: '#574d56', essName: 'netherite_boots' },
-    { id: 'diamond_helmet',       name: 'Diamentowy hełm',        cat: 'armor', slotTag: 'helmet',   icon: '🪖', tint: '#38bdf8', essName: 'diamond_helmet' },
-    { id: 'diamond_chestplate',   name: 'Diamentowy napierśnik',  cat: 'armor', slotTag: 'armor',    icon: '🦺', tint: '#38bdf8', essName: 'diamond_chestplate' },
-    { id: 'diamond_leggings',     name: 'Diamentowe nogawice',    cat: 'armor', slotTag: 'leggings', icon: '👖', tint: '#38bdf8', essName: 'diamond_leggings' },
-    { id: 'diamond_boots',        name: 'Diamentowe buty',        cat: 'armor', slotTag: 'boots',    icon: '🥾', tint: '#38bdf8', essName: 'diamond_boots' },
-    { id: 'iron_helmet',          name: 'Żelazny hełm',           cat: 'armor', slotTag: 'helmet',   icon: '🪖', tint: '#d4d4d8', essName: 'iron_helmet' },
-    { id: 'iron_chestplate',      name: 'Żelazny napierśnik',     cat: 'armor', slotTag: 'armor',    icon: '🦺', tint: '#d4d4d8', essName: 'iron_chestplate' },
-    { id: 'iron_leggings',        name: 'Żelazne nogawice',       cat: 'armor', slotTag: 'leggings', icon: '👖', tint: '#d4d4d8', essName: 'iron_leggings' },
-    { id: 'iron_boots',           name: 'Żelazne buty',           cat: 'armor', slotTag: 'boots',    icon: '🥾', tint: '#d4d4d8', essName: 'iron_boots' },
-    { id: 'golden_helmet',        name: 'Złoty hełm',             cat: 'armor', slotTag: 'helmet',   icon: '🪖', tint: '#facc15', essName: 'golden_helmet' },
-    { id: 'golden_chestplate',    name: 'Złoty napierśnik',       cat: 'armor', slotTag: 'armor',    icon: '🦺', tint: '#facc15', essName: 'golden_chestplate' },
-    { id: 'golden_leggings',      name: 'Złote nogawice',         cat: 'armor', slotTag: 'leggings', icon: '👖', tint: '#facc15', essName: 'golden_leggings' },
-    { id: 'golden_boots',         name: 'Złote buty',             cat: 'armor', slotTag: 'boots',    icon: '🥾', tint: '#facc15', essName: 'golden_boots' },
-    { id: 'leather_helmet',       name: 'Skórzana czapka',        cat: 'armor', slotTag: 'helmet',   icon: '🪖', tint: '#92400e', essName: 'leather_helmet' },
-    { id: 'leather_chestplate',   name: 'Skórzana tunika',        cat: 'armor', slotTag: 'armor',    icon: '🦺', tint: '#92400e', essName: 'leather_chestplate' },
-    { id: 'leather_leggings',     name: 'Skórzane spodnie',       cat: 'armor', slotTag: 'leggings', icon: '👖', tint: '#92400e', essName: 'leather_leggings' },
-    { id: 'leather_boots',        name: 'Skórzane buty',          cat: 'armor', slotTag: 'boots',    icon: '🥾', tint: '#92400e', essName: 'leather_boots' },
-    { id: 'turtle_helmet',        name: 'Żółwia skorupa',         cat: 'armor', slotTag: 'helmet',   icon: '🐢', tint: '#22c55e', essName: 'turtle_helmet' },
-    { id: 'elytra',               name: 'Elytra',                 cat: 'armor', slotTag: 'elytra',   icon: '🪽', tint: '#94a3b8', essName: 'elytra' },
-
-    // ==================== BLOKI PODSTAWOWE I BUDOWLANE ====================
-    { id: 'dirt',              name: 'Ziemia (Dirt)',            cat: 'blocks', slotTag: 'all', icon: '🟫', tint: '#8b5a2b', essName: 'dirt' },
-    { id: 'grass_block',       name: 'Blok trawy',               cat: 'blocks', slotTag: 'all', icon: '🟩', tint: '#22c55e', essName: 'grass_block' },
-    { id: 'coarse_dirt',       name: 'Twarda ziemia',            cat: 'blocks', slotTag: 'all', icon: '🟫', tint: '#714824', essName: 'coarse_dirt' },
-    { id: 'podzol',            name: 'Bielica (Podzol)',         cat: 'blocks', slotTag: 'all', icon: '🟫', tint: '#6b4423', essName: 'podzol' },
-    { id: 'mycelium',          name: 'Grzybnia',                 cat: 'blocks', slotTag: 'all', icon: '🟪', tint: '#8b7e8e', essName: 'mycelium' },
-    { id: 'mud',               name: 'Błoto',                    cat: 'blocks', slotTag: 'all', icon: '⬛', tint: '#3f3b44', essName: 'mud' },
-    { id: 'stone',             name: 'Kamień',                   cat: 'blocks', slotTag: 'all', icon: '🪨', tint: '#9ca3af', essName: 'stone' },
-    { id: 'cobblestone',       name: 'Bruk (Cobblestone)',       cat: 'blocks', slotTag: 'all', icon: '🪨', tint: '#7f8691', essName: 'cobblestone' },
-    { id: 'mossy_cobblestone', name: 'Zamszony bruk',            cat: 'blocks', slotTag: 'all', icon: '🪨', tint: '#65a30d', essName: 'mossy_cobblestone' },
-    { id: 'stone_bricks',      name: 'Kamienne cegły',           cat: 'blocks', slotTag: 'all', icon: '🧱', tint: '#94a3b8', essName: 'stone_bricks' },
-    { id: 'deepslate',         name: 'Łupek (Deepslate)',        cat: 'blocks', slotTag: 'all', icon: '🪨', tint: '#475569', essName: 'deepslate' },
-    { id: 'cobbled_deepslate', name: 'Brukowany łupek',          cat: 'blocks', slotTag: 'all', icon: '🪨', tint: '#334155', essName: 'cobbled_deepslate' },
-    { id: 'granite',           name: 'Granit',                   cat: 'blocks', slotTag: 'all', icon: '🪨', tint: '#b47864', essName: 'granite' },
-    { id: 'diorite',           name: 'Dioryt',                   cat: 'blocks', slotTag: 'all', icon: '⬜', tint: '#cbd5e1', essName: 'diorite' },
-    { id: 'andesite',          name: 'Andezyt',                  cat: 'blocks', slotTag: 'all', icon: '🪨', tint: '#8c929c', essName: 'andesite' },
-    { id: 'calcite',           name: 'Kalcyt',                   cat: 'blocks', slotTag: 'all', icon: '⬜', tint: '#e2e8f0', essName: 'calcite' },
-    { id: 'tuff',              name: 'Tuf',                      cat: 'blocks', slotTag: 'all', icon: '🪨', tint: '#6b7280', essName: 'tuff' },
-    { id: 'sand',              name: 'Piasek',                   cat: 'blocks', slotTag: 'all', icon: '🟨', tint: '#e7d59b', essName: 'sand' },
-    { id: 'red_sand',          name: 'Czerwony piasek',          cat: 'blocks', slotTag: 'all', icon: '🟧', tint: '#c96f32', essName: 'red_sand' },
-    { id: 'sandstone',         name: 'Piaskowiec',               cat: 'blocks', slotTag: 'all', icon: '🟨', tint: '#dcc78a', essName: 'sandstone' },
-    { id: 'gravel',            name: 'Żwir',                     cat: 'blocks', slotTag: 'all', icon: '🪨', tint: '#9ca3af', essName: 'gravel' },
-    { id: 'clay',              name: 'Glina',                    cat: 'blocks', slotTag: 'all', icon: '🪨', tint: '#94a3b8', essName: 'clay' },
-    { id: 'oak_log',           name: 'Dębowy pień',              cat: 'blocks', slotTag: 'all', icon: '🪵', tint: '#8c6239', essName: 'oak_log' },
-    { id: 'spruce_log',        name: 'Świerkowy pień',           cat: 'blocks', slotTag: 'all', icon: '🪵', tint: '#5c3c20', essName: 'spruce_log' },
-    { id: 'birch_log',         name: 'Brzozowy pień',            cat: 'blocks', slotTag: 'all', icon: '🪵', tint: '#d6d3c9', essName: 'birch_log' },
-    { id: 'dark_oak_log',      name: 'Pień ciemnego dębu',       cat: 'blocks', slotTag: 'all', icon: '🪵', tint: '#422915', essName: 'dark_oak_log' },
-    { id: 'cherry_log',        name: 'Wiśniowy pień',            cat: 'blocks', slotTag: 'all', icon: '🪵', tint: '#e5a4b4', essName: 'cherry_log' },
-    { id: 'pale_oak_log',      name: 'Pień bladego dębu',        cat: 'blocks', slotTag: 'all', icon: '🪵', tint: '#d6d3cd', essName: 'pale_oak_log' },
-    { id: 'oak_planks',        name: 'Dębowe deski',             cat: 'blocks', slotTag: 'all', icon: '🟫', tint: '#b58d52', essName: 'oak_planks' },
-    { id: 'spruce_planks',     name: 'Świerkowe deski',          cat: 'blocks', slotTag: 'all', icon: '🟫', tint: '#785532', essName: 'spruce_planks' },
-    { id: 'birch_planks',      name: 'Brzozowe deski',           cat: 'blocks', slotTag: 'all', icon: '🟨', tint: '#d5c48c', essName: 'birch_planks' },
-    { id: 'dark_oak_planks',   name: 'Deski ciemnego dębu',      cat: 'blocks', slotTag: 'all', icon: '🟫', tint: '#4a311a', essName: 'dark_oak_planks' },
-    { id: 'cherry_planks',     name: 'Wiśniowe deski',           cat: 'blocks', slotTag: 'all', icon: '🩷', tint: '#e5b5be', essName: 'cherry_planks' },
-    { id: 'bamboo_planks',     name: 'Bambusowe deski',          cat: 'blocks', slotTag: 'all', icon: '🟨', tint: '#c9b150', essName: 'bamboo_planks' },
-    { id: 'bricks',            name: 'Cegły',                    cat: 'blocks', slotTag: 'all', icon: '🧱', tint: '#b4533c', essName: 'bricks' },
-    { id: 'glass',             name: 'Szkło',                    cat: 'blocks', slotTag: 'all', icon: '🪟', tint: '#bae6fd', essName: 'glass' },
-    { id: 'tinted_glass',      name: 'Przyciemnione szkło',      cat: 'blocks', slotTag: 'all', icon: '🪟', tint: '#4c1d95', essName: 'tinted_glass' },
-    { id: 'white_wool',        name: 'Biała wełna',              cat: 'blocks', slotTag: 'all', icon: '⬜', tint: '#f1f5f9', essName: 'white_wool' },
-    { id: 'red_wool',          name: 'Czerwona wełna',           cat: 'blocks', slotTag: 'all', icon: '🟥', tint: '#dc2626', essName: 'red_wool' },
-    { id: 'blue_wool',         name: 'Niebieska wełna',          cat: 'blocks', slotTag: 'all', icon: '🟦', tint: '#2563eb', essName: 'blue_wool' },
-    { id: 'black_wool',        name: 'Czarna wełna',             cat: 'blocks', slotTag: 'all', icon: '⬛', tint: '#1e293b', essName: 'black_wool' },
-    { id: 'white_concrete',    name: 'Biały beton',              cat: 'blocks', slotTag: 'all', icon: '⬜', tint: '#e2e8f0', essName: 'white_concrete' },
-    { id: 'black_concrete',    name: 'Czarny beton',             cat: 'blocks', slotTag: 'all', icon: '⬛', tint: '#0f172a', essName: 'black_concrete' },
-    { id: 'terracotta',        name: 'Terakota',                 cat: 'blocks', slotTag: 'all', icon: '🟧', tint: '#9a5b42', essName: 'terracotta' },
-    { id: 'obsidian',          name: 'Obsydian',                 cat: 'blocks', slotTag: 'all', icon: '🪨', tint: '#312e81', essName: 'obsidian' },
-    { id: 'crying_obsidian',   name: 'Płaczący obsydian',        cat: 'blocks', slotTag: 'all', icon: '🟪', tint: '#7e22ce', essName: 'crying_obsidian' },
-    { id: 'bedrock',           name: 'Skała macierzysta',        cat: 'blocks', slotTag: 'all', icon: '🧱', tint: '#475569', essName: 'bedrock' },
-    { id: 'ice',               name: 'Lód',                      cat: 'blocks', slotTag: 'all', icon: '🧊', tint: '#7dd3fc', essName: 'ice' },
-    { id: 'packed_ice',        name: 'Zbity lód',                cat: 'blocks', slotTag: 'all', icon: '🧊', tint: '#60a5fa', essName: 'packed_ice' },
-    { id: 'blue_ice',          name: 'Niebieski lód',            cat: 'blocks', slotTag: 'all', icon: '🧊', tint: '#3b82f6', essName: 'blue_ice' },
-    { id: 'snow_block',        name: 'Blok śniegu',              cat: 'blocks', slotTag: 'all', icon: '⬜', tint: '#f8fafc', essName: 'snow_block' },
-    { id: 'netherrack',        name: 'Netherrack',               cat: 'blocks', slotTag: 'all', icon: '🟥', tint: '#7f1d1d', essName: 'netherrack' },
-    { id: 'soul_sand',         name: 'Piasek dusz',              cat: 'blocks', slotTag: 'all', icon: '🟫', tint: '#574133', essName: 'soul_sand' },
-    { id: 'blackstone',        name: 'Czernit (Blackstone)',     cat: 'blocks', slotTag: 'all', icon: '⬛', tint: '#27272a', essName: 'blackstone' },
-    { id: 'nether_bricks',     name: 'Netherowe cegły',          cat: 'blocks', slotTag: 'all', icon: '🧱', tint: '#451a24', essName: 'nether_bricks' },
-    { id: 'quartz_block',      name: 'Blok kwarcu',              cat: 'blocks', slotTag: 'all', icon: '⬜', tint: '#f1ede6', essName: 'quartz_block' },
-    { id: 'glowstone',         name: 'Jasnogłaz (Glowstone)',    cat: 'blocks', slotTag: 'all', icon: '🟨', tint: '#f59e0b', essName: 'glowstone' },
-    { id: 'magma_block',       name: 'Blok magmy',               cat: 'blocks', slotTag: 'all', icon: '🟧', tint: '#ea580c', essName: 'magma_block' },
-    { id: 'end_stone',         name: 'Kamień Endu',              cat: 'blocks', slotTag: 'all', icon: '🟨', tint: '#e2de9b', essName: 'end_stone' },
-    { id: 'purpur_block',      name: 'Blok purpuru',             cat: 'blocks', slotTag: 'all', icon: '🟪', tint: '#a855f7', essName: 'purpur_block' },
-    { id: 'amethyst_block',    name: 'Blok ametystu',            cat: 'blocks', slotTag: 'all', icon: '🟪', tint: '#9333ea', essName: 'amethyst_block' },
-    { id: 'diamond_block',     name: 'Blok diamentu',            cat: 'blocks', slotTag: 'all', icon: '🟦', tint: '#38bdf8', essName: 'diamond_block' },
-    { id: 'emerald_block',     name: 'Blok szmaragdu',           cat: 'blocks', slotTag: 'all', icon: '🟩', tint: '#10b981', essName: 'emerald_block' },
-    { id: 'gold_block',        name: 'Blok złota',               cat: 'blocks', slotTag: 'all', icon: '🟨', tint: '#facc15', essName: 'gold_block' },
-    { id: 'iron_block',        name: 'Blok żelaza',              cat: 'blocks', slotTag: 'all', icon: '⬜', tint: '#e4e4e7', essName: 'iron_block' },
-    { id: 'netherite_block',   name: 'Blok netherytu',           cat: 'blocks', slotTag: 'all', icon: '⬛', tint: '#4c444c', essName: 'netherite_block' },
-    { id: 'copper_block',      name: 'Blok miedzi',              cat: 'blocks', slotTag: 'all', icon: '🟧', tint: '#d97757', essName: 'copper_block' },
-    { id: 'lapis_block',       name: 'Blok lazurytu',            cat: 'blocks', slotTag: 'all', icon: '🟦', tint: '#1d4ed8', essName: 'lapis_block' },
-    { id: 'coal_block',        name: 'Blok węgla',               cat: 'blocks', slotTag: 'all', icon: '⬛', tint: '#18181b', essName: 'coal_block' },
-    { id: 'sponge',            name: 'Gąbka',                    cat: 'blocks', slotTag: 'all', icon: '🧽', tint: '#eab308', essName: 'sponge' },
-    { id: 'hay_block',         name: 'Snop siana',               cat: 'blocks', slotTag: 'all', icon: '🌾', tint: '#ca8a04', essName: 'hay_block' },
-    { id: 'moss_block',        name: 'Blok mchu',                cat: 'blocks', slotTag: 'all', icon: '🟩', tint: '#4d7c0f', essName: 'moss_block' },
-    { id: 'oak_leaves',        name: 'Liście dębu',              cat: 'blocks', slotTag: 'all', icon: '🍃', tint: '#16a34a', essName: 'oak_leaves' },
-    { id: 'cactus',            name: 'Kaktus',                   cat: 'blocks', slotTag: 'all', icon: '🌵', tint: '#15803d', essName: 'cactus' },
-    { id: 'carved_pumpkin',    name: 'Wykrojona dynia',          cat: 'blocks', slotTag: 'all', icon: '🎃', tint: '#ea580c', essName: 'carved_pumpkin' },
-    { id: 'jack_o_lantern',    name: 'Jack o\'Lantern',          cat: 'blocks', slotTag: 'all', icon: '🎃', tint: '#f97316', essName: 'jack_o_lantern' },
-    { id: 'bookshelf',         name: 'Biblioteczka',             cat: 'blocks', slotTag: 'all', icon: '📚', tint: '#92400e', essName: 'bookshelf' },
-    { id: 'cobweb',            name: 'Pajęczyna',                cat: 'blocks', slotTag: 'all', icon: '🕸️', tint: '#e2e8f0', essName: 'cobweb' },
-    { id: 'ladder',            name: 'Drabina',                  cat: 'blocks', slotTag: 'all', icon: '🪜', tint: '#a16207', essName: 'ladder' },
-    { id: 'scaffolding',       name: 'Rusztowanie',              cat: 'blocks', slotTag: 'all', icon: '🏗️', tint: '#d4a359', essName: 'scaffolding' },
-
-    // ==================== REDSTONE I STACJE ROBOCZE ====================
-    { id: 'tnt',               name: 'TNT',                      cat: 'redstone', slotTag: 'all', icon: '🧨', tint: '#dc2626', essName: 'tnt' },
-    { id: 'redstone',          name: 'Proszek redstone',         cat: 'redstone', slotTag: 'all', icon: '🔴', tint: '#ef4444', essName: 'redstone' },
-    { id: 'redstone_block',    name: 'Blok redstone',            cat: 'redstone', slotTag: 'all', icon: '🟥', tint: '#dc2626', essName: 'redstone_block' },
-    { id: 'redstone_torch',    name: 'Pochodnia redstone',       cat: 'redstone', slotTag: 'all', icon: '🕯️', tint: '#ef4444', essName: 'redstone_torch' },
-    { id: 'redstone_lamp',     name: 'Lampa redstone',           cat: 'redstone', slotTag: 'all', icon: '💡', tint: '#d97706', essName: 'redstone_lamp' },
-    { id: 'repeater',          name: 'Przekaźnik (Repeater)',    cat: 'redstone', slotTag: 'all', icon: '🔁', tint: '#ef4444', essName: 'repeater' },
-    { id: 'comparator',        name: 'Komparator',               cat: 'redstone', slotTag: 'all', icon: '🎚️', tint: '#ef4444', essName: 'comparator' },
-    { id: 'piston',            name: 'Tłok (Piston)',            cat: 'redstone', slotTag: 'all', icon: '⚙️', tint: '#94a3b8', essName: 'piston' },
-    { id: 'sticky_piston',     name: 'Lepki tłok',               cat: 'redstone', slotTag: 'all', icon: '🟢', tint: '#22c55e', essName: 'sticky_piston' },
-    { id: 'observer',          name: 'Detektor (Observer)',      cat: 'redstone', slotTag: 'all', icon: '👁️', tint: '#64748b', essName: 'observer' },
-    { id: 'hopper',            name: 'Lej (Hopper)',             cat: 'redstone', slotTag: 'all', icon: '🔻', tint: '#52525b', essName: 'hopper' },
-    { id: 'dispenser',         name: 'Dozownik (Dispenser)',     cat: 'redstone', slotTag: 'all', icon: '📤', tint: '#71717a', essName: 'dispenser' },
-    { id: 'dropper',           name: 'Podajnik (Dropper)',       cat: 'redstone', slotTag: 'all', icon: '📥', tint: '#71717a', essName: 'dropper' },
-    { id: 'lever',             name: 'Dźwignia',                 cat: 'redstone', slotTag: 'all', icon: '🕹️', tint: '#a16207', essName: 'lever' },
-    { id: 'stone_button',      name: 'Kamienny przycisk',        cat: 'redstone', slotTag: 'all', icon: '🔘', tint: '#94a3b8', essName: 'stone_button' },
-    { id: 'slime_block',       name: 'Blok szlamu',              cat: 'redstone', slotTag: 'all', icon: '🟩', tint: '#4ade80', essName: 'slime_block' },
-    { id: 'honey_block',       name: 'Blok miodu',               cat: 'redstone', slotTag: 'all', icon: '🟨', tint: '#f59e0b', essName: 'honey_block' },
-    { id: 'sculk_sensor',      name: 'Czujnik sculku',           cat: 'redstone', slotTag: 'all', icon: '📡', tint: '#0d9488', essName: 'sculk_sensor' },
-    { id: 'target',            name: 'Tarcza strzelnicza',       cat: 'redstone', slotTag: 'all', icon: '🎯', tint: '#ef4444', essName: 'target' },
-    { id: 'crafting_table',    name: 'Stół rzemieślniczy',       cat: 'redstone', slotTag: 'all', icon: '🛠️', tint: '#b45309', essName: 'crafting_table' },
-    { id: 'furnace',           name: 'Piec',                     cat: 'redstone', slotTag: 'all', icon: '🔥', tint: '#64748b', essName: 'furnace' },
-    { id: 'blast_furnace',     name: 'Piec hutniczy',            cat: 'redstone', slotTag: 'all', icon: '🔥', tint: '#475569', essName: 'blast_furnace' },
-    { id: 'smoker',            name: 'Wędzarka',                 cat: 'redstone', slotTag: 'all', icon: '💨', tint: '#78716c', essName: 'smoker' },
-    { id: 'chest',             name: 'Skrzynia',                 cat: 'redstone', slotTag: 'all', icon: '🧰', tint: '#b45309', essName: 'chest' },
-    { id: 'barrel',            name: 'Beczka',                   cat: 'redstone', slotTag: 'all', icon: '🛢️', tint: '#854d0e', essName: 'barrel' },
-    { id: 'ender_chest',       name: 'Skrzynia Endu',            cat: 'redstone', slotTag: 'all', icon: '🧰', tint: '#0f766e', essName: 'ender_chest' },
-    { id: 'shulker_box',       name: 'Shulkerowa skrzynia',      cat: 'redstone', slotTag: 'all', icon: '📦', tint: '#a855f7', essName: 'shulker_box' },
-    { id: 'anvil',             name: 'Kowadło',                  cat: 'redstone', slotTag: 'all', icon: '⚒️', tint: '#64748b', essName: 'anvil' },
-    { id: 'enchanting_table',  name: 'Stół do zaklinania',       cat: 'redstone', slotTag: 'all', icon: '✨', tint: '#7c3aed', essName: 'enchanting_table' },
-    { id: 'brewing_stand',     name: 'Statyw alchemiczny',       cat: 'redstone', slotTag: 'all', icon: '⚗️', tint: '#f59e0b', essName: 'brewing_stand' },
-    { id: 'smithing_table',    name: 'Stół kowalski',            cat: 'redstone', slotTag: 'all', icon: '🔨', tint: '#475569', essName: 'smithing_table' },
-    { id: 'grindstone',        name: 'Kamień szlifierski',       cat: 'redstone', slotTag: 'all', icon: '🪨', tint: '#94a3b8', essName: 'grindstone' },
-    { id: 'lectern',           name: 'Pulpit (Lectern)',         cat: 'redstone', slotTag: 'all', icon: '📖', tint: '#b45309', essName: 'lectern' },
-    { id: 'jukebox',           name: 'Szafa grająca',            cat: 'redstone', slotTag: 'all', icon: '🎵', tint: '#92400e', essName: 'jukebox' },
-    { id: 'note_block',        name: 'Blok dźwiękowy',           cat: 'redstone', slotTag: 'all', icon: '🎶', tint: '#a16207', essName: 'note_block' },
-    { id: 'bell',              name: 'Dzwon',                    cat: 'redstone', slotTag: 'all', icon: '🔔', tint: '#facc15', essName: 'bell' },
-    { id: 'beacon',            name: 'Magiczna latarnia (Beacon)', cat: 'redstone', slotTag: 'all', icon: '💠', tint: '#38bdf8', essName: 'beacon' },
-    { id: 'conduit',           name: 'Przewodnia (Conduit)',     cat: 'redstone', slotTag: 'all', icon: '🧿', tint: '#2dd4bf', essName: 'conduit' },
-    { id: 'respawn_anchor',    name: 'Kotwica odrodzenia',       cat: 'redstone', slotTag: 'all', icon: '⚓', tint: '#7c3aed', essName: 'respawn_anchor' },
-    { id: 'lodestone',         name: 'Magnetyt (Lodestone)',     cat: 'redstone', slotTag: 'all', icon: '🧭', tint: '#64748b', essName: 'lodestone' },
-    { id: 'torch',             name: 'Pochodnia',                cat: 'redstone', slotTag: 'all', icon: '🔥', tint: '#f59e0b', essName: 'torch' },
-    { id: 'lantern',           name: 'Latarenka',                cat: 'redstone', slotTag: 'all', icon: '🏮', tint: '#f59e0b', essName: 'lantern' },
-    { id: 'soul_lantern',      name: 'Latarenka dusz',           cat: 'redstone', slotTag: 'all', icon: '🏮', tint: '#38bdf8', essName: 'soul_lantern' },
-    { id: 'sea_lantern',       name: 'Latarnia morska',          cat: 'redstone', slotTag: 'all', icon: '💠', tint: '#7dd3fc', essName: 'sea_lantern' },
-    { id: 'campfire',          name: 'Ognisko',                  cat: 'redstone', slotTag: 'all', icon: '🏕️', tint: '#f97316', essName: 'campfire' },
-    { id: 'red_bed',           name: 'Czerwone łóżko',           cat: 'redstone', slotTag: 'all', icon: '🛏️', tint: '#dc2626', essName: 'red_bed' },
-
-    // ==================== UŻYTKOWE, SUROWCE I JAJA MOBÓW ====================
-    { id: 'player_head',          name: 'Głowa gracza',             cat: 'utility', slotTag: 'all', icon: '🙂', tint: '#f59e0b', essName: 'player_head', isHead: true },
-    { id: 'totem_of_undying',     name: 'Totem nieśmiertelności',   cat: 'utility', slotTag: 'all', icon: '🗿', tint: '#fbbf24', essName: 'totem_of_undying' },
-    { id: 'nether_star',          name: 'Gwiazda Netheru',          cat: 'utility', slotTag: 'all', icon: '⭐', tint: '#f8fafc', essName: 'nether_star' },
-    { id: 'dragon_egg',           name: 'Jajo smoka',               cat: 'utility', slotTag: 'all', icon: '🥚', tint: '#581c87', essName: 'dragon_egg' },
-    { id: 'ender_pearl',          name: 'Perła Endu',               cat: 'utility', slotTag: 'all', icon: '🟣', tint: '#0d9488', essName: 'ender_pearl' },
-    { id: 'ender_eye',            name: 'Oko Endu',                 cat: 'utility', slotTag: 'all', icon: '👁️', tint: '#10b981', essName: 'ender_eye' },
-    { id: 'firework_rocket',      name: 'Fajerwerka',               cat: 'utility', slotTag: 'all', icon: '🎆', tint: '#f43f5e', essName: 'firework_rocket' },
-    { id: 'wind_charge',          name: 'Ładunek wiatru (1.21+)',   cat: 'utility', slotTag: 'all', icon: '💨', tint: '#bae6fd', essName: 'wind_charge' },
-    { id: 'name_tag',             name: 'Znacznik (Name Tag)',      cat: 'utility', slotTag: 'all', icon: '🏷️', tint: '#d6d3d1', essName: 'name_tag' },
-    { id: 'compass',              name: 'Kompas',                   cat: 'utility', slotTag: 'all', icon: '🧭', tint: '#ef4444', essName: 'compass' },
-    { id: 'recovery_compass',     name: 'Kompas powrotny',          cat: 'utility', slotTag: 'all', icon: '🧭', tint: '#0d9488', essName: 'recovery_compass' },
-    { id: 'clock',                name: 'Zegar',                    cat: 'utility', slotTag: 'all', icon: '🕰️', tint: '#eab308', essName: 'clock' },
-    { id: 'paper',                name: 'Papier (kupon / bilet)',   cat: 'utility', slotTag: 'all', icon: '📄', tint: '#f1f5f9', essName: 'paper' },
-    { id: 'book',                 name: 'Książka',                  cat: 'utility', slotTag: 'all', icon: '📕', tint: '#b45309', essName: 'book' },
-    { id: 'enchanted_book',       name: 'Zaklęta książka',          cat: 'utility', slotTag: 'all', icon: '📘', tint: '#c084fc', essName: 'enchanted_book' },
-    { id: 'stick',                name: 'Patyk (np. Knockback)',    cat: 'utility', slotTag: 'all', icon: '🪵', tint: '#a16207', essName: 'stick' },
-    { id: 'blaze_rod',            name: 'Płomienna różdżka',        cat: 'utility', slotTag: 'all', icon: '✨', tint: '#f97316', essName: 'blaze_rod' },
-    { id: 'breeze_rod',           name: 'Różdżka wichru (1.21+)',   cat: 'utility', slotTag: 'all', icon: '🌀', tint: '#93c5fd', essName: 'breeze_rod' },
-    { id: 'heavy_core',           name: 'Ciężki rdzeń (1.21+)',     cat: 'utility', slotTag: 'all', icon: '⬛', tint: '#64748b', essName: 'heavy_core' },
-    { id: 'tripwire_hook',        name: 'Klucz do skrzyni (Haczyk)', cat: 'utility', slotTag: 'all', icon: '🔑', tint: '#94a3b8', essName: 'tripwire_hook' },
-    { id: 'trial_key',            name: 'Klucz próby (1.21+)',      cat: 'utility', slotTag: 'all', icon: '🗝️', tint: '#d97706', essName: 'trial_key' },
-    { id: 'ominous_trial_key',    name: 'Złowieszczy klucz (1.21+)', cat: 'utility', slotTag: 'all', icon: '🗝️', tint: '#0d9488', essName: 'ominous_trial_key' },
-    { id: 'emerald',              name: 'Szmaragd',                 cat: 'utility', slotTag: 'all', icon: '💚', tint: '#10b981', essName: 'emerald' },
-    { id: 'diamond',              name: 'Diament',                  cat: 'utility', slotTag: 'all', icon: '💎', tint: '#38bdf8', essName: 'diamond' },
-    { id: 'netherite_ingot',      name: 'Sztabka netherytu',        cat: 'utility', slotTag: 'all', icon: '⬛', tint: '#574d56', essName: 'netherite_ingot' },
-    { id: 'gold_ingot',           name: 'Sztabka złota',            cat: 'utility', slotTag: 'all', icon: '🟨', tint: '#facc15', essName: 'gold_ingot' },
-    { id: 'iron_ingot',           name: 'Sztabka żelaza',           cat: 'utility', slotTag: 'all', icon: '⬜', tint: '#e4e4e7', essName: 'iron_ingot' },
-    { id: 'copper_ingot',         name: 'Sztabka miedzi',           cat: 'utility', slotTag: 'all', icon: '🟧', tint: '#d97757', essName: 'copper_ingot' },
-    { id: 'coal',                 name: 'Węgiel',                   cat: 'utility', slotTag: 'all', icon: '🪨', tint: '#27272a', essName: 'coal' },
-    { id: 'lapis_lazuli',         name: 'Lazuryt',                  cat: 'utility', slotTag: 'all', icon: '🔷', tint: '#2563eb', essName: 'lapis_lazuli' },
-    { id: 'amethyst_shard',       name: 'Odłamek ametystu',         cat: 'utility', slotTag: 'all', icon: '🔮', tint: '#a855f7', essName: 'amethyst_shard' },
-    { id: 'arrow',                name: 'Strzała',                  cat: 'utility', slotTag: 'all', icon: '🏹', tint: '#cbd5e1', essName: 'arrow' },
-    { id: 'spectral_arrow',       name: 'Widmowa strzała',          cat: 'utility', slotTag: 'all', icon: '✨', tint: '#facc15', essName: 'spectral_arrow' },
-    { id: 'snowball',             name: 'Śnieżka',                  cat: 'utility', slotTag: 'all', icon: '⚪', tint: '#f8fafc', essName: 'snowball' },
-    { id: 'egg',                  name: 'Jajko',                    cat: 'utility', slotTag: 'all', icon: '🥚', tint: '#fef3c7', essName: 'egg' },
-    { id: 'feather',              name: 'Pióro',                    cat: 'utility', slotTag: 'all', icon: '🪶', tint: '#f1f5f9', essName: 'feather' },
-    { id: 'bone',                 name: 'Kość',                     cat: 'utility', slotTag: 'all', icon: '🦴', tint: '#e2e8f0', essName: 'bone' },
-    { id: 'bucket',               name: 'Wiadro',                   cat: 'utility', slotTag: 'all', icon: '🪣', tint: '#cbd5e1', essName: 'bucket' },
-    { id: 'water_bucket',         name: 'Wiadro wody',              cat: 'utility', slotTag: 'all', icon: '💧', tint: '#38bdf8', essName: 'water_bucket' },
-    { id: 'lava_bucket',          name: 'Wiadro lawy',              cat: 'utility', slotTag: 'all', icon: '🔥', tint: '#f97316', essName: 'lava_bucket' },
-    { id: 'milk_bucket',          name: 'Wiadro mleka',             cat: 'utility', slotTag: 'all', icon: '🥛', tint: '#f8fafc', essName: 'milk_bucket' },
-    { id: 'saddle',               name: 'Siodło',                   cat: 'utility', slotTag: 'all', icon: '🐎', tint: '#92400e', essName: 'saddle' },
-    { id: 'lead',                 name: 'Smycz',                    cat: 'utility', slotTag: 'all', icon: '🪢', tint: '#b45309', essName: 'lead' },
-    { id: 'oak_boat',             name: 'Dębowa łódka',             cat: 'utility', slotTag: 'all', icon: '🚣', tint: '#a16207', essName: 'oak_boat' },
-    { id: 'minecart',             name: 'Wagonik',                  cat: 'utility', slotTag: 'all', icon: '🛒', tint: '#94a3b8', essName: 'minecart' },
-    { id: 'goat_horn',            name: 'Kozi róg',                 cat: 'utility', slotTag: 'all', icon: '📯', tint: '#d6d3d1', essName: 'goat_horn' },
-    { id: 'music_disc_pigstep',   name: 'Płyta muzyczna Pigstep',   cat: 'utility', slotTag: 'all', icon: '💿', tint: '#f59e0b', essName: 'music_disc_pigstep' },
-    { id: 'zombie_spawn_egg',     name: 'Jajo przyzywające Zombie', cat: 'utility', slotTag: 'all', icon: '🥚', tint: '#22c55e', essName: 'zombie_spawn_egg' },
-    { id: 'creeper_spawn_egg',    name: 'Jajo przyzywające Creepera', cat: 'utility', slotTag: 'all', icon: '🥚', tint: '#4ade80', essName: 'creeper_spawn_egg' },
-    { id: 'villager_spawn_egg',   name: 'Jajo przyzywające Osadnika', cat: 'utility', slotTag: 'all', icon: '🥚', tint: '#a16207', essName: 'villager_spawn_egg' },
-    { id: 'warden_spawn_egg',     name: 'Jajo przyzywające Wardena',  cat: 'utility', slotTag: 'all', icon: '🥚', tint: '#0f766e', essName: 'warden_spawn_egg' },
-
-    // ==================== JEDZENIE I MIKSTURY ====================
-    { id: 'enchanted_golden_apple', name: 'Zaklęte złote jabłko (Kox)', cat: 'food', slotTag: 'all', icon: '🍎', tint: '#f59e0b', essName: 'enchanted_golden_apple' },
-    { id: 'golden_apple',           name: 'Złote jabłko (Refil)',       cat: 'food', slotTag: 'all', icon: '🍏', tint: '#facc15', essName: 'golden_apple' },
-    { id: 'golden_carrot',          name: 'Złota marchewka',            cat: 'food', slotTag: 'all', icon: '🥕', tint: '#fbbf24', essName: 'golden_carrot' },
-    { id: 'cooked_beef',            name: 'Befsztyk (Stek)',            cat: 'food', slotTag: 'all', icon: '🥩', tint: '#b45309', essName: 'cooked_beef' },
-    { id: 'cooked_porkchop',        name: 'Pieczony schab',             cat: 'food', slotTag: 'all', icon: '🍖', tint: '#d97706', essName: 'cooked_porkchop' },
-    { id: 'bread',                  name: 'Chleb',                      cat: 'food', slotTag: 'all', icon: '🍞', tint: '#ca8a04', essName: 'bread' },
-    { id: 'cake',                   name: 'Ciasto',                     cat: 'food', slotTag: 'all', icon: '🎂', tint: '#f43f5e', essName: 'cake' },
-    { id: 'cookie',                 name: 'Ciastko',                    cat: 'food', slotTag: 'all', icon: '🍪', tint: '#a16207', essName: 'cookie' },
-    { id: 'apple',                  name: 'Jabłko',                     cat: 'food', slotTag: 'all', icon: '🍎', tint: '#ef4444', essName: 'apple' },
-    { id: 'honey_bottle',           name: 'Butelka miodu',              cat: 'food', slotTag: 'all', icon: '🍯', tint: '#f59e0b', essName: 'honey_bottle' },
-    { id: 'chorus_fruit',           name: 'Owoc refrenusu',             cat: 'food', slotTag: 'all', icon: '🍇', tint: '#a855f7', essName: 'chorus_fruit' },
-    { id: 'potion',                 name: 'Mikstura',                   cat: 'food', slotTag: 'all', icon: '🧪', tint: '#ec4899', essName: 'potion' },
-    { id: 'splash_potion',          name: 'Mikstura miotana',           cat: 'food', slotTag: 'all', icon: '⚗️', tint: '#f472b6', essName: 'splash_potion' },
-    { id: 'lingering_potion',       name: 'Mikstura trwała',            cat: 'food', slotTag: 'all', icon: '🧴', tint: '#c084fc', essName: 'lingering_potion' },
-    { id: 'experience_bottle',      name: 'Zaklęta butelka (EXP)',      cat: 'food', slotTag: 'all', icon: '✨', tint: '#84cc16', essName: 'experience_bottle' },
-
-    // ==================== ADMIN I TECHNICZNE ====================
-    { id: 'command_block',           name: 'Blok poleceń',              cat: 'admin', slotTag: 'all', icon: '🟧', tint: '#d97706', essName: 'command_block' },
-    { id: 'repeating_command_block', name: 'Powtarzający blok poleceń', cat: 'admin', slotTag: 'all', icon: '🟪', tint: '#7c3aed', essName: 'repeating_command_block' },
-    { id: 'chain_command_block',     name: 'Łańcuchowy blok poleceń',   cat: 'admin', slotTag: 'all', icon: '🟩', tint: '#059669', essName: 'chain_command_block' },
-    { id: 'command_block_minecart',  name: 'Wagonik z blokiem poleceń', cat: 'admin', slotTag: 'all', icon: '🛒', tint: '#d97706', essName: 'command_block_minecart' },
-    { id: 'barrier',                 name: 'Bariera (niewidzialna)',    cat: 'admin', slotTag: 'all', icon: '🚫', tint: '#ef4444', essName: 'barrier' },
-    { id: 'light',                   name: 'Blok światła (1.17+)',      cat: 'admin', slotTag: 'all', icon: '💡', tint: '#fde047', essName: 'light' },
-    { id: 'debug_stick',             name: 'Patyk debugowania',         cat: 'admin', slotTag: 'all', icon: '🪄', tint: '#c084fc', essName: 'debug_stick' },
-    { id: 'structure_block',         name: 'Blok struktur',             cat: 'admin', slotTag: 'all', icon: '🔲', tint: '#6366f1', essName: 'structure_block' },
-    { id: 'structure_void',          name: 'Pustka struktur',           cat: 'admin', slotTag: 'all', icon: '▫️', tint: '#38bdf8', essName: 'structure_void' },
-    { id: 'jigsaw',                  name: 'Blok puzzli (Jigsaw)',      cat: 'admin', slotTag: 'all', icon: '🧩', tint: '#8b5cf6', essName: 'jigsaw' },
-    { id: 'spawner',                 name: 'Spawner mobów',             cat: 'admin', slotTag: 'all', icon: '🕸️', tint: '#334155', essName: 'spawner' },
-    { id: 'trial_spawner',           name: 'Spawner próby (1.21+)',     cat: 'admin', slotTag: 'all', icon: '🔥', tint: '#0d9488', essName: 'trial_spawner' },
-    { id: 'vault',                   name: 'Skarbiec (Vault 1.21+)',    cat: 'admin', slotTag: 'all', icon: '🔐', tint: '#0284c7', essName: 'vault' },
-    { id: 'end_portal_frame',        name: 'Rama portalu Endu',         cat: 'admin', slotTag: 'all', icon: '🟩', tint: '#0f766e', essName: 'end_portal_frame' },
-    { id: 'bundle',                  name: 'Sakwa (Bundle)',            cat: 'admin', slotTag: 'all', icon: '🎒', tint: '#b45309', essName: 'bundle' }
+  // --- A. BROŃ I NARZĘDZIA (wszystkie 6 materiałów) ---
+  const TOOL_TIERS = [
+    ['netherite', 'Netherytowy', 'Netherytowa', '#574d56'],
+    ['diamond',   'Diamentowy',  'Diamentowa',  '#38bdf8'],
+    ['iron',      'Żelazny',     'Żelazna',     '#d4d4d8'],
+    ['golden',    'Złoty',       'Złota',       '#facc15'],
+    ['stone',     'Kamienny',    'Kamienna',    '#9ca3af'],
+    ['wooden',    'Drewniany',   'Drewniana',   '#a16207']
   ];
+  TOOL_TIERS.forEach(([id, m, f, tint]) => {
+    addItem(`${id}_sword`, `${m} miecz`, 'weapons', 'sword', tint);
+    addItem(`${id}_axe`, `${f} siekiera`, 'weapons', 'axe', tint);
+    addItem(`${id}_pickaxe`, `${m} kilof`, 'tools', 'pickaxe', tint);
+    addItem(`${id}_shovel`, `${f} łopata`, 'tools', 'tool', tint);
+    addItem(`${id}_hoe`, `${f} motyka`, 'tools', 'tool', tint);
+  });
+
+  [
+    ['bow', 'Łuk', 'weapons', 'bow', '#b45309'],
+    ['crossbow', 'Kusza', 'weapons', 'crossbow', '#92400e'],
+    ['trident', 'Trójząb', 'weapons', 'trident', '#2dd4bf'],
+    ['mace', 'Buzdygan (1.21+)', 'weapons', 'mace', '#94a3b8'],
+    ['shield', 'Tarcza', 'weapons', 'shield', '#a8a29e'],
+    ['fishing_rod', 'Wędka', 'tools', 'rod', '#ca8a04'],
+    ['carrot_on_a_stick', 'Marchewka na patyku', 'tools', 'all', '#f97316'],
+    ['warped_fungus_on_a_stick', 'Spaczony grzyb na patyku', 'tools', 'all', '#2dd4bf'],
+    ['shears', 'Nożyce', 'tools', 'tool', '#cbd5e1'],
+    ['flint_and_steel', 'Krzesiwo', 'tools', 'tool', '#fb923c'],
+    ['brush', 'Pędzel', 'tools', 'tool', '#d97706'],
+    ['spyglass', 'Luneta', 'tools', 'all', '#a855f7'],
+    ['compass', 'Kompas', 'tools', 'all', '#ef4444'],
+    ['recovery_compass', 'Kompas powrotny', 'tools', 'all', '#0d9488'],
+    ['clock', 'Zegar', 'tools', 'all', '#eab308'],
+    ['bucket', 'Wiadro', 'tools', 'all', '#cbd5e1'],
+    ['water_bucket', 'Wiadro wody', 'tools', 'all', '#38bdf8'],
+    ['lava_bucket', 'Wiadro lawy', 'tools', 'all', '#f97316'],
+    ['powder_snow_bucket', 'Wiadro sypkiego śniegu', 'tools', 'all', '#f8fafc'],
+    ['milk_bucket', 'Wiadro mleka', 'tools', 'all', '#e2e8f0'],
+    ['lead', 'Smycz', 'tools', 'all', '#b45309'],
+    ['name_tag', 'Znacznik (Name Tag)', 'tools', 'all', '#d6d3d1'],
+    ['saddle', 'Siodło', 'tools', 'all', '#92400e']
+  ].forEach((x) => addItem(x[0], x[1], x[2], x[3], x[4]));
+
+  // --- B. ZBROJE (wszystkie zestawy) ---
+  const ARMOR_TIERS = [
+    ['netherite', 'Netherytowy', 'Netherytowe', '#574d56'],
+    ['diamond',   'Diamentowy',  'Diamentowe',  '#38bdf8'],
+    ['iron',      'Żelazny',     'Żelazne',     '#d4d4d8'],
+    ['golden',    'Złoty',       'Złote',       '#facc15'],
+    ['chainmail', 'Kolczy',      'Kolcze',      '#94a3b8'],
+    ['leather',   'Skórzany',    'Skórzane',    '#92400e']
+  ];
+  ARMOR_TIERS.forEach(([id, s, p, tint]) => {
+    addItem(`${id}_helmet`, `${s} hełm`, 'armor', 'helmet', tint);
+    addItem(`${id}_chestplate`, `${s} napierśnik`, 'armor', 'armor', tint);
+    addItem(`${id}_leggings`, `${p} nogawice`, 'armor', 'leggings', tint);
+    addItem(`${id}_boots`, `${p} buty`, 'armor', 'boots', tint);
+  });
+  addItem('turtle_helmet', 'Żółwia skorupa', 'armor', 'helmet', '#22c55e');
+  addItem('elytra', 'Elytra', 'armor', 'elytra', '#94a3b8');
+  addItem('wolf_armor', 'Zbroja dla wilka (1.20.5+)', 'armor', 'all', '#b45309');
+  addItem('diamond_horse_armor', 'Diamentowa zbroja końska', 'armor', 'all', '#38bdf8');
+  addItem('iron_horse_armor', 'Żelazna zbroja końska', 'armor', 'all', '#d4d4d8');
+  addItem('golden_horse_armor', 'Złota zbroja końska', 'armor', 'all', '#facc15');
+  addItem('leather_horse_armor', 'Skórzana zbroja końska', 'armor', 'all', '#92400e');
+
+  // --- C. BLOKI PODSTAWOWE, TEREN, KAMIENIE, RUDY, NETHER, END ---
+  [
+    ['dirt', 'Ziemia (Dirt)', '#8b5a2b'],
+    ['grass_block', 'Blok trawy', '#22c55e'],
+    ['coarse_dirt', 'Twarda ziemia', '#714824'],
+    ['rooted_dirt', 'Zakorzeniona ziemia', '#7c502b'],
+    ['podzol', 'Bielica (Podzol)', '#6b4423'],
+    ['mycelium', 'Grzybnia', '#8b7e8e'],
+    ['dirt_path', 'Ścieżka', '#a68246'],
+    ['farmland', 'Ziemia uprawna', '#6b4322'],
+    ['mud', 'Błoto', '#3f3b44'],
+    ['packed_mud', 'Ubity muł', '#876b54'],
+    ['mud_bricks', 'Cegły z błota', '#876b54'],
+    ['clay', 'Glina', '#94a3b8'],
+    ['sand', 'Piasek', '#e7d59b'],
+    ['red_sand', 'Czerwony piasek', '#c96f32'],
+    ['sandstone', 'Piaskowiec', '#dcc78a'],
+    ['smooth_sandstone', 'Gładki piaskowiec', '#e0cc91'],
+    ['chiseled_sandstone', 'Rzeźbiony piaskowiec', '#d9c384'],
+    ['red_sandstone', 'Czerwony piaskowiec', '#b85d28'],
+    ['gravel', 'Żwir', '#9ca3af'],
+    ['stone', 'Kamień', '#9ca3af'],
+    ['smooth_stone', 'Gładki kamień', '#a8aeb8'],
+    ['cobblestone', 'Bruk (Cobblestone)', '#7f8691'],
+    ['mossy_cobblestone', 'Zamszony bruk', '#65a30d'],
+    ['stone_bricks', 'Kamienne cegły', '#94a3b8'],
+    ['mossy_stone_bricks', 'Zamszone kamienne cegły', '#65a30d'],
+    ['cracked_stone_bricks', 'Popękane kamienne cegły', '#848d9b'],
+    ['chiseled_stone_bricks', 'Rzeźbione kamienne cegły', '#94a3b8'],
+    ['stone_stairs', 'Kamienne schody', '#9ca3af'],
+    ['stone_slab', 'Kamienna płyta', '#9ca3af'],
+    ['cobblestone_stairs', 'Brukowe schody', '#7f8691'],
+    ['cobblestone_slab', 'Brukowa płyta', '#7f8691'],
+    ['cobblestone_wall', 'Brukowy murek', '#7f8691'],
+    ['stone_brick_stairs', 'Schody z kamiennych cegieł', '#94a3b8'],
+    ['stone_brick_slab', 'Płyta z kamiennych cegieł', '#94a3b8'],
+    ['stone_brick_wall', 'Murek z kamiennych cegieł', '#94a3b8'],
+    ['granite', 'Granit', '#b47864'],
+    ['polished_granite', 'Wypolerowany granit', '#bc816d'],
+    ['diorite', 'Dioryt', '#cbd5e1'],
+    ['polished_diorite', 'Wypolerowany dioryt', '#d6dfe9'],
+    ['andesite', 'Andezyt', '#8c929c'],
+    ['polished_andesite', 'Wypolerowany andezyt', '#999fa8'],
+    ['deepslate', 'Łupek (Deepslate)', '#475569'],
+    ['cobbled_deepslate', 'Brukowany łupek', '#334155'],
+    ['polished_deepslate', 'Wypolerowany łupek', '#475569'],
+    ['deepslate_bricks', 'Łupkowe cegły', '#3f4959'],
+    ['deepslate_tiles', 'Łupkowe kafelki', '#333c4a'],
+    ['tuff', 'Tuf', '#6b7280'],
+    ['polished_tuff', 'Wypolerowany tuf', '#757d8c'],
+    ['tuff_bricks', 'Tufowe cegły', '#6e7685'],
+    ['calcite', 'Kalcyt', '#e2e8f0'],
+    ['dripstone_block', 'Blok nacieku', '#8a7462'],
+    ['pointed_dripstone', 'Spiczasty naciek', '#8a7462'],
+    ['bricks', 'Cegły', '#b4533c'],
+    ['brick_stairs', 'Ceglane schody', '#b4533c'],
+    ['brick_slab', 'Ceglana płyta', '#b4533c'],
+    ['glass', 'Szkło', '#bae6fd'],
+    ['glass_pane', 'Szyba', '#bae6fd'],
+    ['tinted_glass', 'Przyciemnione szkło', '#4c1d95'],
+    ['ice', 'Lód', '#7dd3fc'],
+    ['packed_ice', 'Zbity lód', '#60a5fa'],
+    ['blue_ice', 'Niebieski lód', '#3b82f6'],
+    ['snow_block', 'Blok śniegu', '#f8fafc'],
+    ['snow', 'Śnieg (warstwa)', '#f8fafc'],
+    ['obsidian', 'Obsydian', '#312e81'],
+    ['crying_obsidian', 'Płaczący obsydian', '#7e22ce'],
+    ['bedrock', 'Skała macierzysta (Bedrock)', '#475569'],
+    ['netherrack', 'Netherrack', '#7f1d1d'],
+    ['soul_sand', 'Piasek dusz', '#574133'],
+    ['soul_soil', 'Gleba dusz', '#4c382c'],
+    ['basalt', 'Bazalt', '#52525b'],
+    ['polished_basalt', 'Wypolerowany bazalt', '#63636e'],
+    ['smooth_basalt', 'Gładki bazalt', '#484852'],
+    ['blackstone', 'Czernit (Blackstone)', '#27272a'],
+    ['polished_blackstone', 'Wypolerowany czernit', '#323238'],
+    ['polished_blackstone_bricks', 'Cegły z czernitu', '#2d2d33'],
+    ['nether_bricks', 'Netherowe cegły', '#451a24'],
+    ['red_nether_bricks', 'Czerwone netherowe cegły', '#691922'],
+    ['quartz_block', 'Blok kwarcu', '#f1ede6'],
+    ['smooth_quartz', 'Gładki kwarc', '#f5f2ec'],
+    ['quartz_pillar', 'Kwarcowy filar', '#ece8df'],
+    ['quartz_bricks', 'Kwarcowe cegły', '#ebe6dd'],
+    ['glowstone', 'Jasnogłaz (Glowstone)', '#f59e0b'],
+    ['magma_block', 'Blok magmy', '#ea580c'],
+    ['shroomlight', 'Grzybolampa', '#f59e0b'],
+    ['end_stone', 'Kamień Endu', '#e2de9b'],
+    ['end_stone_bricks', 'Cegły z kamienia Endu', '#ddd88e'],
+    ['purpur_block', 'Blok purpuru', '#a855f7'],
+    ['purpur_pillar', 'Filar purpuru', '#9d4edd'],
+    ['prismarine', 'Pryzmaryn', '#2dd4bf'],
+    ['prismarine_bricks', 'Pryzmarynowe cegły', '#14b8a6'],
+    ['dark_prismarine', 'Ciemny pryzmaryn', '#115e59'],
+    ['sea_lantern', 'Latarnia morska', '#7dd3fc'],
+    ['amethyst_block', 'Blok ametystu', '#9333ea'],
+    ['sponge', 'Gąbka', '#eab308'],
+    ['wet_sponge', 'Mokra gąbka', '#ca8a04'],
+    ['hay_block', 'Snop siana', '#ca8a04'],
+    ['bone_block', 'Blok kości', '#e7e5d6'],
+    ['bookshelf', 'Biblioteczka', '#92400e'],
+    ['chiseled_bookshelf', 'Rzeźbiona biblioteczka', '#92400e'],
+    ['cobweb', 'Pajęczyna', '#e2e8f0'],
+    ['iron_bars', 'Żelazne kraty', '#94a3b8'],
+    ['chain', 'Łańcuch', '#64748b'],
+    ['ladder', 'Drabina', '#a16207'],
+    ['scaffolding', 'Rusztowanie', '#d4a359'],
+    ['terracotta', 'Terakota (zwykła)', '#9a5b42'],
+    ['coal_ore', 'Ruda węgla', '#3f3f46'],
+    ['deepslate_coal_ore', 'Łupkowa ruda węgla', '#27272a'],
+    ['iron_ore', 'Ruda żelaza', '#d6b49c'],
+    ['deepslate_iron_ore', 'Łupkowa ruda żelaza', '#a88c79'],
+    ['copper_ore', 'Ruda miedzi', '#d97757'],
+    ['deepslate_copper_ore', 'Łupkowa ruda miedzi', '#b86246'],
+    ['gold_ore', 'Ruda złota', '#facc15'],
+    ['deepslate_gold_ore', 'Łupkowa ruda złota', '#ca8a04'],
+    ['redstone_ore', 'Ruda redstone', '#ef4444'],
+    ['deepslate_redstone_ore', 'Łupkowa ruda redstone', '#dc2626'],
+    ['emerald_ore', 'Ruda szmaragdu', '#10b981'],
+    ['deepslate_emerald_ore', 'Łupkowa ruda szmaragdu', '#059669'],
+    ['lapis_ore', 'Ruda lazurytu', '#2563eb'],
+    ['deepslate_lapis_ore', 'Łupkowa ruda lazurytu', '#1d4ed8'],
+    ['diamond_ore', 'Ruda diamentu', '#38bdf8'],
+    ['deepslate_diamond_ore', 'Łupkowa ruda diamentu', '#0284c7'],
+    ['nether_gold_ore', 'Netherowa ruda złota', '#eab308'],
+    ['nether_quartz_ore', 'Ruda kwarcu Netheru', '#e2e8f0'],
+    ['ancient_debris', 'Starożytne zgliszcza', '#6b4c43'],
+    ['coal_block', 'Blok węgla', '#18181b'],
+    ['iron_block', 'Blok żelaza', '#e4e4e7'],
+    ['raw_iron_block', 'Blok surowego żelaza', '#c4a484'],
+    ['copper_block', 'Blok miedzi', '#d97757'],
+    ['cut_copper', 'Rzeźbiona miedź', '#d97757'],
+    ['oxidized_copper', 'Utleniona miedź', '#2dd4bf'],
+    ['gold_block', 'Blok złota', '#facc15'],
+    ['raw_gold_block', 'Blok surowego złota', '#eab308'],
+    ['emerald_block', 'Blok szmaragdu', '#10b981'],
+    ['lapis_block', 'Blok lazurytu', '#1d4ed8'],
+    ['diamond_block', 'Blok diamentu', '#38bdf8'],
+    ['netherite_block', 'Blok netherytu', '#4c444c'],
+    ['sculk', 'Sculk', '#0f3d44'],
+    ['resin_bricks', 'Żywiczne cegły (1.21.4+)', '#d96b27']
+  ].forEach((x) => addItem(x[0], x[1], 'blocks', 'all', x[2]));
+
+  // --- D. DREWNO I ROŚLINY (wszystkie 12 gatunków + elementy budowlane) ---
+  const WOOD_FAMILIES = [
+    { id: 'oak',      pl: 'Dębowy',     plF: 'Dębowa',      plP: 'Dębowe',      tint: '#b58d52', log: 'log',  wood: 'wood',   sapling: 'oak_sapling',     leaves: 'oak_leaves' },
+    { id: 'spruce',   pl: 'Świerkowy',  plF: 'Świerkowa',   plP: 'Świerkowe',   tint: '#785532', log: 'log',  wood: 'wood',   sapling: 'spruce_sapling',  leaves: 'spruce_leaves' },
+    { id: 'birch',    pl: 'Brzozowy',   plF: 'Brzozowa',    plP: 'Brzozowe',    tint: '#d5c48c', log: 'log',  wood: 'wood',   sapling: 'birch_sapling',   leaves: 'birch_leaves' },
+    { id: 'jungle',   pl: 'Dżunglowy',  plF: 'Dżunglowa',   plP: 'Dżunglowe',   tint: '#a87654', log: 'log',  wood: 'wood',   sapling: 'jungle_sapling',  leaves: 'jungle_leaves' },
+    { id: 'acacia',   pl: 'Akacjowy',   plF: 'Akacjowa',    plP: 'Akacjowe',    tint: '#b46237', log: 'log',  wood: 'wood',   sapling: 'acacia_sapling',  leaves: 'acacia_leaves' },
+    { id: 'dark_oak', pl: 'Ciemnodębowy', plF: 'Ciemnodębowa', plP: 'Ciemnodębowe', tint: '#4a311a', log: 'log', wood: 'wood', sapling: 'dark_oak_sapling', leaves: 'dark_oak_leaves' },
+    { id: 'mangrove', pl: 'Namorzynowy', plF: 'Namorzynowa', plP: 'Namorzynowe', tint: '#7e3533', log: 'log', wood: 'wood',   sapling: 'mangrove_propagule', leaves: 'mangrove_leaves' },
+    { id: 'cherry',   pl: 'Wiśniowy',   plF: 'Wiśniowa',    plP: 'Wiśniowe',    tint: '#e5b5be', log: 'log',  wood: 'wood',   sapling: 'cherry_sapling',  leaves: 'cherry_leaves' },
+    { id: 'pale_oak', pl: 'Bladodębowy', plF: 'Bladodębowa', plP: 'Bladodębowe', tint: '#d6d3cd', log: 'log', wood: 'wood',   sapling: 'pale_oak_sapling', leaves: 'pale_oak_leaves' },
+    { id: 'bamboo',   pl: 'Bambusowy',  plF: 'Bambusowa',   plP: 'Bambusowe',   tint: '#c9b150', log: 'block', wood: null,    sapling: 'bamboo',          leaves: null },
+    { id: 'crimson',  pl: 'Karmazynowy', plF: 'Karmazynowa', plP: 'Karmazynowe', tint: '#6f324a', log: 'stem', wood: 'hyphae', sapling: 'crimson_fungus',  leaves: 'nether_wart_block' },
+    { id: 'warped',   pl: 'Spaczony',   plF: 'Spaczona',    plP: 'Spaczone',    tint: '#2b6f6a', log: 'stem', wood: 'hyphae', sapling: 'warped_fungus',   leaves: 'warped_wart_block' }
+  ];
+
+  WOOD_FAMILIES.forEach((w) => {
+    const logLabel = w.log === 'stem' ? 'trzon' : (w.log === 'block' ? 'blok bambusa' : 'pień');
+    addItem(`${w.id}_${w.log}`, `${w.pl} ${logLabel}`, 'wood', 'all', w.tint);
+    if (w.wood) addItem(`${w.id}_${w.wood}`, `${w.plP} drewno`, 'wood', 'all', w.tint);
+    addItem(`${w.id}_planks`, `${w.plP} deski`, 'wood', 'all', w.tint);
+    addItem(`${w.id}_stairs`, `${w.plP} schody`, 'wood', 'all', w.tint);
+    addItem(`${w.id}_slab`, `${w.plF} płyta`, 'wood', 'all', w.tint);
+    addItem(`${w.id}_fence`, `${w.pl} płot`, 'wood', 'all', w.tint);
+    addItem(`${w.id}_fence_gate`, `${w.plF} furtka`, 'wood', 'all', w.tint);
+    addItem(`${w.id}_door`, `${w.plP} drzwi`, 'wood', 'all', w.tint);
+    addItem(`${w.id}_trapdoor`, `${w.plF} klapa`, 'wood', 'all', w.tint);
+    addItem(`${w.id}_sign`, `${w.plF} tabliczka`, 'wood', 'all', w.tint);
+    addItem(`${w.id}_hanging_sign`, `${w.plF} wisząca tabliczka`, 'wood', 'all', w.tint);
+    if (w.leaves) addItem(w.leaves, `${w.plP} liście / blok`, 'wood', 'all', '#22c55e');
+    if (w.sapling) addItem(w.sapling, `${w.plF} sadzonka / grzyb`, 'wood', 'all', '#4ade80');
+  });
+
+  [
+    ['moss_block', 'Blok mchu', '#4d7c0f'],
+    ['moss_carpet', 'Dywan z mchu', '#65a30d'],
+    ['cactus', 'Kaktus', '#15803d'],
+    ['sugar_cane', 'Trzcina cukrowa', '#84cc16'],
+    ['vine', 'Pnącza', '#16a34a'],
+    ['lily_pad', 'Lilia wodna', '#15803d'],
+    ['pumpkin', 'Dynia', '#ea580c'],
+    ['carved_pumpkin', 'Wykrojona dynia', '#ea580c'],
+    ['jack_o_lantern', 'Jack o\'Lantern', '#f97316'],
+    ['melon', 'Arbuz (blok)', '#65a30d'],
+    ['poppy', 'Mak', '#ef4444'],
+    ['dandelion', 'Mlecz', '#facc15'],
+    ['blue_orchid', 'Niebieska orchidea', '#38bdf8'],
+    ['sunflower', 'Słonecznik', '#facc15'],
+    ['wither_rose', 'Róża Withera', '#27272a']
+  ].forEach((x) => addItem(x[0], x[1], 'wood', 'all', x[2]));
+
+  // --- E. BLOKI KOLOROWE (16 kolorów × 13 typów = 208 pozycji) ---
+  const DYE_COLORS = [
+    ['white',      'Biały',           'Biała',           'Białe',           '#f8fafc'],
+    ['light_gray', 'Jasnoszary',      'Jasnoszara',      'Jasnoszare',      '#cbd5e1'],
+    ['gray',       'Szary',           'Szara',           'Szare',           '#64748b'],
+    ['black',      'Czarny',          'Czarna',          'Czarne',          '#1e293b'],
+    ['brown',      'Brązowy',         'Brązowa',         'Brązowe',         '#854d0e'],
+    ['red',        'Czerwony',        'Czerwona',        'Czerwone',        '#dc2626'],
+    ['orange',     'Pomarańczowy',    'Pomarańczowa',    'Pomarańczowe',    '#f97316'],
+    ['yellow',     'Żółty',           'Żółta',           'Żółte',           '#facc15'],
+    ['lime',       'Jasnozielony',    'Jasnozielona',    'Jasnozielone',    '#84cc16'],
+    ['green',      'Zielony',         'Zielona',         'Zielone',         '#16a34a'],
+    ['cyan',       'Błękitny',        'Błękitna',        'Błękitne',        '#06b6d4'],
+    ['light_blue', 'Jasnoniebieski',  'Jasnoniebieska',  'Jasnoniebieskie', '#38bdf8'],
+    ['blue',       'Niebieski',       'Niebieska',       'Niebieskie',      '#2563eb'],
+    ['purple',     'Fioletowy',       'Fioletowa',       'Fioletowe',       '#9333ea'],
+    ['magenta',    'Karmazynowy',     'Karmazynowa',     'Karmazynowe',     '#d946ef'],
+    ['pink',       'Różowy',          'Różowa',          'Różowe',          '#f472b6']
+  ];
+
+  DYE_COLORS.forEach(([c, m, f, n, hex]) => {
+    addItem(`${c}_wool`, `${f} wełna`, 'colored', 'all', hex);
+    addItem(`${c}_concrete`, `${m} beton`, 'colored', 'all', hex);
+    addItem(`${c}_concrete_powder`, `${m} cement`, 'colored', 'all', hex);
+    addItem(`${c}_terracotta`, `${f} terakota`, 'colored', 'all', hex);
+    addItem(`${c}_glazed_terracotta`, `${f} glazurowana terakota`, 'colored', 'all', hex);
+    addItem(`${c}_stained_glass`, `${n} barwione szkło`, 'colored', 'all', hex);
+    addItem(`${c}_stained_glass_pane`, `${f} barwiona szyba`, 'colored', 'all', hex);
+    addItem(`${c}_carpet`, `${m} dywan`, 'colored', 'all', hex);
+    addItem(`${c}_bed`, `${n} łóżko`, 'colored', 'all', hex);
+    addItem(`${c}_banner`, `${m} sztandar`, 'colored', 'all', hex);
+    addItem(`${c}_shulker_box`, `${f} shulkerowa skrzynia`, 'colored', 'all', hex);
+    addItem(`${c}_candle`, `${f} świeca`, 'colored', 'all', hex);
+    addItem(`${c}_dye`, `${m} barwnik`, 'colored', 'all', hex);
+  });
+
+  // --- F. REDSTONE I STACJE ROBOCZE ---
+  [
+    ['tnt', 'TNT', '#dc2626'],
+    ['redstone', 'Proszek redstone', '#ef4444'],
+    ['redstone_block', 'Blok redstone', '#dc2626'],
+    ['redstone_torch', 'Pochodnia redstone', '#ef4444'],
+    ['redstone_lamp', 'Lampa redstone', '#d97706'],
+    ['repeater', 'Przekaźnik (Repeater)', '#ef4444'],
+    ['comparator', 'Komparator', '#ef4444'],
+    ['piston', 'Tłok (Piston)', '#94a3b8'],
+    ['sticky_piston', 'Lepki tłok', '#22c55e'],
+    ['observer', 'Detektor (Observer)', '#64748b'],
+    ['hopper', 'Lej (Hopper)', '#52525b'],
+    ['dispenser', 'Dozownik (Dispenser)', '#71717a'],
+    ['dropper', 'Podajnik (Dropper)', '#71717a'],
+    ['crafter', 'Wytwarzacz (Crafter 1.21+)', '#94a3b8'],
+    ['copper_bulb', 'Miedziana żarówka (1.21+)', '#d97757'],
+    ['lever', 'Dźwignia', '#a16207'],
+    ['stone_button', 'Kamienny przycisk', '#94a3b8'],
+    ['oak_button', 'Dębowy przycisk', '#b58d52'],
+    ['stone_pressure_plate', 'Kamienna płyta naciskowa', '#94a3b8'],
+    ['oak_pressure_plate', 'Dębowa płyta naciskowa', '#b58d52'],
+    ['heavy_weighted_pressure_plate', 'Żelazna płyta naciskowa', '#d4d4d8'],
+    ['light_weighted_pressure_plate', 'Złota płyta naciskowa', '#facc15'],
+    ['daylight_detector', 'Detektor światła dziennego', '#ca8a04'],
+    ['tripwire_hook', 'Zaczep na linkę (Klucz)', '#94a3b8'],
+    ['target', 'Tarcza strzelnicza', '#ef4444'],
+    ['sculk_sensor', 'Czujnik sculku', '#0d9488'],
+    ['calibrated_sculk_sensor', 'Skalibrowany czujnik sculku', '#9333ea'],
+    ['slime_block', 'Blok szlamu', '#4ade80'],
+    ['honey_block', 'Blok miodu', '#f59e0b'],
+    ['rail', 'Tory', '#94a3b8'],
+    ['powered_rail', 'Zasilane tory', '#facc15'],
+    ['detector_rail', 'Tory z czujnikiem', '#ef4444'],
+    ['activator_rail', 'Tory aktywacyjne', '#dc2626'],
+    ['iron_door', 'Żelazne drzwi', '#d4d4d8'],
+    ['iron_trapdoor', 'Żelazna klapa', '#d4d4d8'],
+    ['crafting_table', 'Stół rzemieślniczy', '#b45309'],
+    ['furnace', 'Piec', '#64748b'],
+    ['blast_furnace', 'Piec hutniczy', '#475569'],
+    ['smoker', 'Wędzarka', '#78716c'],
+    ['chest', 'Skrzynia', '#b45309'],
+    ['trapped_chest', 'Skrzynia-pułapka', '#b45309'],
+    ['barrel', 'Beczka', '#854d0e'],
+    ['ender_chest', 'Skrzynia Endu', '#0f766e'],
+    ['shulker_box', 'Shulkerowa skrzynia', '#a855f7'],
+    ['anvil', 'Kowadło', '#64748b'],
+    ['enchanting_table', 'Stół do zaklinania', '#7c3aed'],
+    ['brewing_stand', 'Statyw alchemiczny', '#f59e0b'],
+    ['smithing_table', 'Stół kowalski', '#475569'],
+    ['grindstone', 'Kamień szlifierski', '#94a3b8'],
+    ['stonecutter', 'Przecinarka', '#94a3b8'],
+    ['cartography_table', 'Stół kartograficzny', '#b45309'],
+    ['fletching_table', 'Stół łuczarski', '#d5c48c'],
+    ['loom', 'Krosno', '#b58d52'],
+    ['composter', 'Kompostownik', '#854d0e'],
+    ['cauldron', 'Kocioł', '#52525b'],
+    ['lectern', 'Pulpit (Lectern)', '#b45309'],
+    ['jukebox', 'Szafa grająca', '#92400e'],
+    ['note_block', 'Blok dźwiękowy', '#a16207'],
+    ['bell', 'Dzwon', '#facc15'],
+    ['beacon', 'Magiczna latarnia (Beacon)', '#38bdf8'],
+    ['conduit', 'Przewodnia (Conduit)', '#2dd4bf'],
+    ['respawn_anchor', 'Kotwica odrodzenia', '#7c3aed'],
+    ['lodestone', 'Magnetyt (Lodestone)', '#64748b'],
+    ['torch', 'Pochodnia', '#f59e0b'],
+    ['soul_torch', 'Pochodnia dusz', '#38bdf8'],
+    ['lantern', 'Latarenka', '#f59e0b'],
+    ['soul_lantern', 'Latarenka dusz', '#38bdf8'],
+    ['campfire', 'Ognisko', '#f97316'],
+    ['soul_campfire', 'Ognisko dusz', '#38bdf8'],
+    ['end_rod', 'Słupek Endu', '#f8fafc'],
+    ['lightning_rod', 'Piorunochron', '#d97757']
+  ].forEach((x) => addItem(x[0], x[1], 'redstone', 'all', x[2]));
+
+  // --- G. SUROWCE, PRZEDMIOTY UŻYTKOWE I RZADKIE ---
+  [
+    ['player_head', 'Głowa gracza (player_head)', '#f59e0b', { isHead: true }],
+    ['totem_of_undying', 'Totem nieśmiertelności', '#fbbf24'],
+    ['nether_star', 'Gwiazda Netheru', '#f8fafc'],
+    ['dragon_egg', 'Jajo smoka', '#581c87'],
+    ['dragon_head', 'Głowa smoka', '#3b0764'],
+    ['wither_skeleton_skull', 'Czaszka witherowego szkieleta', '#27272a'],
+    ['end_crystal', 'Kryształ Endu', '#d946ef'],
+    ['ender_pearl', 'Perła Endu', '#0d9488'],
+    ['ender_eye', 'Oko Endu', '#10b981'],
+    ['firework_rocket', 'Fajerwerka', '#f43f5e'],
+    ['fire_charge', 'Kula ognia', '#f97316'],
+    ['wind_charge', 'Ładunek wiatru (1.21+)', '#bae6fd'],
+    ['paper', 'Papier (kupon / bilet)', '#f1f5f9'],
+    ['book', 'Książka', '#b45309'],
+    ['writable_book', 'Książka z piórem', '#b45309'],
+    ['written_book', 'Zapisana książka', '#7c3aed'],
+    ['enchanted_book', 'Zaklęta książka', '#c084fc'],
+    ['map', 'Pusta mapa', '#e7d59b'],
+    ['stick', 'Patyk', '#a16207'],
+    ['blaze_rod', 'Płomienna różdżka', '#f97316'],
+    ['blaze_powder', 'Płomienny proszek', '#fb923c'],
+    ['breeze_rod', 'Różdżka wichru (1.21+)', '#93c5fd'],
+    ['heavy_core', 'Ciężki rdzeń (1.21+)', '#64748b'],
+    ['trial_key', 'Klucz próby (1.21+)', '#d97706'],
+    ['ominous_trial_key', 'Złowieszczy klucz (1.21+)', '#0d9488'],
+    ['coal', 'Węgiel', '#27272a'],
+    ['charcoal', 'Węgiel drzewny', '#3f3f46'],
+    ['raw_iron', 'Surowe żelazo', '#c4a484'],
+    ['iron_ingot', 'Sztabka żelaza', '#e4e4e7'],
+    ['iron_nugget', 'Bryłka żelaza', '#d4d4d8'],
+    ['raw_copper', 'Surowa miedź', '#d97757'],
+    ['copper_ingot', 'Sztabka miedzi', '#d97757'],
+    ['raw_gold', 'Surowe złoto', '#eab308'],
+    ['gold_ingot', 'Sztabka złota', '#facc15'],
+    ['gold_nugget', 'Bryłka złota', '#fde047'],
+    ['diamond', 'Diament', '#38bdf8'],
+    ['emerald', 'Szmaragd', '#10b981'],
+    ['lapis_lazuli', 'Lazuryt', '#2563eb'],
+    ['quartz', 'Kwarc Netheru', '#f1f5f9'],
+    ['amethyst_shard', 'Odłamek ametystu', '#a855f7'],
+    ['netherite_scrap', 'Odłamek netherytu', '#6b4c43'],
+    ['netherite_ingot', 'Sztabka netherytu', '#574d56'],
+    ['netherite_upgrade_smithing_template', 'Szablon ulepszenia netherytu', '#574d56'],
+    ['flint', 'Krzemień', '#52525b'],
+    ['feather', 'Pióro', '#f1f5f9'],
+    ['leather', 'Skóra', '#92400e'],
+    ['string', 'Nić', '#e2e8f0'],
+    ['gunpowder', 'Proch', '#64748b'],
+    ['slime_ball', 'Kula szlamu', '#4ade80'],
+    ['magma_cream', 'Magmowy krem', '#f97316'],
+    ['ghast_tear', 'Łza ghasta', '#e2e8f0'],
+    ['phantom_membrane', 'Błona fantoma', '#cbd5e1'],
+    ['shulker_shell', 'Skorupa shulkera', '#a855f7'],
+    ['nautilus_shell', 'Muszla łodzika', '#e2e8f0'],
+    ['heart_of_the_sea', 'Serce morza', '#38bdf8'],
+    ['bone', 'Kość', '#e2e8f0'],
+    ['bone_meal', 'Mączka kostna', '#f8fafc'],
+    ['glowstone_dust', 'Pył jasnogłazu', '#facc15'],
+    ['nether_wart', 'Netherowa brodawka', '#991b1b'],
+    ['arrow', 'Strzała', '#cbd5e1'],
+    ['spectral_arrow', 'Widmowa strzała', '#facc15'],
+    ['tipped_arrow', 'Strzała z efektem', '#c084fc'],
+    ['snowball', 'Śnieżka', '#f8fafc'],
+    ['egg', 'Jajko', '#fef3c7'],
+    ['wheat', 'Pszenica', '#ca8a04'],
+    ['wheat_seeds', 'Nasiona pszenicy', '#84cc16'],
+    ['oak_boat', 'Dębowa łódka', '#a16207'],
+    ['oak_chest_boat', 'Dębowa łódka ze skrzynią', '#a16207'],
+    ['minecart', 'Wagonik', '#94a3b8'],
+    ['chest_minecart', 'Wagonik ze skrzynią', '#b45309'],
+    ['hopper_minecart', 'Wagonik z lejem', '#52525b'],
+    ['tnt_minecart', 'Wagonik z TNT', '#dc2626'],
+    ['armor_stand', 'Stojak na zbroję', '#b58d52'],
+    ['item_frame', 'Ramka na przedmiot', '#b45309'],
+    ['glow_item_frame', 'Świecąca ramka na przedmiot', '#38bdf8'],
+    ['painting', 'Obraz', '#a16207'],
+    ['flower_pot', 'Doniczka', '#b4533c'],
+    ['goat_horn', 'Kozi róg', '#d6d3d1'],
+    ['bundle', 'Sakwa (Bundle)', '#b45309'],
+    ['music_disc_pigstep', 'Płyta muzyczna Pigstep', '#f59e0b'],
+    ['music_disc_otherside', 'Płyta muzyczna Otherside', '#2dd4bf'],
+    ['music_disc_cat', 'Płyta muzyczna Cat', '#4ade80']
+  ].forEach((x) => addItem(x[0], x[1], 'utility', 'all', x[2], x[3]));
+
+  // --- H. JEDZENIE I MIKSTURY ---
+  [
+    ['enchanted_golden_apple', 'Zaklęte złote jabłko (Kox)', '#f59e0b'],
+    ['golden_apple', 'Złote jabłko (Refil)', '#facc15'],
+    ['golden_carrot', 'Złota marchewka', '#fbbf24'],
+    ['cooked_beef', 'Befsztyk (Stek)', '#b45309'],
+    ['cooked_porkchop', 'Pieczony schab', '#d97706'],
+    ['cooked_chicken', 'Pieczony kurczak', '#ca8a04'],
+    ['cooked_mutton', 'Pieczona baranina', '#b45309'],
+    ['cooked_cod', 'Pieczony dorsz', '#d6d3d1'],
+    ['cooked_salmon', 'Pieczony łosoś', '#fb7185'],
+    ['bread', 'Chleb', '#ca8a04'],
+    ['baked_potato', 'Pieczony ziemniak', '#d97706'],
+    ['apple', 'Jabłko', '#ef4444'],
+    ['melon_slice', 'Kawałek arbuza', '#f43f5e'],
+    ['sweet_berries', 'Słodkie jagody', '#dc2626'],
+    ['glow_berries', 'Świecące jagody', '#f59e0b'],
+    ['carrot', 'Marchewka', '#f97316'],
+    ['potato', 'Ziemniak', '#ca8a04'],
+    ['cookie', 'Ciastko', '#a16207'],
+    ['cake', 'Ciasto', '#f43f5e'],
+    ['pumpkin_pie', 'Placek dyniowy', '#ea580c'],
+    ['mushroom_stew', 'Zupa grzybowa', '#b45309'],
+    ['suspicious_stew', 'Podejrzana potrawka', '#84cc16'],
+    ['honey_bottle', 'Butelka miodu', '#f59e0b'],
+    ['chorus_fruit', 'Owoc refrenusu', '#a855f7'],
+    ['rotten_flesh', 'Zgniłe mięso', '#854d0e'],
+    ['spider_eye', 'Oko pająka', '#991b1b'],
+    ['pufferfish', 'Rozdymka', '#facc15'],
+    ['glass_bottle', 'Szklana butelka', '#bae6fd'],
+    ['potion', 'Mikstura', '#ec4899'],
+    ['splash_potion', 'Mikstura miotana', '#f472b6'],
+    ['lingering_potion', 'Mikstura trwała', '#c084fc'],
+    ['ominous_bottle', 'Złowieszcza butelka (1.21+)', '#0d9488'],
+    ['experience_bottle', 'Zaklęta butelka (EXP)', '#84cc16']
+  ].forEach((x) => addItem(x[0], x[1], 'food', 'all', x[2]));
+
+  // --- I. ADMIN, TECHNICZNE I JAJA PRZYZYWAJĄCE ---
+  [
+    ['command_block', 'Blok poleceń (Command Block)', '#d97706'],
+    ['repeating_command_block', 'Powtarzający blok poleceń', '#7c3aed'],
+    ['chain_command_block', 'Łańcuchowy blok poleceń', '#059669'],
+    ['command_block_minecart', 'Wagonik z blokiem poleceń', '#d97706'],
+    ['barrier', 'Bariera (niewidzialny blok)', '#ef4444'],
+    ['light', 'Blok światła (1.17+)', '#fde047'],
+    ['debug_stick', 'Patyk debugowania', '#c084fc'],
+    ['structure_block', 'Blok struktur', '#6366f1'],
+    ['structure_void', 'Pustka struktur', '#38bdf8'],
+    ['jigsaw', 'Blok puzzli (Jigsaw)', '#8b5cf6'],
+    ['spawner', 'Spawner mobów', '#334155'],
+    ['trial_spawner', 'Spawner próby (1.21+)', '#0d9488'],
+    ['vault', 'Skarbiec (Vault 1.21+)', '#0284c7'],
+    ['end_portal_frame', 'Rama portalu Endu', '#0f766e'],
+    ['reinforced_deepslate', 'Wzmocniony łupek', '#334155'],
+    ['zombie_spawn_egg', 'Jajo przyzywające: Zombie', '#22c55e'],
+    ['skeleton_spawn_egg', 'Jajo przyzywające: Szkielet', '#cbd5e1'],
+    ['creeper_spawn_egg', 'Jajo przyzywające: Creeper', '#4ade80'],
+    ['spider_spawn_egg', 'Jajo przyzywające: Pająk', '#52525b'],
+    ['enderman_spawn_egg', 'Jajo przyzywające: Enderman', '#7c3aed'],
+    ['villager_spawn_egg', 'Jajo przyzywające: Osadnik', '#a16207'],
+    ['iron_golem_spawn_egg', 'Jajo przyzywające: Żelazny Golem', '#e4e4e7'],
+    ['pillager_spawn_egg', 'Jajo przyzywające: Rozbójnik', '#64748b'],
+    ['evoker_spawn_egg', 'Jajo przyzywające: Przywoływacz', '#475569'],
+    ['ravager_spawn_egg', 'Jajo przyzywające: Niszczyciel', '#52525b'],
+    ['warden_spawn_egg', 'Jajo przyzywające: Warden', '#0f766e'],
+    ['breeze_spawn_egg', 'Jajo przyzywające: Breeze (1.21+)', '#93c5fd'],
+    ['blaze_spawn_egg', 'Jajo przyzywające: Płomyk', '#f97316'],
+    ['ghast_spawn_egg', 'Jajo przyzywające: Ghast', '#f8fafc'],
+    ['piglin_spawn_egg', 'Jajo przyzywające: Piglin', '#f472b6'],
+    ['wither_skeleton_spawn_egg', 'Jajo przyzywające: Witherowy szkielet', '#27272a'],
+    ['shulker_spawn_egg', 'Jajo przyzywające: Shulker', '#a855f7'],
+    ['slime_spawn_egg', 'Jajo przyzywające: Szlam', '#4ade80'],
+    ['wolf_spawn_egg', 'Jajo przyzywające: Wilk', '#d6d3d1'],
+    ['cat_spawn_egg', 'Jajo przyzywające: Kot', '#f59e0b'],
+    ['horse_spawn_egg', 'Jajo przyzywające: Koń', '#92400e'],
+    ['cow_spawn_egg', 'Jajo przyzywające: Krowa', '#78350f'],
+    ['pig_spawn_egg', 'Jajo przyzywające: Świnia', '#f472b6'],
+    ['sheep_spawn_egg', 'Jajo przyzywające: Owca', '#f8fafc'],
+    ['chicken_spawn_egg', 'Jajo przyzywające: Kura', '#e2e8f0'],
+    ['axolotl_spawn_egg', 'Jajo przyzywające: Aksolotl', '#f472b6'],
+    ['allay_spawn_egg', 'Jajo przyzywające: Otuszek (Allay)', '#38bdf8']
+  ].forEach((x) => addItem(x[0], x[1], 'admin', 'all', x[2]));
 
   /* ------------------------------------------------------------------------
      5. PEŁNA LISTA ZAKLĘĆ (42 oficjalne — z ID pod 1.12.2 i EssentialsX)
      ------------------------------------------------------------------------ */
   const ENCHANTS = [
-    // Walka wręcz
     { id: 'sharpness',             name: 'Ostrość',                  maxVanilla: 5, legacyId: 16, essName: 'sharpness',             targets: ['sword', 'axe'] },
     { id: 'smite',                 name: 'Pogromca nieumarłych',     maxVanilla: 5, legacyId: 17, essName: 'smite',                 targets: ['sword', 'axe', 'mace'] },
     { id: 'bane_of_arthropods',    name: 'Zmora stawonogów',         maxVanilla: 5, legacyId: 18, essName: 'baneofarthropods',      targets: ['sword', 'axe', 'mace'] },
@@ -474,13 +754,9 @@
     { id: 'density',               name: 'Gęstość (1.21+)',          maxVanilla: 5, legacyId: null, essName: 'density',             targets: ['mace'] },
     { id: 'breach',                name: 'Przełamanie (1.21+)',      maxVanilla: 4, legacyId: null, essName: 'breach',              targets: ['mace'] },
     { id: 'wind_burst',            name: 'Podmuch wiatru (1.21+)',   maxVanilla: 3, legacyId: null, essName: 'wind_burst',          targets: ['mace'] },
-
-    // Narzędzia
     { id: 'efficiency',            name: 'Wydajność',                maxVanilla: 5, legacyId: 32, essName: 'efficiency',            targets: ['pickaxe', 'axe', 'tool'] },
     { id: 'silk_touch',            name: 'Jedwabny dotyk',           maxVanilla: 1, legacyId: 33, essName: 'silktouch',             targets: ['pickaxe', 'axe', 'tool'] },
     { id: 'fortune',               name: 'Szczęście',                maxVanilla: 3, legacyId: 35, essName: 'fortune',               targets: ['pickaxe', 'axe', 'tool'] },
-
-    // Dystansowe i trójząb
     { id: 'power',                 name: 'Moc',                      maxVanilla: 5, legacyId: 48, essName: 'power',                 targets: ['bow'] },
     { id: 'punch',                 name: 'Uderzenie',                maxVanilla: 2, legacyId: 49, essName: 'punch',                 targets: ['bow'] },
     { id: 'flame',                 name: 'Płomień',                  maxVanilla: 1, legacyId: 50, essName: 'flame',                 targets: ['bow'] },
@@ -492,12 +768,8 @@
     { id: 'impaling',              name: 'Przebicie',                maxVanilla: 5, legacyId: null, essName: 'impaling',            targets: ['trident'] },
     { id: 'riptide',               name: 'Torpeda',                  maxVanilla: 3, legacyId: null, essName: 'riptide',             targets: ['trident'] },
     { id: 'channeling',            name: 'Porażenie',                maxVanilla: 1, legacyId: null, essName: 'channeling',          targets: ['trident'] },
-
-    // Wędka
     { id: 'luck_of_the_sea',       name: 'Morska fortuna',           maxVanilla: 3, legacyId: 61, essName: 'luckofthesea',          targets: ['rod'] },
     { id: 'lure',                  name: 'Przynęta',                 maxVanilla: 3, legacyId: 62, essName: 'lure',                  targets: ['rod'] },
-
-    // Zbroja
     { id: 'protection',            name: 'Ochrona',                  maxVanilla: 4, legacyId: 0,  essName: 'protection',            targets: ['armor', 'helmet', 'leggings', 'boots'] },
     { id: 'fire_protection',       name: 'Ochrona przed ogniem',     maxVanilla: 4, legacyId: 1,  essName: 'fireprotection',        targets: ['armor', 'helmet', 'leggings', 'boots'] },
     { id: 'feather_falling',       name: 'Powolne opadanie',         maxVanilla: 4, legacyId: 2,  essName: 'featherfalling',        targets: ['boots'] },
@@ -510,8 +782,6 @@
     { id: 'frost_walker',          name: 'Mroźny piechur',           maxVanilla: 2, legacyId: 9,  essName: 'frostwalker',           targets: ['boots'] },
     { id: 'soul_speed',            name: 'Prędkość dusz',            maxVanilla: 3, legacyId: null, essName: 'soulspeed',           targets: ['boots'] },
     { id: 'swift_sneak',           name: 'Szybkie skradanie',        maxVanilla: 3, legacyId: null, essName: 'swiftsneak',          targets: ['leggings'] },
-
-    // Uniwersalne i klątwy
     { id: 'unbreaking',            name: 'Niezniszczalność',         maxVanilla: 3, legacyId: 34, essName: 'unbreaking',            targets: ['all'] },
     { id: 'mending',               name: 'Naprawa',                  maxVanilla: 1, legacyId: 70, essName: 'mending',               targets: ['all'] },
     { id: 'binding_curse',         name: 'Klątwa uwiązania',         maxVanilla: 1, legacyId: 10, essName: 'bindingcurse',          targets: ['armor', 'helmet', 'leggings', 'boots', 'elytra'], curse: true },
@@ -555,7 +825,7 @@
   ];
 
   /* ------------------------------------------------------------------------
-     7. FLAGI UKRYWANIA TOOLTIPU (HideFlags vs tooltip_display)
+     7. FLAGI UKRYWANIA TOOLTIPU, TABLICZKI, KOMPONENTY TEKSTU
      ------------------------------------------------------------------------ */
   const HIDE_FLAGS = [
     { id: 'enchantments', label: 'Ukryj zaklęcia',          bit: 1,  component: 'minecraft:enchantments' },
@@ -567,9 +837,6 @@
     { id: 'dyed',         label: 'Ukryj kolor barwnika',    bit: 64, component: 'minecraft:dyed_color' }
   ];
 
-  /* ------------------------------------------------------------------------
-     8. TABLICZKI (DREWNO, KOLORY PODGLĄDU, TYPY)
-     ------------------------------------------------------------------------ */
   const SIGN_WOODS = [
     { id: 'oak',      name: 'Dąb',           board: '#b69057', border: '#7b5c31', text: '#16110b' },
     { id: 'spruce',   name: 'Świerk',        board: '#755331', border: '#4c341d', text: '#140d07' },
@@ -593,9 +860,6 @@
     { id: 'setblock_hanging',  label: 'Postaw wiszącą (/setblock ~ ~ ~)',      cmd: 'setblock', suffix: '_hanging_sign', requiresHanging: true }
   ];
 
-  /* ------------------------------------------------------------------------
-     9. ZAAWANSOWANE KOMPONENTY TEKSTU (CLICK, HOVER, SEGMENTY, BYTY)
-     ------------------------------------------------------------------------ */
   const SEGMENT_TYPES = [
     { id: 'text',      label: 'Tekst',         desc: 'Zwykły fragment tekstu z kolorami, gradientem i stylami.' },
     { id: 'selector',  label: 'Selektor (@p)', desc: 'Wstawia na żywo nick gracza/bytu (np. @p, @s, @a).' },
@@ -621,30 +885,30 @@
   ];
 
   const KEYBINDS = [
-    { id: 'key.jump',      label: 'Skok (Spacja)' },
-    { id: 'key.inventory', label: 'Ekwipunek (E)' },
-    { id: 'key.sneak',     label: 'Skradanie (Shift)' },
-    { id: 'key.sprint',    label: 'Sprint (Ctrl)' },
-    { id: 'key.drop',      label: 'Wyrzuć przedmiot (Q)' },
+    { id: 'key.jump',        label: 'Skok (Spacja)' },
+    { id: 'key.inventory',   label: 'Ekwipunek (E)' },
+    { id: 'key.sneak',       label: 'Skradanie (Shift)' },
+    { id: 'key.sprint',      label: 'Sprint (Ctrl)' },
+    { id: 'key.drop',        label: 'Wyrzuć przedmiot (Q)' },
     { id: 'key.swapOffhand', label: 'Zamiana ręki (F)' },
-    { id: 'key.attack',    label: 'Atak / Niszczenie (LPM)' },
-    { id: 'key.use',       label: 'Użyj / Postaw (PPM)' },
-    { id: 'key.chat',      label: 'Czat (T)' },
-    { id: 'key.playerlist', label: 'Lista graczy (Tab)' }
+    { id: 'key.attack',      label: 'Atak / Niszczenie (LPM)' },
+    { id: 'key.use',         label: 'Użyj / Postaw (PPM)' },
+    { id: 'key.chat',        label: 'Czat (T)' },
+    { id: 'key.playerlist',  label: 'Lista graczy (Tab)' }
   ];
 
   const ENTITIES = [
-    { id: 'minecraft:player',          label: 'Gracz' },
-    { id: 'minecraft:zombie',          label: 'Zombie' },
-    { id: 'minecraft:skeleton',        label: 'Szkielet' },
-    { id: 'minecraft:creeper',         label: 'Creeper' },
-    { id: 'minecraft:enderman',        label: 'Enderman' },
-    { id: 'minecraft:villager',        label: 'Osadnik' },
-    { id: 'minecraft:iron_golem',      label: 'Żelazny Golem' },
-    { id: 'minecraft:warden',          label: 'Nadzorca (Warden)' },
-    { id: 'minecraft:ender_dragon',    label: 'Smok Endu' },
-    { id: 'minecraft:wither',          label: 'Wither' },
-    { id: 'minecraft:armor_stand',     label: 'Stojak na zbroję' }
+    { id: 'minecraft:player',       label: 'Gracz' },
+    { id: 'minecraft:zombie',       label: 'Zombie' },
+    { id: 'minecraft:skeleton',     label: 'Szkielet' },
+    { id: 'minecraft:creeper',      label: 'Creeper' },
+    { id: 'minecraft:enderman',     label: 'Enderman' },
+    { id: 'minecraft:villager',     label: 'Osadnik' },
+    { id: 'minecraft:iron_golem',   label: 'Żelazny Golem' },
+    { id: 'minecraft:warden',       label: 'Nadzorca (Warden)' },
+    { id: 'minecraft:ender_dragon', label: 'Smok Endu' },
+    { id: 'minecraft:wither',       label: 'Wither' },
+    { id: 'minecraft:armor_stand',  label: 'Stojak na zbroję' }
   ];
 
   const TARGET_SELECTORS = [
@@ -662,8 +926,7 @@
 
   function toRoman(num) {
     const n = Math.floor(Number(num) || 0);
-    if (n <= 0 || n > 3999) return String(n);
-    if (n > 10) return String(n);
+    if (n <= 0 || n > 10) return String(n);
     let rem = n;
     let out = '';
     for (let i = 0; i < ROMAN_MAP.length; i++) {
