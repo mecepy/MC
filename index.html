@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="stylesheet" href="style.css?v=2" />
 
   <!-- Krytyczne style przełącznika języków oraz strażnika blokerów (działają nawet bez JS i style.css) -->
   <style>
@@ -262,8 +262,8 @@
       </div>
       <div class="page-header-meta">
         <span id="seasonPillBadge" class="season-pill-badge"></span>
-        <span id="headerVersionPill" class="header-stat-pill">⚙️ 1.21.5+</span>
-        <span id="headerServerPill" class="header-stat-pill">🧩 Vanilla</span>
+        <span id="headerVersionPill" class="header-stat-pill">1.21.5+</span>
+        <span id="headerServerPill" class="header-stat-pill">Vanilla</span>
       </div>
     </header>
 
@@ -328,10 +328,9 @@
           <div class="mc-gui-window">
             <div class="mc-gui-header">
               <span class="mc-gui-title">
-                <span aria-hidden="true">🎒</span>
-                <span data-pl="Ekwipunek — Wybór przedmiotu" data-en="Inventory — Item Picker" data-es="Inventario — Selector de objeto">Ekwipunek — Wybór przedmiotu</span>
+                <span data-pl="Ekwipunek — Wybór przedmiotu lub bloku" data-en="Inventory — Item & Block Picker" data-es="Inventario — Selector de objeto o bloque">Ekwipunek — Wybór przedmiotu lub bloku</span>
               </span>
-              <span id="itemSelectedBadge" class="mc-gui-badge">diamond_sword</span>
+              <span id="itemSelectedBadge" class="mc-gui-badge">netherite_sword</span>
             </div>
 
             <div class="field-grid-3">
@@ -345,7 +344,7 @@
               </div>
               <div class="field">
                 <label class="field-label" for="itemCustomId" data-pl="Własne ID (opcjonalnie)" data-en="Custom ID (optional)" data-es="ID personalizado (opcional)">Własne ID (opcjonalnie)</label>
-                <input id="itemCustomId" class="text-input" type="text" data-ph-pl="np. netherite_chestplate" data-ph-en="e.g. netherite_chestplate" data-ph-es="ej. netherite_chestplate" placeholder="np. netherite_chestplate" autocomplete="off" />
+                <input id="itemCustomId" class="text-input" type="text" data-ph-pl="np. dirt, diamond_sword..." data-ph-en="e.g. dirt, diamond_sword..." data-ph-es="ej. dirt, diamond_sword..." placeholder="np. dirt, diamond_sword..." autocomplete="off" />
               </div>
             </div>
 
@@ -356,8 +355,8 @@
 
             <div class="field-grid-2">
               <div class="field">
-                <label class="field-label" for="itemSearch" data-pl="Szukaj przedmiotu" data-en="Search item" data-es="Buscar objeto">Szukaj przedmiotu</label>
-                <input id="itemSearch" class="text-input" type="text" data-ph-pl="Wpisz nazwę lub ID..." data-ph-en="Type name or ID..." data-ph-es="Escribe nombre o ID..." placeholder="Wpisz nazwę lub ID..." autocomplete="off" />
+                <label class="field-label" for="itemSearch" data-pl="Szukaj bloku lub przedmiotu" data-en="Search block or item" data-es="Buscar bloque u objeto">Szukaj bloku lub przedmiotu</label>
+                <input id="itemSearch" class="text-input" type="text" data-ph-pl="Wpisz nazwę lub ID (np. ziemia, dirt)..." data-ph-en="Type name or ID (e.g. dirt, sword)..." data-ph-es="Escribe nombre o ID (ej. dirt)..." placeholder="Wpisz nazwę lub ID (np. ziemia, dirt)..." autocomplete="off" />
               </div>
               <div class="field">
                 <span class="field-label" data-pl="Kategoria" data-en="Category" data-es="Categoría">Kategoria</span>
@@ -365,14 +364,13 @@
               </div>
             </div>
 
-            <div id="itemInvGrid" class="mc-inv-grid" role="listbox" aria-label="Lista przedmiotów Minecraft"></div>
+            <div id="itemInvGrid" class="mc-inv-grid" role="listbox" aria-label="Lista przedmiotów i bloków Minecraft"></div>
           </div>
 
           <!-- OKNO 2: KOWADŁO — NAZWA I LORE -->
           <div class="mc-gui-window">
             <div class="mc-gui-header">
               <span class="mc-gui-title">
-                <span aria-hidden="true">⚒️</span>
                 <span data-pl="Kowadło — Nazwa i opis (Lore)" data-en="Anvil — Custom Name & Lore" data-es="Yunque — Nombre y descripción (Lore)">Kowadło — Nazwa i opis (Lore)</span>
               </span>
               <span class="mc-gui-badge">HEX / Gradient</span>
@@ -402,7 +400,6 @@
           <div class="mc-gui-window">
             <div class="mc-gui-header">
               <span class="mc-gui-title">
-                <span aria-hidden="true">✨</span>
                 <span data-pl="Stół do zaklinania (Enchants)" data-en="Enchanting Table" data-es="Mesa de encantamientos">Stół do zaklinania (Enchants)</span>
               </span>
               <span id="itemEnchantCountBadge" class="mc-gui-badge">0</span>
@@ -426,7 +423,6 @@
           <div class="mc-gui-window">
             <div class="mc-gui-header">
               <span class="mc-gui-title">
-                <span aria-hidden="true">🧪</span>
                 <span data-pl="Zaawansowane — Atrybuty i flagi" data-en="Advanced — Attributes & Flags" data-es="Avanzado — Atributos y banderas">Zaawansowane — Atrybuty i flagi</span>
               </span>
               <span class="mc-gui-badge">NBT / Components</span>
@@ -466,7 +462,6 @@
           <div class="mc-gui-window">
             <div class="mc-gui-header">
               <span class="mc-gui-title">
-                <span aria-hidden="true">📖</span>
                 <span data-pl="Okładka i dane książki" data-en="Book Cover & Metadata" data-es="Portada y metadatos del libro">Okładka i dane książki</span>
               </span>
               <span class="mc-gui-badge">written_book</span>
@@ -500,7 +495,6 @@
           <div class="mc-gui-window">
             <div class="mc-gui-header">
               <span class="mc-gui-title">
-                <span aria-hidden="true">✒️</span>
                 <span data-pl="Strony i klikalne guziki" data-en="Pages & Clickable Buttons" data-es="Páginas y botones clicables">Strony i klikalne guziki</span>
               </span>
               <span id="bookPageCountBadge" class="mc-gui-badge">1 str.</span>
@@ -517,7 +511,7 @@
 
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button id="btnBookInsertNewline" type="button" class="btn-outline" data-pl="↵ Dodaj nową linię" data-en="↵ Insert newline" data-es="↵ Insertar salto de línea">↵ Dodaj nową linię</button>
-              <button id="btnBookInsertButton" type="button" class="btn-outline" data-pl="🔘 Wstaw gotowy klikalny guzik" data-en="🔘 Insert clickable button" data-es="🔘 Insertar botón clicable">🔘 Wstaw gotowy klikalny guzik</button>
+              <button id="btnBookInsertButton" type="button" class="btn-outline" data-pl="Wstaw gotowy klikalny guzik" data-en="Insert clickable button" data-es="Insertar botón clicable">Wstaw gotowy klikalny guzik</button>
             </div>
 
             <div id="rteBookPage"></div>
@@ -529,7 +523,6 @@
           <div class="mc-gui-window">
             <div class="mc-gui-header">
               <span class="mc-gui-title">
-                <span aria-hidden="true">🪧</span>
                 <span data-pl="Typ, drewno i blokada tabliczki" data-en="Sign Type, Wood & Lock" data-es="Tipo, madera y bloqueo del cartel">Typ, drewno i blokada tabliczki</span>
               </span>
               <span class="mc-gui-badge">front / back</span>
@@ -574,7 +567,6 @@
           <div class="mc-gui-window">
             <div class="mc-gui-header">
               <span class="mc-gui-title">
-                <span aria-hidden="true">✏️</span>
                 <span data-pl="Edytor 4 linii + komendy kliknięcia" data-en="4-Line Editor + Click Commands" data-es="Editor de 4 líneas + comandos al clic">Edytor 4 linii + komendy kliknięcia</span>
               </span>
               <span id="signSideBadge" class="mc-gui-badge">Przód • Linia 1</span>
@@ -604,7 +596,6 @@
           <div class="mc-gui-window">
             <div class="mc-gui-header">
               <span class="mc-gui-title">
-                <span aria-hidden="true">💬</span>
                 <span data-pl="Tryb wiadomości i odbiorcy" data-en="Message Mode & Target" data-es="Modo de mensaje y objetivo">Tryb wiadomości i odbiorcy</span>
               </span>
               <span class="mc-gui-badge">/tellraw • /title</span>
@@ -650,10 +641,9 @@
           <div class="mc-gui-window">
             <div class="mc-gui-header">
               <span class="mc-gui-title">
-                <span aria-hidden="true">🎨</span>
                 <span id="chatMainEditorHeading" data-pl="Treść komunikatu (Rich Text + Click/Hover)" data-en="Message Content (Rich Text + Click/Hover)" data-es="Contenido del mensaje (Texto rico + Clic/Hover)">Treść komunikatu (Rich Text + Click/Hover)</span>
               </span>
-              <button id="btnChatInsertButton" type="button" class="mc-btn mc-btn-sm" data-pl="🔘 Dodaj klikalny guzik" data-en="🔘 Add clickable button" data-es="🔘 Añadir botón clicable">🔘 Dodaj klikalny guzik</button>
+              <button id="btnChatInsertButton" type="button" class="mc-btn mc-btn-sm" data-pl="Dodaj klikalny guzik" data-en="Add clickable button" data-es="Añadir botón clicable">Dodaj klikalny guzik</button>
             </div>
             <div id="rteChatMain"></div>
           </div>
@@ -661,7 +651,6 @@
           <div id="chatSubtitleWindow" class="mc-gui-window" style="display:none;">
             <div class="mc-gui-header">
               <span class="mc-gui-title">
-                <span aria-hidden="true">📝</span>
                 <span data-pl="Podtytuł (Subtitle — opcjonalny)" data-en="Subtitle (optional)" data-es="Subtítulo (opcional)">Podtytuł (Subtitle — opcjonalny)</span>
               </span>
               <span class="mc-gui-badge">subtitle</span>
@@ -677,7 +666,6 @@
         <div class="mc-gui-window">
           <div class="mc-gui-header">
             <span class="mc-gui-title">
-              <span aria-hidden="true">👁️</span>
               <span data-pl="Podgląd w grze" data-en="In-Game Preview" data-es="Vista previa en el juego">Podgląd w grze</span>
             </span>
             <span id="previewModeBadge" class="mc-gui-badge">Tooltip</span>
@@ -689,7 +677,7 @@
               <div id="prevItemSlot" class="mc-item-showcase-slot">
                 <span id="prevItemTint" class="mc-slot-tint"></span>
                 <span id="prevItemGlint" class="mc-slot-glint" style="display:none;"></span>
-                <span id="prevItemIcon" class="mc-slot-icon">🗡️</span>
+                <span id="prevItemIcon" class="mc-item-showcase-tag">NESW</span>
                 <span id="prevItemCount" class="mc-slot-count"></span>
               </div>
             </div>
@@ -771,7 +759,7 @@
           </div>
 
           <div class="output-actions">
-            <button id="btnQuickSavePreset" type="button" class="btn-outline" style="flex:1;" data-pl="💾 Zapisz projekt" data-en="💾 Save preset" data-es="💾 Guardar proyecto">💾 Zapisz projekt</button>
+            <button id="btnQuickSavePreset" type="button" class="btn-outline" style="flex:1;" data-pl="Zapisz projekt" data-en="Save preset" data-es="Guardar proyecto">Zapisz projekt</button>
             <button id="btnResetModule" type="button" class="btn-danger" data-pl="Reset" data-en="Reset" data-es="Reiniciar">Reset</button>
           </div>
 
@@ -793,7 +781,7 @@
   <div id="modalPresets" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalPresetsTitle">
     <div class="modal">
       <div class="modal-head">
-        <div id="modalPresetsTitle" class="modal-title" data-pl="💾 Zapisane projekty (lokalnie)" data-en="💾 Saved presets (local)" data-es="💾 Proyectos guardados (local)">💾 Zapisane projekty (lokalnie)</div>
+        <div id="modalPresetsTitle" class="modal-title" data-pl="Zapisane projekty (lokalnie)" data-en="Saved presets (local)" data-es="Proyectos guardados (local)">Zapisane projekty (lokalnie)</div>
         <button id="btnClosePresets" class="icon-btn" type="button" aria-label="Zamknij">✕</button>
       </div>
 
@@ -820,9 +808,9 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- SKRYPTY STUDIO KOMEND -->
-  <script src="mc-data.js?v=1" defer onerror="window.__mecepyScriptErr('mc-data.js')"></script>
-  <script src="mc-engine.js?v=1" defer onerror="window.__mecepyScriptErr('mc-engine.js')"></script>
-  <script src="app.js?v=1" defer onerror="window.__mecepyScriptErr('app.js')"></script>
+  <script src="mc-data.js?v=2" defer onerror="window.__mecepyScriptErr('mc-data.js')"></script>
+  <script src="mc-engine.js?v=2" defer onerror="window.__mecepyScriptErr('mc-engine.js')"></script>
+  <script src="app.js?v=2" defer onerror="window.__mecepyScriptErr('app.js')"></script>
 
   <!-- WSPÓLNE SKRYPTY EKOSYSTEMU MECEPY ZE STRONY GŁÓWNEJ -->
   <script src="/motywy.js" defer onerror="window.__mecepyScriptErr('motywy.js')"></script>
