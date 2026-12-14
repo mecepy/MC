@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MECEPY — Studio Komend Minecraft (Kreator Etapowy + MC Dark GUI)
+   MECEPY — Studio Komend Minecraft (Kreator Etapowy + Zgodność z /motywy.css)
    Plik: style.css
    ========================================================================== */
 
@@ -41,12 +41,11 @@
   --mc-btn-bg: #323748;
   --mc-btn-hover: #444c63;
 
-  /* Zmienne sezonowe (/motywy.js) */
+  /* Zmienne bazowe (nadpisywane przez /motywy.css, gdy motyw jest aktywny) */
   --season-color: #e5e7eb;
   --season-tint: rgba(255, 255, 255, 0.03);
   --season-border: rgba(255, 255, 255, 0.1);
   --season-glow: rgba(255, 255, 255, 0.08);
-  --season-ornament: '';
 
   /* Promienie i animacje */
   --radius-xl: 20px;
@@ -60,129 +59,6 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
-}
-
-/* --------------------------------------------------------------------------
-   MOTYWY SEZONOWE (synchronizacja z /motywy.js)
-   -------------------------------------------------------------------------- */
-:root[data-season="winter"],
-:root[data-season="zima"],
-:root[data-mc-season="winter"] {
-  --bg-radial: #0d1626;
-  --season-color: #93c5fd;
-  --season-tint: rgba(147, 197, 253, 0.07);
-  --season-border: rgba(147, 197, 253, 0.22);
-  --season-glow: rgba(125, 211, 252, 0.18);
-  --season-ornament: '❄️';
-}
-
-:root[data-season="christmas"],
-:root[data-season="swieta"],
-:root[data-season="xmas"] {
-  --bg-radial: #181016;
-  --season-color: #fca5a5;
-  --season-tint: rgba(248, 113, 113, 0.065);
-  --season-border: rgba(251, 191, 36, 0.22);
-  --season-glow: rgba(248, 113, 113, 0.2);
-  --season-ornament: '❄️';
-}
-
-:root[data-season="autumn"],
-:root[data-season="jesien"],
-:root[data-mc-season="autumn"] {
-  --bg-radial: #1b120e;
-  --season-color: #fdba74;
-  --season-tint: rgba(251, 146, 60, 0.07);
-  --season-border: rgba(251, 146, 60, 0.22);
-  --season-glow: rgba(251, 146, 60, 0.18);
-  --season-ornament: '🍂';
-}
-
-:root[data-season="halloween"],
-:root[data-mc-season="halloween"] {
-  --bg-radial: #1b0f18;
-  --season-color: #fb923c;
-  --season-tint: rgba(192, 132, 252, 0.075);
-  --season-border: rgba(251, 146, 60, 0.24);
-  --season-glow: rgba(249, 115, 22, 0.22);
-  --season-ornament: '🎃';
-}
-
-:root[data-season="spring"],
-:root[data-season="wiosna"],
-:root[data-season="easter"],
-:root[data-mc-season="spring"] {
-  --bg-radial: #0d1a18;
-  --season-color: #6ee7b7;
-  --season-tint: rgba(52, 211, 153, 0.065);
-  --season-border: rgba(52, 211, 153, 0.2);
-  --season-glow: rgba(52, 211, 153, 0.16);
-  --season-ornament: '🌿';
-}
-
-:root[data-season="summer"],
-:root[data-season="lato"],
-:root[data-mc-season="summer"] {
-  --bg-radial: #1a160c;
-  --season-color: #fde047;
-  --season-tint: rgba(251, 191, 36, 0.065);
-  --season-border: rgba(251, 191, 36, 0.2);
-  --season-glow: rgba(251, 191, 36, 0.16);
-  --season-ornament: '☀️';
-}
-
-:root[data-season="valentine"],
-:root[data-season="walentynki"],
-:root[data-mc-season="valentine"] {
-  --bg-radial: #1d0e17;
-  --season-color: #f9a8d4;
-  --season-tint: rgba(244, 114, 182, 0.07);
-  --season-border: rgba(244, 114, 182, 0.22);
-  --season-glow: rgba(244, 114, 182, 0.18);
-  --season-ornament: '✨';
-}
-
-:root[data-season="newyear"],
-:root[data-season="sylwester"],
-:root[data-mc-season="newyear"] {
-  --bg-radial: #141126;
-  --season-color: #fde68a;
-  --season-tint: rgba(192, 132, 252, 0.075);
-  --season-border: rgba(251, 191, 36, 0.24);
-  --season-glow: rgba(251, 191, 36, 0.2);
-  --season-ornament: '🥂';
-}
-
-/* Okiełznanie banerów z /motywy.js */
-#season-banner,
-#motyw-banner,
-#theme-banner,
-.season-banner,
-.motyw-banner,
-.theme-banner,
-.seasonal-banner,
-[data-season-banner],
-[data-motyw-banner] {
-  position: fixed !important;
-  top: auto !important;
-  bottom: calc(14px + var(--safe-bottom)) !important;
-  right: calc(16px + var(--safe-right)) !important;
-  left: auto !important;
-  z-index: 25 !important;
-  width: fit-content !important;
-  max-width: min(88vw, 340px) !important;
-  margin: 0 !important;
-  padding: 5px 12px !important;
-  min-height: 0 !important;
-  border-radius: 999px !important;
-  font-size: 0.72rem !important;
-  line-height: 1.3 !important;
-  color: var(--season-color) !important;
-  background: rgba(12, 14, 20, 0.88) !important;
-  border: 1px solid var(--season-border) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.85) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -211,10 +87,10 @@ body {
   overflow-x: hidden;
   position: relative;
   line-height: 1.5;
-  background:
+  background-color: var(--bg);
+  background-image:
     radial-gradient(ellipse 95% 55% at 50% -12%, var(--bg-radial) 0%, transparent 66%),
-    radial-gradient(circle at 82% 8%, var(--season-tint) 0%, transparent 45%),
-    var(--bg);
+    radial-gradient(circle at 82% 8%, var(--season-tint) 0%, transparent 45%);
 }
 
 ::-webkit-scrollbar {
@@ -250,7 +126,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   GŁÓWNY KONTENER, TOPBAR I NAGŁÓWEK
+   GŁÓWNY KONTENER, TOPBAR, .utility-bar I .site-header (ZGODNE Z GŁÓWNĄ)
    -------------------------------------------------------------------------- */
 .app {
   position: relative;
@@ -266,6 +142,8 @@ body {
 }
 
 .topbar {
+  position: relative;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -300,6 +178,18 @@ body {
   gap: 8px;
   flex-wrap: wrap;
   margin-left: auto;
+}
+
+/* Kontener .utility-bar zgodny ze stroną główną — trzyma przełącznik języka i przycisk Motyw: WŁ/WYŁ */
+.topbar-controls .utility-bar {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: auto;
+  margin: 0;
+  padding: 0;
 }
 
 .topbar-select-group {
@@ -387,8 +277,19 @@ body {
   flex-shrink: 0;
 }
 
-.page-header {
-  padding: 2px 2px 0;
+/* Nagłówek .site-header (mieści też ewentualny pasek / odliczanie wstrzykiwane przez /motywy.js) */
+.page-header.site-header {
+  position: relative;
+  padding: 4px 2px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  text-align: left;
+  margin: 0;
+}
+
+.page-header-top {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -402,27 +303,23 @@ body {
   gap: 10px;
 }
 
-.page-title {
+.page-title.site-title {
+  position: relative;
+  display: inline-block;
   font-size: clamp(1.45rem, 2.3vw, 1.95rem);
   font-weight: 800;
   letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--text);
   line-height: 1.15;
-}
-.page-title::after {
-  content: var(--season-ornament);
-  display: inline-block;
-  margin-left: 8px;
-  font-size: 0.6em;
-  vertical-align: middle;
-  transform: translateY(-2px) rotate(8deg);
+  margin: 0;
 }
 
-.page-subtitle {
-  margin-top: 3px;
+.page-subtitle.site-subtitle {
+  margin-top: 4px;
   font-size: 0.83rem;
   color: var(--text-secondary);
+  max-width: none;
 }
 
 .page-header-meta {
@@ -432,8 +329,7 @@ body {
   flex-wrap: wrap;
 }
 
-.header-stat-pill,
-.season-pill-badge {
+.header-stat-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -445,14 +341,6 @@ body {
   font-weight: 500;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
-}
-.season-pill-badge {
-  display: none;
-  color: var(--season-color);
-  background: var(--season-tint);
-}
-.season-pill-badge.visible {
-  display: inline-flex;
 }
 
 /* --------------------------------------------------------------------------
@@ -2185,7 +2073,6 @@ body {
   color: #bae6fd;
 }
 
-/* Szybki pasek podglądu komendy pod oknem podglądu */
 .preview-quick-copy {
   display: flex;
   align-items: center;
