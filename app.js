@@ -1,13 +1,14 @@
 /* ==========================================================================
-   MECEPY — Studio Komend Minecraft (Kreator Etapowy, Ikonki SVG, Podpowiedzi)
+   MECEPY — Studio Komend Minecraft (Kreator Etapowy: Główne + Dodatkowe)
    Plik: app.js
-   Wymaga: mc-data.js, mc-engine.js
+   Wymaga: mc-data.js, mc-engine.js, mc-extras-engine.js, mc-extras-ui.js
    ========================================================================== */
 (function (global) {
   'use strict';
 
   const Data = global.MecepyMCData;
   const Engine = global.MecepyMCEngine;
+  const ExtrasUI = global.MecepyMCExtrasUI || null;
 
   if (!Data || !Engine) {
     console.error('[MecepyMC] Brak mc-data.js lub mc-engine.js.');
@@ -18,33 +19,44 @@
   const STORAGE_PRESETS_KEY = 'mcgen_presets_v1';
   const STORAGE_LANG_KEY = 'mcgen_lang_v1';
 
+  const MAIN_MODULES = ['item', 'book', 'sign', 'chat'];
+  const EXTRA_MODULES = ['firework', 'hologram', 'mob', 'calc'];
+  const ALL_MODULES = MAIN_MODULES.concat(EXTRA_MODULES);
+
+  function isExtraModule(modId) {
+    return EXTRA_MODULES.includes(modId);
+  }
+
   /* ------------------------------------------------------------------------
-     1. DEFINICJE ETAPÓW KREATORA DLA KAŻDEGO Z 4 NARZĘDZI
+     1. DEFINICJE ETAPÓW KREATORA (4 GŁÓWNE + 4 DODATKOWE)
      ------------------------------------------------------------------------ */
-  const WIZARD_STEPS = {
-    item: [
-      { pl: 'Przedmiot', en: 'Item', es: 'Objeto' },
-      { pl: 'Nazwa i opis', en: 'Name & Lore', es: 'Nombre y Lore' },
-      { pl: 'Zaklęcia', en: 'Enchants', es: 'Encantamientos' },
-      { pl: 'Atrybuty i flagi', en: 'Attributes', es: 'Atributos' },
-      { pl: 'Gotowa komenda', en: 'Final command', es: 'Comando final', isFinish: true }
-    ],
-    book: [
-      { pl: 'Okładka', en: 'Cover', es: 'Portada' },
-      { pl: 'Strony i guziki', en: 'Pages', es: 'Páginas' },
-      { pl: 'Gotowa komenda', en: 'Final command', es: 'Comando final', isFinish: true }
-    ],
-    sign: [
-      { pl: 'Typ i drewno', en: 'Type & Wood', es: 'Tipo y madera' },
-      { pl: 'Tekst (4 linie)', en: '4 Lines', es: '4 Líneas' },
-      { pl: 'Gotowa komenda', en: 'Final command', es: 'Comando final', isFinish: true }
-    ],
-    chat: [
-      { pl: 'Tryb i odbiorca', en: 'Mode & Target', es: 'Modo y objetivo' },
-      { pl: 'Treść', en: 'Content', es: 'Contenido' },
-      { pl: 'Gotowa komenda', en: 'Final command', es: 'Comando final', isFinish: true }
-    ]
-  };
+  const WIZARD_STEPS = Object.assign(
+    {
+      item: [
+        { pl: 'Przedmiot', en: 'Item', es: 'Objeto' },
+        { pl: 'Nazwa i opis', en: 'Name & Lore', es: 'Nombre y Lore' },
+        { pl: 'Zaklęcia', en: 'Enchants', es: 'Encantamientos' },
+        { pl: 'Atrybuty i flagi', en: 'Attributes', es: 'Atributos' },
+        { pl: 'Gotowa komenda', en: 'Final command', es: 'Comando final', isFinish: true }
+      ],
+      book: [
+        { pl: 'Okładka', en: 'Cover', es: 'Portada' },
+        { pl: 'Strony i guziki', en: 'Pages', es: 'Páginas' },
+        { pl: 'Gotowa komenda', en: 'Final command', es: 'Comando final', isFinish: true }
+      ],
+      sign: [
+        { pl: 'Typ i drewno', en: 'Type & Wood', es: 'Tipo y madera' },
+        { pl: 'Tekst (4 linie)', en: '4 Lines', es: '4 Líneas' },
+        { pl: 'Gotowa komenda', en: 'Final command', es: 'Comando final', isFinish: true }
+      ],
+      chat: [
+        { pl: 'Tryb i odbiorca', en: 'Mode & Target', es: 'Modo y objetivo' },
+        { pl: 'Treść', en: 'Content', es: 'Contenido' },
+        { pl: 'Gotowa komenda', en: 'Final command', es: 'Comando final', isFinish: true }
+      ]
+    },
+    ExtrasUI && ExtrasUI.WIZARD_STEPS ? ExtrasUI.WIZARD_STEPS : {}
+  );
 
   /* ------------------------------------------------------------------------
      2. SŁOWNIK TŁUMACZEŃ DYNAMICZNYCH (PL / EN / ES)
@@ -80,12 +92,15 @@
       nextBtn: 'Dalej',
       finishBtn: 'Zakończ',
       copyFinalBtn: 'Kopiuj komendę',
-      moduleHeaders: {
-        item: ['Przedmioty i bloki (/give)', 'Skonfiguruj przedmiot krok po kroku albo kliknij dowolny etap na pasku.'],
-        book: ['Klikalne książki (written_book)', 'Ustaw okładkę, zaprojektuj strony z przyciskami i wygeneruj komendę.'],
-        sign: ['Tabliczki (stojące, ścienne, wiszące)', 'Wybierz drewno, uzupełnij 4 linie i dodaj komendy po kliknięciu PPM.'],
-        chat: ['Czat, napisy ekranowe i Actionbar', 'Wybierz tryb (/tellraw, /title, Actionbar) i ułóż kolorową wiadomość.']
-      },
+      moduleHeaders: Object.assign(
+        {
+          item: ['Przedmioty i bloki (/give)', 'Skonfiguruj przedmiot krok po kroku albo kliknij dowolny etap na pasku.'],
+          book: ['Klikalne książki (written_book)', 'Ustaw okładkę, zaprojektuj strony z przyciskami i wygeneruj komendę.'],
+          sign: ['Tabliczki (stojące, ścienne, wiszące)', 'Wybierz drewno, uzupełnij 4 linie i dodaj komendy po kliknięciu PPM.'],
+          chat: ['Czat, napisy ekranowe i Actionbar', 'Wybierz tryb (/tellraw, /title, Actionbar) i ułóż kolorową wiadomość.']
+        },
+        ExtrasUI && ExtrasUI.MODULE_HEADERS ? ExtrasUI.MODULE_HEADERS.pl : {}
+      ),
       lineLabel: 'Linia',
       pageLabel: 'Strona',
       pageOf: (cur, tot) => `Strona ${cur} z ${tot}`,
@@ -162,13 +177,21 @@
         sign: 'Tabliczka',
         tellraw: 'Czat /tellraw',
         title: 'Ekran /title',
-        actionbar: 'Actionbar'
+        actionbar: 'Actionbar',
+        firework: 'Symulator nieba',
+        hologram: 'Hologram',
+        mob: 'Karta Bossa',
+        calc: 'Mapa Chunka 16×16'
       },
       moduleNames: {
         item: 'Przedmiot',
         book: 'Książka',
         sign: 'Tabliczka',
-        chat: 'Czat/Napis'
+        chat: 'Czat/Napis',
+        firework: 'Fajerwerka',
+        hologram: 'Hologram',
+        mob: 'Mob/Boss',
+        calc: 'Kalkulator'
       },
       verInfoFormat: 'Format:',
       verInfoServer: 'Silnik:',
@@ -205,12 +228,15 @@
       nextBtn: 'Next',
       finishBtn: 'Finish',
       copyFinalBtn: 'Copy command',
-      moduleHeaders: {
-        item: ['Items & Blocks (/give)', 'Configure your item step by step or jump directly to any stage.'],
-        book: ['Clickable Books (written_book)', 'Set up cover details, build interactive pages, and export your command.'],
-        sign: ['Signs (standing, wall, hanging)', 'Pick wood, edit 4 lines, and attach right-click commands.'],
-        chat: ['Chat, Titles & Actionbar', 'Choose a display mode and craft styled messages with click/hover events.']
-      },
+      moduleHeaders: Object.assign(
+        {
+          item: ['Items & Blocks (/give)', 'Configure your item step by step or jump directly to any stage.'],
+          book: ['Clickable Books (written_book)', 'Set up cover details, build interactive pages, and export your command.'],
+          sign: ['Signs (standing, wall, hanging)', 'Pick wood, edit 4 lines, and attach right-click commands.'],
+          chat: ['Chat, Titles & Actionbar', 'Choose a display mode and craft styled messages with click/hover events.']
+        },
+        ExtrasUI && ExtrasUI.MODULE_HEADERS ? ExtrasUI.MODULE_HEADERS.en : {}
+      ),
       lineLabel: 'Line',
       pageLabel: 'Page',
       pageOf: (cur, tot) => `Page ${cur} of ${tot}`,
@@ -287,13 +313,21 @@
         sign: 'Sign',
         tellraw: 'Chat /tellraw',
         title: 'Screen /title',
-        actionbar: 'Actionbar'
+        actionbar: 'Actionbar',
+        firework: 'Sky Simulator',
+        hologram: 'Hologram',
+        mob: 'Boss Card',
+        calc: 'Chunk Map 16×16'
       },
       moduleNames: {
         item: 'Item',
         book: 'Book',
         sign: 'Sign',
-        chat: 'Chat/Title'
+        chat: 'Chat/Title',
+        firework: 'Firework',
+        hologram: 'Hologram',
+        mob: 'Mob/Boss',
+        calc: 'Calculator'
       },
       verInfoFormat: 'Format:',
       verInfoServer: 'Engine:',
@@ -330,12 +364,15 @@
       nextBtn: 'Siguiente',
       finishBtn: 'Finalizar',
       copyFinalBtn: 'Copiar comando',
-      moduleHeaders: {
-        item: ['Objetos y bloques (/give)', 'Configura tu objeto paso a paso o salta a cualquier etapa.'],
-        book: ['Libros clicables (written_book)', 'Configura la portada, diseña páginas interactivas y genera el comando.'],
-        sign: ['Carteles (pie, pared, colgantes)', 'Elige la madera, edita 4 líneas y añade comandos al hacer clic.'],
-        chat: ['Chat, Títulos y Actionbar', 'Elige el modo y redacta mensajes con colores, clics y tooltips.']
-      },
+      moduleHeaders: Object.assign(
+        {
+          item: ['Objetos y bloques (/give)', 'Configura tu objeto paso a paso o salta a cualquier etapa.'],
+          book: ['Libros clicables (written_book)', 'Configura la portada, diseña páginas interactivas y genera el comando.'],
+          sign: ['Carteles (pie, pared, colgantes)', 'Elige la madera, edita 4 líneas y añade comandos al hacer clic.'],
+          chat: ['Chat, Títulos y Actionbar', 'Elige el modo y redacta mensajes con colores, clics y tooltips.']
+        },
+        ExtrasUI && ExtrasUI.MODULE_HEADERS ? ExtrasUI.MODULE_HEADERS.es : {}
+      ),
       lineLabel: 'Línea',
       pageLabel: 'Página',
       pageOf: (cur, tot) => `Página ${cur} de ${tot}`,
@@ -412,13 +449,21 @@
         sign: 'Cartel',
         tellraw: 'Chat /tellraw',
         title: 'Pantalla /title',
-        actionbar: 'Actionbar'
+        actionbar: 'Actionbar',
+        firework: 'Simulador',
+        hologram: 'Holograma',
+        mob: 'Ficha Jefe',
+        calc: 'Mapa Chunk 16×16'
       },
       moduleNames: {
         item: 'Objeto',
         book: 'Libro',
         sign: 'Cartel',
-        chat: 'Chat/Título'
+        chat: 'Chat/Título',
+        firework: 'Fuego art.',
+        hologram: 'Holograma',
+        mob: 'Mob/Jefe',
+        calc: 'Calculadora'
       },
       verInfoFormat: 'Formato:',
       verInfoServer: 'Motor:',
@@ -626,7 +671,11 @@
       item: createDefaultItemState(),
       book: createDefaultBookState(),
       sign: createDefaultSignState(),
-      chat: createDefaultChatState()
+      chat: createDefaultChatState(),
+      firework: ExtrasUI ? ExtrasUI.createDefaultFireworkState() : {},
+      hologram: ExtrasUI ? ExtrasUI.createDefaultHologramState() : {},
+      mob: ExtrasUI ? ExtrasUI.createDefaultMobState() : {},
+      calc: ExtrasUI ? ExtrasUI.createDefaultCalcState() : {}
     };
   }
 
@@ -637,7 +686,21 @@
   let currentLang = loadLang();
 
   const ui = {
-    wizardStep: { item: 0, book: 0, sign: 0, chat: 0 },
+    activeRailTab: isExtraModule(state.activeModule) ? 'extra' : 'main',
+    lastModuleByTab: {
+      main: isExtraModule(state.activeModule) ? 'item' : state.activeModule,
+      extra: isExtraModule(state.activeModule) ? state.activeModule : 'firework'
+    },
+    wizardStep: {
+      item: 0,
+      book: 0,
+      sign: 0,
+      chat: 0,
+      firework: 0,
+      hologram: 0,
+      mob: 0,
+      calc: 0
+    },
     itemCat: 'all',
     itemSearch: '',
     enchantFilter: 'matching',
@@ -652,7 +715,10 @@
       bookPage: 0,
       signLine: 0,
       chatMain: 0,
-      chatSubtitle: 0
+      chatSubtitle: 0,
+      fwName: 0,
+      holoLine: 0,
+      mobName: 0
     },
     lastCompiled: { commands: [], warnings: [], notes: [] }
   };
@@ -667,11 +733,15 @@
       return {
         versionId: Data.VERSIONS.some((v) => v.id === parsed.versionId) ? parsed.versionId : def.versionId,
         serverModeId: Data.SERVER_MODES.some((m) => m.id === parsed.serverModeId) ? parsed.serverModeId : def.serverModeId,
-        activeModule: ['item', 'book', 'sign', 'chat'].includes(parsed.activeModule) ? parsed.activeModule : 'item',
+        activeModule: ALL_MODULES.includes(parsed.activeModule) ? parsed.activeModule : 'item',
         item: Object.assign(createDefaultItemState(), parsed.item || {}),
         book: Object.assign(createDefaultBookState(), parsed.book || {}),
         sign: Object.assign(createDefaultSignState(), parsed.sign || {}),
-        chat: Object.assign(createDefaultChatState(), parsed.chat || {})
+        chat: Object.assign(createDefaultChatState(), parsed.chat || {}),
+        firework: Object.assign(def.firework, parsed.firework || {}),
+        hologram: Object.assign(def.hologram, parsed.hologram || {}),
+        mob: Object.assign(def.mob, parsed.mob || {}),
+        calc: Object.assign(def.calc, parsed.calc || {})
       };
     } catch (e) {
       return def;
@@ -913,8 +983,30 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. SILNIK KREATORA ETAPOWEGO (STEPPER + NAWIGACJA WSTECZ / DALEJ / ZAKOŃCZ)
+     7. SILNIK KREATORA ETAPOWEGO + ZAKŁADKI (GŁÓWNE / DODATKOWE)
      ------------------------------------------------------------------------ */
+  function setRailTab(tabId, autoSelectModule) {
+    const tab = tabId === 'extra' ? 'extra' : 'main';
+    ui.activeRailTab = tab;
+
+    document.querySelectorAll('.module-tab-btn[data-rail-tab]').forEach((btn) => {
+      const isAct = btn.dataset.railTab === tab;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+
+    document.querySelectorAll('.module-group[data-rail-group]').forEach((grp) => {
+      grp.classList.toggle('active', grp.dataset.railGroup === tab);
+    });
+
+    if (autoSelectModule) {
+      const targetMod = ui.lastModuleByTab[tab] || (tab === 'extra' ? 'firework' : 'item');
+      if (state.activeModule !== targetMod) {
+        switchModule(targetMod);
+      }
+    }
+  }
+
   function getStepsForModule(mod) {
     return WIZARD_STEPS[mod] || WIZARD_STEPS.item;
   }
@@ -953,12 +1045,10 @@
     const isFinish = cur === lastIdx;
     const tr = t();
 
-    // Nagłówek bieżącego narzędzia
     const headPair = tr.moduleHeaders[mod] || tr.moduleHeaders.item;
     $('wizardModuleTitle').textContent = headPair[0];
     $('wizardModuleHint').textContent = headPair[1];
 
-    // Pasek kroków
     const stepper = $('wizardStepper');
     stepper.innerHTML = steps
       .map((st, idx) => {
@@ -978,7 +1068,6 @@
       btn.addEventListener('click', () => setWizardStep(parseInt(btn.dataset.goStep, 10) || 0, false));
     });
 
-    // Widoczność panelu modułu i konkretnego etapu
     document.querySelectorAll('.gen-panel').forEach((panel) => {
       const isActiveMod = panel.id === `panel-${mod}`;
       panel.classList.toggle('active', isActiveMod && !isFinish);
@@ -990,10 +1079,8 @@
       }
     });
 
-    // Ekran końcowy z gotową komendą
     $('wizardFinishPanel').classList.toggle('active', isFinish);
 
-    // Dolna nawigacja
     $('btnWizardPrev').disabled = cur <= 0;
     $('wizardStepCounter').textContent = tr.stepCounter(cur + 1, steps.length);
 
@@ -1418,7 +1505,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. MODUŁ 1: PRZEDMIOTY (/give) — IKONKI SVG + NAZWA + ID
+     10. MODUŁ 1: PRZEDMIOTY (/give)
      ------------------------------------------------------------------------ */
   function renderItemModule() {
     const it = state.item;
@@ -1733,7 +1820,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     11. MODUŁ 2: KSIĄŻKI, MODUŁ 3: TABLICZKI, MODUŁ 4: CZAT
+     11. MODUŁY GŁÓWNE 2–4: KSIĄŻKI, TABLICZKI, CZAT
      ------------------------------------------------------------------------ */
   function renderBookModule() {
     const bk = state.book;
@@ -1864,7 +1951,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     12. PODGLĄDY MINECRAFTA I KOMPILACJA KOMEND
+     12. PODGLĄDY MINECRAFTA I KOMPILACJA KOMEND (GŁÓWNE + DODATKOWE)
      ------------------------------------------------------------------------ */
   function renderItemPreview() {
     const it = state.item;
@@ -2013,9 +2100,10 @@
   function updateAll() {
     scheduleSaveState();
 
-    ['item', 'book', 'sign', 'chat'].forEach((m) => {
+    ALL_MODULES.forEach((m) => {
       const el = $(`preview-${m}`);
-      if (el) el.style.display = state.activeModule === m ? (m === 'chat' ? 'block' : 'flex') : 'none';
+      if (!el) return;
+      el.style.display = state.activeModule === m ? (m === 'chat' ? 'block' : 'flex') : 'none';
     });
 
     const badgeKey = state.activeModule === 'chat' ? state.chat.chatMode : state.activeModule;
@@ -2031,9 +2119,14 @@
     } else if (state.activeModule === 'sign') {
       renderSignPreview();
       compiled = Engine.compileSign(state.sign, state.versionId, state.serverModeId);
-    } else {
+    } else if (state.activeModule === 'chat') {
       renderChatPreview();
       compiled = Engine.compileChat(state.chat, state.versionId, state.serverModeId);
+    } else if (ExtrasUI) {
+      ExtrasUI.renderPreview(state.activeModule);
+      compiled = ExtrasUI.compile(state.activeModule);
+    } else {
+      compiled = { commands: [], warnings: [], notes: [] };
     }
 
     ui.lastCompiled = compiled;
@@ -2080,7 +2173,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     13. GLOBALNY PASEK, SYNCHRONIZACJA WERSJI/SILNIKA, PRESETY I TŁO
+     13. GLOBALNY PASEK, WERSJA/SILNIK, PRESETY I TŁO KOSMOSU
      ------------------------------------------------------------------------ */
   function renderGlobalMeta() {
     const ver = Data.getVersion(state.versionId);
@@ -2119,19 +2212,28 @@
   }
 
   function switchModule(modId) {
-    if (!['item', 'book', 'sign', 'chat'].includes(modId)) return;
+    if (!ALL_MODULES.includes(modId)) return;
     state.activeModule = modId;
+
+    const targetTab = isExtraModule(modId) ? 'extra' : 'main';
+    ui.lastModuleByTab[targetTab] = modId;
+    setRailTab(targetTab, false);
+
     document.querySelectorAll('.module-btn[data-module]').forEach((btn) => btn.classList.toggle('active', btn.dataset.module === modId));
     renderActiveModuleEditor();
     renderWizardChrome();
     updateAll();
+
+    if (ExtrasUI) ExtrasUI.onModuleSwitch(modId);
   }
 
   function renderActiveModuleEditor() {
-    if (state.activeModule === 'item') renderItemModule();
-    else if (state.activeModule === 'book') renderBookModule();
-    else if (state.activeModule === 'sign') renderSignModule();
-    else renderChatModule();
+    const mod = state.activeModule;
+    if (mod === 'item') renderItemModule();
+    else if (mod === 'book') renderBookModule();
+    else if (mod === 'sign') renderSignModule();
+    else if (mod === 'chat') renderChatModule();
+    else if (ExtrasUI) ExtrasUI.renderModule(mod);
   }
 
   function copyCurrentCommands() {
@@ -2169,11 +2271,12 @@
     wrap.querySelectorAll('[data-preset-load]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const p = loadPresets()[parseInt(btn.dataset.presetLoad, 10)];
-        if (!p) return;
+        if (!p || !ALL_MODULES.includes(p.module)) return;
         if (p.versionId && Data.VERSIONS.some((v) => v.id === p.versionId)) state.versionId = p.versionId;
         if (p.serverModeId && Data.SERVER_MODES.some((m) => m.id === p.serverModeId)) state.serverModeId = p.serverModeId;
         state[p.module] = JSON.parse(JSON.stringify(p.data));
         ui.wizardStep[p.module] = 0;
+        if (ExtrasUI) ExtrasUI.resetUiPointers(p.module);
         renderGlobalMeta();
         switchModule(p.module);
         closePresetsModal();
@@ -2207,7 +2310,7 @@
     const mod = state.activeModule;
     const now = new Date();
     const dateStr = `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()}`;
-    const name = rawName || `${t().presetDefaultName} (${t().moduleNames[mod]})`;
+    const name = rawName || `${t().presetDefaultName} (${t().moduleNames[mod] || mod})`;
 
     const arr = loadPresets();
     arr.unshift({
@@ -2304,20 +2407,22 @@
       btn.addEventListener('click', () => applyLanguage(btn.dataset.lang, true));
     });
 
+    // Zakładki lewego paska: Główne / Dodatkowe
+    document.querySelectorAll('.module-tab-btn[data-rail-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => setRailTab(btn.dataset.railTab, true));
+    });
+
     document.querySelectorAll('.module-btn[data-module]').forEach((btn) => {
       btn.addEventListener('click', () => switchModule(btn.dataset.module));
     });
 
-    // Nawigacja etapowa (Wstecz / Dalej / Zakończ)
+    // Nawigacja etapowa
     $('btnWizardPrev').addEventListener('click', () => setWizardStep(getCurrentStep() - 1, true));
     $('btnWizardNext').addEventListener('click', () => {
       const steps = getStepsForModule(state.activeModule);
       const cur = getCurrentStep();
-      if (cur >= steps.length - 1) {
-        copyCurrentCommands();
-      } else {
-        setWizardStep(cur + 1, true);
-      }
+      if (cur >= steps.length - 1) copyCurrentCommands();
+      else setWizardStep(cur + 1, true);
     });
 
     if ($('btnJumpToFinish')) {
@@ -2330,7 +2435,7 @@
       $('btnQuickCopyCmd').addEventListener('click', copyCurrentCommands);
     }
 
-    // Przycisk "Wyczyść do zera" (usuwa domyślny szablon w aktywnym narzędziu)
+    // Przycisk "Wyczyść do zera" (wszystkie 8 narzędzi)
     $('btnClearToEmpty').addEventListener('click', () => {
       const mod = state.activeModule;
       if (mod === 'item') {
@@ -2345,8 +2450,14 @@
         state.sign = createEmptySignState();
         ui.activeSignSide = 'front';
         ui.activeSignLine = 0;
-      } else {
+      } else if (mod === 'chat') {
         state.chat = createEmptyChatState(state.chat.chatMode);
+      } else if (ExtrasUI) {
+        if (mod === 'firework') state.firework = ExtrasUI.createEmptyFireworkState();
+        else if (mod === 'hologram') state.hologram = ExtrasUI.createEmptyHologramState();
+        else if (mod === 'mob') state.mob = ExtrasUI.createEmptyMobState();
+        else if (mod === 'calc') state.calc = ExtrasUI.createEmptyCalcState();
+        ExtrasUI.resetUiPointers(mod);
       }
       ui.wizardStep[mod] = 0;
       Object.keys(ui.rteSegIdx).forEach((k) => { ui.rteSegIdx[k] = 0; });
@@ -2356,13 +2467,20 @@
       showToast(t().moduleCleared);
     });
 
-    // Przycisk "Wczytaj szablon"
+    // Przycisk "Wczytaj szablon" (wszystkie 8 narzędzi)
     $('btnResetModule').addEventListener('click', () => {
       const mod = state.activeModule;
       if (mod === 'item') { state.item = createDefaultItemState(); ui.activeLoreIdx = 0; }
       else if (mod === 'book') { state.book = createDefaultBookState(); ui.activeBookPage = 0; }
       else if (mod === 'sign') { state.sign = createDefaultSignState(); ui.activeSignSide = 'front'; ui.activeSignLine = 0; }
-      else { state.chat = createDefaultChatState(); }
+      else if (mod === 'chat') { state.chat = createDefaultChatState(); }
+      else if (ExtrasUI) {
+        if (mod === 'firework') state.firework = ExtrasUI.createDefaultFireworkState();
+        else if (mod === 'hologram') state.hologram = ExtrasUI.createDefaultHologramState();
+        else if (mod === 'mob') state.mob = ExtrasUI.createDefaultMobState();
+        else if (mod === 'calc') state.calc = ExtrasUI.createDefaultCalcState();
+        ExtrasUI.resetUiPointers(mod);
+      }
       ui.wizardStep[mod] = 0;
       Object.keys(ui.rteSegIdx).forEach((k) => { ui.rteSegIdx[k] = 0; });
       renderActiveModuleEditor();
@@ -2587,12 +2705,27 @@
   }
 
   /* ------------------------------------------------------------------------
-     15. START APLIKACJI
+     15. START APLIKACJI I PODPIĘCIE MODUŁÓW DODATKOWYCH
      ------------------------------------------------------------------------ */
   function init() {
     initSpaceCanvas();
     initFloatingTooltips();
     bindEvents();
+
+    if (ExtrasUI) {
+      ExtrasUI.init({
+        getState: () => state,
+        getUi: () => ui,
+        getLang: () => currentLang,
+        escapeHtml,
+        renderRichTextEditor,
+        renderSegmentsHtml,
+        updateAll,
+        showToast,
+        copyText
+      });
+    }
+
     applyLanguage(currentLang, false);
     renderGlobalMeta();
     switchModule(state.activeModule);
