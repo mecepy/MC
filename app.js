@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MECEPY — Studio Komend Minecraft (Logika UI, Lista tekstowa bez emotek, i18n)
+   MECEPY — Studio Komend Minecraft (Kreator Etapowy, Ikonki SVG, Podpowiedzi)
    Plik: app.js
    Wymaga: mc-data.js, mc-engine.js
    ========================================================================== */
@@ -14,12 +14,40 @@
     return;
   }
 
-  const STORAGE_STATE_KEY = 'mcgen_state_v1';
+  const STORAGE_STATE_KEY = 'mcgen_state_v2';
   const STORAGE_PRESETS_KEY = 'mcgen_presets_v1';
   const STORAGE_LANG_KEY = 'mcgen_lang_v1';
 
   /* ------------------------------------------------------------------------
-     1. SŁOWNIK TŁUMACZEŃ DYNAMICZNYCH (PL / EN / ES)
+     1. DEFINICJE ETAPÓW KREATORA DLA KAŻDEGO Z 4 NARZĘDZI
+     ------------------------------------------------------------------------ */
+  const WIZARD_STEPS = {
+    item: [
+      { pl: 'Przedmiot', en: 'Item', es: 'Objeto' },
+      { pl: 'Nazwa i opis', en: 'Name & Lore', es: 'Nombre y Lore' },
+      { pl: 'Zaklęcia', en: 'Enchants', es: 'Encantamientos' },
+      { pl: 'Atrybuty i flagi', en: 'Attributes', es: 'Atributos' },
+      { pl: 'Gotowa komenda', en: 'Final command', es: 'Comando final', isFinish: true }
+    ],
+    book: [
+      { pl: 'Okładka', en: 'Cover', es: 'Portada' },
+      { pl: 'Strony i guziki', en: 'Pages', es: 'Páginas' },
+      { pl: 'Gotowa komenda', en: 'Final command', es: 'Comando final', isFinish: true }
+    ],
+    sign: [
+      { pl: 'Typ i drewno', en: 'Type & Wood', es: 'Tipo y madera' },
+      { pl: 'Tekst (4 linie)', en: '4 Lines', es: '4 Líneas' },
+      { pl: 'Gotowa komenda', en: 'Final command', es: 'Comando final', isFinish: true }
+    ],
+    chat: [
+      { pl: 'Tryb i odbiorca', en: 'Mode & Target', es: 'Modo y objetivo' },
+      { pl: 'Treść', en: 'Content', es: 'Contenido' },
+      { pl: 'Gotowa komenda', en: 'Final command', es: 'Comando final', isFinish: true }
+    ]
+  };
+
+  /* ------------------------------------------------------------------------
+     2. SŁOWNIK TŁUMACZEŃ DYNAMICZNYCH (PL / EN / ES)
      ------------------------------------------------------------------------ */
   const I18N = {
     pl: {
@@ -32,7 +60,8 @@
       presetDeleted: 'Usunięto projekt.',
       presetEmpty: 'Brak zapisanych projektów. Wpisz nazwę powyżej i kliknij „Zapisz bieżący”.',
       presetDefaultName: 'Projekt',
-      moduleReset: 'Zresetowano bieżący generator.',
+      moduleReset: 'Wczytano przykładowy szablon dla tego narzędzia.',
+      moduleCleared: 'Wyczyszczono narzędzie do czystego formularza.',
       loadBtn: 'Wczytaj',
       deleteBtn: 'Usuń',
       copyBtn: 'Kopiuj',
@@ -42,10 +71,21 @@
       cmdBlockBadge: 'Wymaga Command Blocka',
       noLore: 'Brak linii opisu. Kliknij „+ Dodaj linię opisu”.',
       noAttrs: 'Brak własnych atrybutów. Kliknij „+ Dodaj atrybut”.',
-      itemsCount: (shown, total) => `Pozycji: ${shown} / ${total}`,
+      itemsCount: (shown, total) => `Pozycji na liście: ${shown} / ${total}`,
       noItemsFound: 'Brak pozycji na liście dla tej frazy.',
+      notOnList: 'Nie ma na liście?',
       useCustomIdBtn: (id) => `Użyj jako własne ID: minecraft:${id}`,
       customIdApplied: (id) => `Ustawiono własne ID: minecraft:${id}`,
+      stepCounter: (cur, tot) => `Krok ${cur} z ${tot}`,
+      nextBtn: 'Dalej',
+      finishBtn: 'Zakończ',
+      copyFinalBtn: 'Kopiuj komendę',
+      moduleHeaders: {
+        item: ['Przedmioty i bloki (/give)', 'Skonfiguruj przedmiot krok po kroku albo kliknij dowolny etap na pasku.'],
+        book: ['Klikalne książki (written_book)', 'Ustaw okładkę, zaprojektuj strony z przyciskami i wygeneruj komendę.'],
+        sign: ['Tabliczki (stojące, ścienne, wiszące)', 'Wybierz drewno, uzupełnij 4 linie i dodaj komendy po kliknięciu PPM.'],
+        chat: ['Czat, napisy ekranowe i Actionbar', 'Wybierz tryb (/tellraw, /title, Actionbar) i ułóż kolorową wiadomość.']
+      },
       lineLabel: 'Linia',
       pageLabel: 'Strona',
       pageOf: (cur, tot) => `Strona ${cur} z ${tot}`,
@@ -108,7 +148,13 @@
         hoverEntityType: 'Typ bytu',
         hoverEntityName: 'Nazwa bytu',
         emptySeg: '(pusty)',
-        newLineTag: '↵ Nowa linia'
+        newLineTag: '↵ Nowa linia',
+        tipAddSeg: 'Dodaje kolejny fragment tekstu — każdy segment może mieć inny kolor, styl lub akcję po kliknięciu.',
+        tipBold: 'Pogrubienie (Bold)',
+        tipItalic: 'Kursywa (Italic)',
+        tipUnderline: 'Podkreślenie (Underlined)',
+        tipStrike: 'Przekreślenie (Strikethrough)',
+        tipObf: 'Losowo zmieniające się znaki (efekt „magicznego” tekstu w Minecraft)'
       },
       previewBadges: {
         item: 'Tooltip',
@@ -125,7 +171,7 @@
         chat: 'Czat/Napis'
       },
       verInfoFormat: 'Format:',
-      verInfoServer: 'Tryb serwera:',
+      verInfoServer: 'Silnik:',
       btnInsertSampleText: '[Kliknij tutaj]',
       btnInsertSampleHover: 'Kliknij, aby uruchomić komendę'
     },
@@ -139,7 +185,8 @@
       presetDeleted: 'Preset deleted.',
       presetEmpty: 'No saved presets yet. Enter a name above and click "Save current".',
       presetDefaultName: 'Preset',
-      moduleReset: 'Current generator reset.',
+      moduleReset: 'Loaded sample template for this tool.',
+      moduleCleared: 'Tool cleared to a blank form.',
       loadBtn: 'Load',
       deleteBtn: 'Delete',
       copyBtn: 'Copy',
@@ -149,10 +196,21 @@
       cmdBlockBadge: 'Command Block required',
       noLore: 'No lore lines yet. Click "+ Add lore line".',
       noAttrs: 'No custom attributes yet. Click "+ Add attribute".',
-      itemsCount: (shown, total) => `Items: ${shown} / ${total}`,
+      itemsCount: (shown, total) => `Items listed: ${shown} / ${total}`,
       noItemsFound: 'No matching items in the catalog.',
+      notOnList: 'Not on the list?',
       useCustomIdBtn: (id) => `Use custom ID: minecraft:${id}`,
       customIdApplied: (id) => `Custom ID applied: minecraft:${id}`,
+      stepCounter: (cur, tot) => `Step ${cur} of ${tot}`,
+      nextBtn: 'Next',
+      finishBtn: 'Finish',
+      copyFinalBtn: 'Copy command',
+      moduleHeaders: {
+        item: ['Items & Blocks (/give)', 'Configure your item step by step or jump directly to any stage.'],
+        book: ['Clickable Books (written_book)', 'Set up cover details, build interactive pages, and export your command.'],
+        sign: ['Signs (standing, wall, hanging)', 'Pick wood, edit 4 lines, and attach right-click commands.'],
+        chat: ['Chat, Titles & Actionbar', 'Choose a display mode and craft styled messages with click/hover events.']
+      },
       lineLabel: 'Line',
       pageLabel: 'Page',
       pageOf: (cur, tot) => `Page ${cur} of ${tot}`,
@@ -215,7 +273,13 @@
         hoverEntityType: 'Entity type',
         hoverEntityName: 'Entity name',
         emptySeg: '(empty)',
-        newLineTag: '↵ Newline'
+        newLineTag: '↵ Newline',
+        tipAddSeg: 'Adds another text piece with its own color, style, or click action.',
+        tipBold: 'Bold text',
+        tipItalic: 'Italic text',
+        tipUnderline: 'Underlined text',
+        tipStrike: 'Strikethrough text',
+        tipObf: 'Obfuscated (randomly scrambling characters)'
       },
       previewBadges: {
         item: 'Tooltip',
@@ -232,7 +296,7 @@
         chat: 'Chat/Title'
       },
       verInfoFormat: 'Format:',
-      verInfoServer: 'Server mode:',
+      verInfoServer: 'Engine:',
       btnInsertSampleText: '[Click here]',
       btnInsertSampleHover: 'Click to execute command'
     },
@@ -246,7 +310,8 @@
       presetDeleted: 'Proyecto eliminado.',
       presetEmpty: 'No hay proyectos guardados. Escribe un nombre arriba y pulsa "Guardar actual".',
       presetDefaultName: 'Proyecto',
-      moduleReset: 'Generador actual reiniciado.',
+      moduleReset: 'Plantilla de ejemplo cargada.',
+      moduleCleared: 'Herramienta limpiada a cero.',
       loadBtn: 'Cargar',
       deleteBtn: 'Eliminar',
       copyBtn: 'Copiar',
@@ -256,10 +321,21 @@
       cmdBlockBadge: 'Requiere Bloque de Comandos',
       noLore: 'Sin líneas de Lore. Pulsa "+ Añadir línea".',
       noAttrs: 'Sin atributos personalizados. Pulsa "+ Añadir atributo".',
-      itemsCount: (shown, total) => `Objetos: ${shown} / ${total}`,
+      itemsCount: (shown, total) => `Objetos listados: ${shown} / ${total}`,
       noItemsFound: 'No se encontraron objetos en la lista.',
+      notOnList: '¿No está en la lista?',
       useCustomIdBtn: (id) => `Usar ID personalizado: minecraft:${id}`,
       customIdApplied: (id) => `ID aplicado: minecraft:${id}`,
+      stepCounter: (cur, tot) => `Paso ${cur} de ${tot}`,
+      nextBtn: 'Siguiente',
+      finishBtn: 'Finalizar',
+      copyFinalBtn: 'Copiar comando',
+      moduleHeaders: {
+        item: ['Objetos y bloques (/give)', 'Configura tu objeto paso a paso o salta a cualquier etapa.'],
+        book: ['Libros clicables (written_book)', 'Configura la portada, diseña páginas interactivas y genera el comando.'],
+        sign: ['Carteles (pie, pared, colgantes)', 'Elige la madera, edita 4 líneas y añade comandos al hacer clic.'],
+        chat: ['Chat, Títulos y Actionbar', 'Elige el modo y redacta mensajes con colores, clics y tooltips.']
+      },
       lineLabel: 'Línea',
       pageLabel: 'Página',
       pageOf: (cur, tot) => `Página ${cur} de ${tot}`,
@@ -322,7 +398,13 @@
         hoverEntityType: 'Tipo de entidad',
         hoverEntityName: 'Nombre de entidad',
         emptySeg: '(vacío)',
-        newLineTag: '↵ Salto'
+        newLineTag: '↵ Salto',
+        tipAddSeg: 'Añade otro segmento de texto con su propio color, estilo o acción.',
+        tipBold: 'Negrita',
+        tipItalic: 'Cursiva',
+        tipUnderline: 'Subrayado',
+        tipStrike: 'Tachado',
+        tipObf: 'Texto ofuscado (caracteres cambiantes)'
       },
       previewBadges: {
         item: 'Tooltip',
@@ -339,137 +421,14 @@
         chat: 'Chat/Título'
       },
       verInfoFormat: 'Formato:',
-      verInfoServer: 'Servidor:',
+      verInfoServer: 'Motor:',
       btnInsertSampleText: '[Haz clic aquí]',
       btnInsertSampleHover: 'Haz clic para ejecutar el comando'
     }
   };
 
   /* ------------------------------------------------------------------------
-     2. WSTRZYKNIĘCIE STYLÓW CZYSTEJ LISTY PRZEDMIOTÓW (ZERO EMOTEK)
-     ------------------------------------------------------------------------ */
-  function injectItemListStyles() {
-    if (document.getElementById('mcgenCleanItemListCSS')) return;
-    const style = document.createElement('style');
-    style.id = 'mcgenCleanItemListCSS';
-    style.textContent = `
-      #itemInvGrid.mc-inv-grid {
-        display: grid !important;
-        grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)) !important;
-        gap: 6px !important;
-        max-height: 320px !important;
-        overflow-y: auto !important;
-        padding: 8px !important;
-        align-content: start !important;
-      }
-      .mc-item-list-meta {
-        grid-column: 1 / -1;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        flex-wrap: wrap;
-        padding: 2px 4px 4px;
-        font-size: 0.72rem;
-        color: var(--text-muted, #686e7e);
-      }
-      .mc-item-row {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        width: 100%;
-        padding: 7px 9px;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.09);
-        border-radius: 6px;
-        color: #f3f4f6;
-        font-family: inherit;
-        text-align: left;
-        cursor: pointer;
-        min-width: 0;
-        transition: background 0.14s ease, border-color 0.14s ease;
-      }
-      .mc-item-row:hover {
-        background: #232838;
-        border-color: rgba(255, 255, 255, 0.25);
-      }
-      .mc-item-row.active {
-        background: rgba(56, 189, 248, 0.16);
-        border-color: #38bdf8;
-        box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
-      }
-      .mc-item-bar {
-        width: 5px;
-        align-self: stretch;
-        min-height: 28px;
-        border-radius: 3px;
-        flex-shrink: 0;
-        opacity: 0.92;
-      }
-      .mc-item-row-main {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-        flex: 1;
-      }
-      .mc-item-row-name {
-        font-size: 0.79rem;
-        font-weight: 600;
-        color: #f3f4f6;
-        line-height: 1.25;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .mc-item-row-id {
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 0.67rem;
-        color: #7c8497;
-        line-height: 1.25;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .mc-item-row.active .mc-item-row-id {
-        color: #bae6fd;
-      }
-      .mc-item-custom-bar {
-        grid-column: 1 / -1;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        flex-wrap: wrap;
-        padding: 9px 11px;
-        border-radius: 6px;
-        background: rgba(56, 189, 248, 0.1);
-        border: 1px dashed rgba(56, 189, 248, 0.5);
-        font-size: 0.78rem;
-        color: #cbd5e1;
-      }
-      .mc-item-showcase-tag {
-        position: relative;
-        z-index: 1;
-        font-family: 'Pixelify Sans', 'JetBrains Mono', monospace;
-        font-size: 0.88rem;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        color: #f8fafc;
-        text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.85);
-        text-transform: uppercase;
-      }
-      @media (max-width: 560px) {
-        #itemInvGrid.mc-inv-grid {
-          grid-template-columns: 1fr !important;
-          max-height: 280px !important;
-        }
-      }
-    `;
-    document.head.appendChild(style);
-  }
-
-  /* ------------------------------------------------------------------------
-     3. STAN DOMYŚLNY APLIKACJI
+     3. STANY SZABLONOWE ORAZ STANY WYCZYSZCZONE DO ZERA
      ------------------------------------------------------------------------ */
   function createDefaultItemState() {
     return {
@@ -491,9 +450,6 @@
         [
           Engine.createDefaultSegment({ text: 'Wykuto w ', colorMode: 'mc', color: 'gray' }),
           Engine.createDefaultSegment({ text: 'Mecepy Studio', colorMode: 'mc', color: 'aqua', bold: true })
-        ],
-        [
-          Engine.createDefaultSegment({ text: 'Rzadki przedmiot serwerowy', colorMode: 'mc', color: 'gold' })
         ]
       ],
       enchants: [
@@ -502,6 +458,23 @@
         { id: 'mending', level: 1 }
       ],
       unbreakable: true,
+      customModelData: '',
+      hideFlags: [],
+      attributes: []
+    };
+  }
+
+  function createEmptyItemState() {
+    return {
+      target: '@p',
+      itemId: 'stone',
+      customItemId: '',
+      count: 1,
+      headOwner: '',
+      nameSegments: [Engine.createDefaultSegment({ text: '', colorMode: 'none' })],
+      loreLines: [],
+      enchants: [],
+      unbreakable: false,
       customModelData: '',
       hideFlags: [],
       attributes: []
@@ -557,6 +530,16 @@
     };
   }
 
+  function createEmptyBookState() {
+    return {
+      target: '@p',
+      title: '',
+      author: '',
+      generation: 0,
+      pages: [[Engine.createDefaultSegment({ text: '', colorMode: 'none' })]]
+    };
+  }
+
   function createDefaultSignState() {
     return {
       signMode: 'give_sign',
@@ -572,6 +555,20 @@
         [Engine.createDefaultSegment({ text: 'Kliknij PPM', colorMode: 'mc', color: 'aqua', italic: true, clickAction: 'run_command', clickValue: '/tp @s 0 100 0' })],
         []
       ],
+      backLines: [[], [], [], []]
+    };
+  }
+
+  function createEmptySignState() {
+    return {
+      signMode: 'give_sign',
+      target: '@p',
+      coords: '~ ~1 ~',
+      wood: 'oak',
+      waxed: false,
+      glowingFront: false,
+      glowingBack: false,
+      frontLines: [[], [], [], []],
       backLines: [[], [], [], []]
     };
   }
@@ -608,6 +605,19 @@
     };
   }
 
+  function createEmptyChatState(keepMode) {
+    return {
+      chatMode: keepMode || 'tellraw',
+      target: '@a',
+      includeTimes: false,
+      fadeIn: 10,
+      stay: 70,
+      fadeOut: 20,
+      segments: [Engine.createDefaultSegment({ text: '', colorMode: 'none' })],
+      subtitleSegments: [Engine.createDefaultSegment({ text: '', colorMode: 'none' })]
+    };
+  }
+
   function createFreshAppState() {
     return {
       versionId: Data.VERSIONS[0].id,
@@ -627,6 +637,7 @@
   let currentLang = loadLang();
 
   const ui = {
+    wizardStep: { item: 0, book: 0, sign: 0, chat: 0 },
     itemCat: 'all',
     itemSearch: '',
     enchantFilter: 'matching',
@@ -702,7 +713,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. POMOCNIKI DOM, ESCAPING, KOPIOWANIE I TOAST
+     5. POMOCNIKI DOM, ESCAPING, KOPIOWANIE, TOAST I PODPOWIEDZI (HOVER / HOLD)
      ------------------------------------------------------------------------ */
   const $ = (id) => document.getElementById(id);
 
@@ -753,6 +764,122 @@
     }
   }
 
+  function initFloatingTooltips() {
+    const tipEl = $('mcFloatingTip');
+    if (!tipEl) return;
+
+    let activeTarget = null;
+    let holdTimer = null;
+    let autoHideTimer = null;
+
+    function positionTip(anchorEl, pointerX, pointerY) {
+      const margin = 12;
+      const tipRect = tipEl.getBoundingClientRect();
+      let left;
+      let top;
+
+      if (typeof pointerX === 'number' && typeof pointerY === 'number') {
+        left = pointerX + 12;
+        top = pointerY + 16;
+      } else {
+        const rect = anchorEl.getBoundingClientRect();
+        left = rect.left + rect.width / 2 - tipRect.width / 2;
+        top = rect.top - tipRect.height - 10;
+        if (top < margin) top = rect.bottom + 10;
+      }
+
+      if (left + tipRect.width > global.innerWidth - margin) {
+        left = global.innerWidth - tipRect.width - margin;
+      }
+      if (left < margin) left = margin;
+      if (top + tipRect.height > global.innerHeight - margin) {
+        top = global.innerHeight - tipRect.height - margin;
+      }
+      if (top < margin) top = margin;
+
+      tipEl.style.left = `${Math.round(left)}px`;
+      tipEl.style.top = `${Math.round(top)}px`;
+    }
+
+    function showTip(el, px, py, autoHideMs) {
+      const text = el && el.getAttribute('data-tip');
+      if (!text) return;
+      activeTarget = el;
+      tipEl.textContent = text;
+      tipEl.setAttribute('aria-hidden', 'false');
+      tipEl.classList.add('visible');
+      positionTip(el, px, py);
+
+      if (autoHideTimer) clearTimeout(autoHideTimer);
+      if (autoHideMs) {
+        autoHideTimer = setTimeout(hideTip, autoHideMs);
+      }
+    }
+
+    function hideTip() {
+      activeTarget = null;
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (autoHideTimer) { clearTimeout(autoHideTimer); autoHideTimer = null; }
+      tipEl.classList.remove('visible');
+      tipEl.setAttribute('aria-hidden', 'true');
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      const el = e.target.closest('[data-tip]');
+      if (!el || el === activeTarget) return;
+      showTip(el, e.clientX, e.clientY);
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!activeTarget) return;
+      if (!e.target.closest('[data-tip]')) {
+        hideTip();
+        return;
+      }
+      positionTip(activeTarget, e.clientX, e.clientY);
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (!activeTarget) return;
+      if (!e.relatedTarget || !activeTarget.contains(e.relatedTarget)) {
+        hideTip();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const dot = e.target.closest('.tip-dot[data-tip]');
+      if (dot) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (activeTarget === dot) hideTip();
+        else showTip(dot, null, null, 4200);
+        return;
+      }
+      if (activeTarget) hideTip();
+    });
+
+    document.addEventListener('touchstart', (e) => {
+      const el = e.target.closest('[data-tip]');
+      if (!el) { hideTip(); return; }
+      if (holdTimer) clearTimeout(holdTimer);
+      const touch = e.touches && e.touches[0];
+      holdTimer = setTimeout(() => {
+        showTip(el, touch ? touch.clientX : null, touch ? touch.clientY - 26 : null, 3800);
+      }, 360);
+    }, { passive: true });
+
+    document.addEventListener('touchend', () => {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    }, { passive: true });
+
+    document.addEventListener('touchmove', () => {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (activeTarget) hideTip();
+    }, { passive: true });
+
+    global.addEventListener('scroll', hideTip, true);
+  }
+
   /* ------------------------------------------------------------------------
      6. JĘZYKI (PL / EN / ES)
      ------------------------------------------------------------------------ */
@@ -779,13 +906,118 @@
 
     if (rerenderAll) {
       renderGlobalMeta();
-      renderAllEditors();
+      renderWizardChrome();
+      renderActiveModuleEditor();
       updateAll();
     }
   }
 
   /* ------------------------------------------------------------------------
-     7. PODGLĄD SEGMENTÓW TEKSTU (HTML + HOVER/CLICK)
+     7. SILNIK KREATORA ETAPOWEGO (STEPPER + NAWIGACJA WSTECZ / DALEJ / ZAKOŃCZ)
+     ------------------------------------------------------------------------ */
+  function getStepsForModule(mod) {
+    return WIZARD_STEPS[mod] || WIZARD_STEPS.item;
+  }
+
+  function getCurrentStep() {
+    const mod = state.activeModule;
+    const steps = getStepsForModule(mod);
+    let idx = ui.wizardStep[mod] || 0;
+    if (idx < 0) idx = 0;
+    if (idx >= steps.length) idx = steps.length - 1;
+    ui.wizardStep[mod] = idx;
+    return idx;
+  }
+
+  function setWizardStep(stepIdx, scrollTop) {
+    const mod = state.activeModule;
+    const steps = getStepsForModule(mod);
+    const clamped = Math.max(0, Math.min(steps.length - 1, stepIdx));
+    ui.wizardStep[mod] = clamped;
+    renderWizardChrome();
+    updateAll();
+
+    if (scrollTop) {
+      const shell = document.querySelector('.wizard-shell');
+      if (shell && global.innerWidth < 1180) {
+        shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  function renderWizardChrome() {
+    const mod = state.activeModule;
+    const steps = getStepsForModule(mod);
+    const cur = getCurrentStep();
+    const lastIdx = steps.length - 1;
+    const isFinish = cur === lastIdx;
+    const tr = t();
+
+    // Nagłówek bieżącego narzędzia
+    const headPair = tr.moduleHeaders[mod] || tr.moduleHeaders.item;
+    $('wizardModuleTitle').textContent = headPair[0];
+    $('wizardModuleHint').textContent = headPair[1];
+
+    // Pasek kroków
+    const stepper = $('wizardStepper');
+    stepper.innerHTML = steps
+      .map((st, idx) => {
+        const label = st[currentLang] || st.pl;
+        const cls = idx === cur ? 'active' : (idx < cur ? 'done' : '');
+        const numText = idx < cur ? '✓' : String(idx + 1);
+        return `
+          <button type="button" class="wizard-step-btn ${cls}" data-go-step="${idx}" role="tab" aria-selected="${idx === cur}">
+            <span class="wizard-step-num">${numText}</span>
+            <span>${escapeHtml(label)}</span>
+          </button>
+        `;
+      })
+      .join('');
+
+    stepper.querySelectorAll('[data-go-step]').forEach((btn) => {
+      btn.addEventListener('click', () => setWizardStep(parseInt(btn.dataset.goStep, 10) || 0, false));
+    });
+
+    // Widoczność panelu modułu i konkretnego etapu
+    document.querySelectorAll('.gen-panel').forEach((panel) => {
+      const isActiveMod = panel.id === `panel-${mod}`;
+      panel.classList.toggle('active', isActiveMod && !isFinish);
+      if (isActiveMod) {
+        panel.querySelectorAll('.wizard-step[data-step]').forEach((stepEl) => {
+          const sNum = parseInt(stepEl.dataset.step, 10);
+          stepEl.classList.toggle('active', !isFinish && sNum === cur);
+        });
+      }
+    });
+
+    // Ekran końcowy z gotową komendą
+    $('wizardFinishPanel').classList.toggle('active', isFinish);
+
+    // Dolna nawigacja
+    $('btnWizardPrev').disabled = cur <= 0;
+    $('wizardStepCounter').textContent = tr.stepCounter(cur + 1, steps.length);
+
+    const nextBtn = $('btnWizardNext');
+    const nextLbl = $('btnWizardNextLabel');
+    const nextArr = $('btnWizardNextArrow');
+
+    if (isFinish) {
+      nextBtn.classList.add('is-finish');
+      nextLbl.textContent = tr.copyFinalBtn;
+      nextArr.textContent = '✓';
+    } else if (cur === lastIdx - 1) {
+      nextBtn.classList.add('is-finish');
+      nextLbl.textContent = tr.finishBtn;
+      nextArr.textContent = '→';
+    } else {
+      nextBtn.classList.remove('is-finish');
+      nextLbl.textContent = tr.nextBtn;
+      nextArr.textContent = '→';
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     8. PODGLĄD SEGMENTÓW TEKSTU (HTML + HOVER/CLICK)
      ------------------------------------------------------------------------ */
   function renderSegmentsHtml(segments, options) {
     const opts = options || {};
@@ -885,7 +1117,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. WSPÓLNY EDYTOR RICH TEXT
+     9. WSPÓLNY EDYTOR RICH TEXT
      ------------------------------------------------------------------------ */
   function renderRichTextEditor(cfg) {
     const container = $(cfg.containerId);
@@ -957,7 +1189,7 @@
 
     let colorPickerHtml = '';
     if (seg.colorMode === 'mc') {
-      colorPickerHtml = `<div class="rte-color-swatches">${Data.MC_COLORS.map((c) => `<button type="button" class="mc-swatch ${seg.color === c.id ? 'active' : ''}" data-rte-mc-color="${c.id}" style="background:${c.hex};" title="${escapeHtml(c.name)} (${c.id})"></button>`).join('')}</div>`;
+      colorPickerHtml = `<div class="rte-color-swatches">${Data.MC_COLORS.map((c) => `<button type="button" class="mc-swatch ${seg.color === c.id ? 'active' : ''}" data-rte-mc-color="${c.id}" style="background:${c.hex};" data-tip="${escapeHtml(c.name)} (${c.id})"></button>`).join('')}</div>`;
     } else if (seg.colorMode === 'hex') {
       colorPickerHtml = `
         <div class="rte-hex-row">
@@ -1019,7 +1251,7 @@
         <div class="rte-head">
           <span class="rte-title">${tr.segments} (${segments.length})</span>
           <div style="display:flex;gap:4px;flex-wrap:wrap;">
-            <button type="button" class="btn-link-subtle" data-rte-act="add">${tr.addSeg}</button>
+            <button type="button" class="btn-link-subtle" data-rte-act="add" data-tip="${escapeHtml(tr.tipAddSeg)}">${tr.addSeg}</button>
             <button type="button" class="btn-link-subtle" data-rte-act="dup">${tr.dupSeg}</button>
             <button type="button" class="btn-link-subtle" data-rte-act="left" ${activeIdx === 0 ? 'disabled style="opacity:0.4;"' : ''}>${tr.moveLeft}</button>
             <button type="button" class="btn-link-subtle" data-rte-act="right" ${activeIdx >= segments.length - 1 ? 'disabled style="opacity:0.4;"' : ''}>${tr.moveRight}</button>
@@ -1032,11 +1264,11 @@
           <div class="field">
             <span class="field-label">${tr.styles}</span>
             <div class="rte-style-bar">
-              <button type="button" class="rte-style-btn ${seg.bold ? 'active' : ''}" data-rte-toggle="bold" title="Bold"><b>${tr.bold}</b></button>
-              <button type="button" class="rte-style-btn ${seg.italic ? 'active' : ''}" data-rte-toggle="italic" title="Italic"><i>${tr.italic}</i></button>
-              <button type="button" class="rte-style-btn ${seg.underlined ? 'active' : ''}" data-rte-toggle="underlined" title="Underlined"><u>${tr.underlined}</u></button>
-              <button type="button" class="rte-style-btn ${seg.strikethrough ? 'active' : ''}" data-rte-toggle="strikethrough" title="Strikethrough"><s>${tr.strikethrough}</s></button>
-              <button type="button" class="rte-style-btn ${seg.obfuscated ? 'active' : ''}" data-rte-toggle="obfuscated" title="Obfuscated">${tr.obfuscated}</button>
+              <button type="button" class="rte-style-btn ${seg.bold ? 'active' : ''}" data-rte-toggle="bold" data-tip="${escapeHtml(tr.tipBold)}"><b>${tr.bold}</b></button>
+              <button type="button" class="rte-style-btn ${seg.italic ? 'active' : ''}" data-rte-toggle="italic" data-tip="${escapeHtml(tr.tipItalic)}"><i>${tr.italic}</i></button>
+              <button type="button" class="rte-style-btn ${seg.underlined ? 'active' : ''}" data-rte-toggle="underlined" data-tip="${escapeHtml(tr.tipUnderline)}"><u>${tr.underlined}</u></button>
+              <button type="button" class="rte-style-btn ${seg.strikethrough ? 'active' : ''}" data-rte-toggle="strikethrough" data-tip="${escapeHtml(tr.tipStrike)}"><s>${tr.strikethrough}</s></button>
+              <button type="button" class="rte-style-btn ${seg.obfuscated ? 'active' : ''}" data-rte-toggle="obfuscated" data-tip="${escapeHtml(tr.tipObf)}">${tr.obfuscated}</button>
             </div>
           </div>
         </div>
@@ -1186,7 +1418,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. MODUŁ 1: PRZEDMIOTY (/give) — CZYSTA LISTA TEKSTOWA BEZ EMOTEK
+     10. MODUŁ 1: PRZEDMIOTY (/give) — IKONKI SVG + NAZWA + ID
      ------------------------------------------------------------------------ */
   function renderItemModule() {
     const it = state.item;
@@ -1197,7 +1429,7 @@
     $('itemUnbreakable').checked = Boolean(it.unbreakable);
     $('itemCustomModelData').value = it.customModelData || '';
 
-    const activeId = (it.customItemId || it.itemId || 'diamond_sword').replace(/^minecraft:/, '');
+    const activeId = (it.customItemId || it.itemId || 'stone').replace(/^minecraft:/, '');
     $('itemSelectedBadge').textContent = activeId;
     $('itemHeadWrap').style.display = activeId === 'player_head' ? 'flex' : 'none';
 
@@ -1246,11 +1478,10 @@
     const parts = [];
     parts.push(`<div class="mc-item-list-meta"><span>${escapeHtml(t().itemsCount(filtered.length, Data.ITEMS.length))}</span></div>`);
 
-    // Jeśli użytkownik wpisał ID, którego dokładnie nie ma w katalogu — szybki przycisk użycia własnego ID
     if (qIdCandidate.length >= 2 && !Data.getItem(qIdCandidate)) {
       parts.push(`
         <div class="mc-item-custom-bar">
-          <span>${filtered.length === 0 ? escapeHtml(t().noItemsFound) : 'Nie ma na liście?'}</span>
+          <span>${filtered.length === 0 ? escapeHtml(t().noItemsFound) : escapeHtml(t().notOnList)}</span>
           <button type="button" class="mc-btn mc-btn-sm mc-btn-green" data-use-custom-id="${escapeHtml(qIdCandidate)}">
             ${escapeHtml(t().useCustomIdBtn(qIdCandidate))}
           </button>
@@ -1263,9 +1494,10 @@
       const item = filtered[i];
       const isActive = !activeCustom && state.item.itemId === item.id;
       const displayName = Data.getItemDisplayName ? Data.getItemDisplayName(item, currentLang) : item.name;
+      const iconHtml = Data.getItemIconSvg ? Data.getItemIconSvg(item, 19) : '';
       parts.push(`
-        <button type="button" class="mc-item-row ${isActive ? 'active' : ''}" data-pick-item="${item.id}" title="${escapeHtml(displayName)} (minecraft:${item.id})">
-          <span class="mc-item-bar" style="background:${item.tint || '#64748b'};"></span>
+        <button type="button" class="mc-item-row ${isActive ? 'active' : ''}" data-pick-item="${item.id}" data-tip="${escapeHtml(displayName)} (minecraft:${item.id})">
+          <span class="mc-item-icon-box">${iconHtml}</span>
           <span class="mc-item-row-main">
             <span class="mc-item-row-name">${escapeHtml(displayName)}</span>
             <span class="mc-item-row-id">minecraft:${item.id}</span>
@@ -1381,7 +1613,7 @@
         const lvl = activeMap.get(enc.id) || 0;
         return `
           <div class="enchant-row ${lvl > 0 ? 'active' : ''} ${enc.curse ? 'is-curse' : ''}" data-ench-row="${enc.id}">
-            <div class="enchant-info" data-ench-toggle="${enc.id}">
+            <div class="enchant-info" data-ench-toggle="${enc.id}" data-tip="Kliknij, aby włączyć/wyłączyć zaklęcie ${escapeHtml(enc.name)} (maks. w grze: ${enc.maxVanilla}, w komendzie do 255).">
               <span class="enchant-name">${escapeHtml(enc.name)}</span>
               <span class="enchant-meta">${enc.id} • max ${enc.maxVanilla}</span>
             </div>
@@ -1439,7 +1671,7 @@
   function renderHideFlagsGrid() {
     const grid = $('itemHideFlagsGrid');
     grid.innerHTML = Data.HIDE_FLAGS.map(
-      (f) => `<label class="check-pill"><input type="checkbox" data-hide-flag="${f.id}" ${state.item.hideFlags.includes(f.id) ? 'checked' : ''} /><span>${escapeHtml(f.label)}</span></label>`
+      (f) => `<label class="check-pill" ${f.tip ? `data-tip="${escapeHtml(f.tip)}"` : ''}><input type="checkbox" data-hide-flag="${f.id}" ${state.item.hideFlags.includes(f.id) ? 'checked' : ''} /><span>${escapeHtml(f.label)}</span></label>`
     ).join('');
 
     grid.querySelectorAll('[data-hide-flag]').forEach((cb) => {
@@ -1501,7 +1733,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. MODUŁ 2: KSIĄŻKI, MODUŁ 3: TABLICZKI, MODUŁ 4: CZAT
+     11. MODUŁ 2: KSIĄŻKI, MODUŁ 3: TABLICZKI, MODUŁ 4: CZAT
      ------------------------------------------------------------------------ */
   function renderBookModule() {
     const bk = state.book;
@@ -1632,25 +1864,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     11. PODGLĄDY MINECRAFTA I KOMPILACJA KOMEND
+     12. PODGLĄDY MINECRAFTA I KOMPILACJA KOMEND
      ------------------------------------------------------------------------ */
-  function makeItemShortTag(id) {
-    const clean = String(id || 'item').replace(/^minecraft:/, '');
-    const words = clean.split('_').filter(Boolean);
-    if (words.length === 1) return words[0].slice(0, 4).toUpperCase();
-    return words.slice(0, 2).map((w) => w.slice(0, 2)).join('').toUpperCase();
-  }
-
   function renderItemPreview() {
     const it = state.item;
-    const activeId = (it.customItemId || it.itemId || 'diamond_sword').replace(/^minecraft:/, '');
+    const activeId = (it.customItemId || it.itemId || 'stone').replace(/^minecraft:/, '');
     const meta = Data.getItem(activeId);
 
     const iconEl = $('prevItemIcon');
-    iconEl.className = 'mc-item-showcase-tag';
-    iconEl.textContent = makeItemShortTag(activeId);
+    iconEl.innerHTML = Data.getItemIconSvg ? Data.getItemIconSvg(meta || activeId, 34) : '';
     $('prevItemTint').style.background = meta ? meta.tint : '#38bdf8';
-    $('prevItemTint').style.opacity = '0.32';
     $('prevItemGlint').style.display = it.enchants.length > 0 || activeId === 'enchanted_golden_apple' || activeId === 'nether_star' ? 'block' : 'none';
     $('prevItemCount').textContent = it.count > 1 ? String(it.count) : '';
 
@@ -1819,9 +2042,17 @@
 
   function renderCommandOutput(compiled) {
     const stats = Engine.getCommandStats(compiled.commands);
+    const statusText = `${stats.maxLength} / ${stats.chatLimit} • ${stats.needsCommandBlock ? t().cmdBlockBadge : t().chatOkBadge}`;
+
     const charBadge = $('outputCharBadge');
-    charBadge.textContent = `${stats.maxLength} / ${stats.chatLimit} • ${stats.needsCommandBlock ? t().cmdBlockBadge : t().chatOkBadge}`;
+    charBadge.textContent = statusText;
     charBadge.classList.toggle('is-over', stats.needsCommandBlock);
+
+    const quickBadge = $('previewCharQuick');
+    if (quickBadge) {
+      quickBadge.textContent = `${stats.maxLength} / ${stats.chatLimit}`;
+      quickBadge.classList.toggle('is-over', stats.needsCommandBlock);
+    }
 
     const codeList = $('outputCodeList');
     codeList.innerHTML = compiled.commands
@@ -1842,21 +2073,26 @@
     });
 
     const alerts = [];
-    if (stats.needsCommandBlock) alerts.push(`<div class="alert-warn">⚠️ ${escapeHtml(t().chatLimitWarn)}</div>`);
-    (compiled.warnings || []).forEach((w) => alerts.push(`<div class="alert-warn">⚠️ ${escapeHtml(w)}</div>`));
-    (compiled.notes || []).forEach((n) => alerts.push(`<div class="alert-note">ℹ️ ${escapeHtml(n)}</div>`));
+    if (stats.needsCommandBlock) alerts.push(`<div class="alert-warn">${escapeHtml(t().chatLimitWarn)}</div>`);
+    (compiled.warnings || []).forEach((w) => alerts.push(`<div class="alert-warn">${escapeHtml(w)}</div>`));
+    (compiled.notes || []).forEach((n) => alerts.push(`<div class="alert-note">${escapeHtml(n)}</div>`));
     $('outputAlerts').innerHTML = alerts.join('');
   }
 
   /* ------------------------------------------------------------------------
-     12. GLOBALNY PASEK, PRESETY I TŁO KOSMOSU
+     13. GLOBALNY PASEK, SYNCHRONIZACJA WERSJI/SILNIKA, PRESETY I TŁO
      ------------------------------------------------------------------------ */
   function renderGlobalMeta() {
     const ver = Data.getVersion(state.versionId);
     const srv = Data.getServerMode(state.serverModeId);
 
-    $('selectMcVersion').innerHTML = Data.VERSIONS.map((v) => `<option value="${v.id}" ${v.id === state.versionId ? 'selected' : ''}>${escapeHtml(v.label)}</option>`).join('');
-    $('selectServerMode').innerHTML = Data.SERVER_MODES.map((m) => `<option value="${m.id}" ${m.id === state.serverModeId ? 'selected' : ''}>${escapeHtml(m.label)}</option>`).join('');
+    const verOpts = Data.VERSIONS.map((v) => `<option value="${v.id}" ${v.id === state.versionId ? 'selected' : ''}>${escapeHtml(v.label)}</option>`).join('');
+    const srvOpts = Data.SERVER_MODES.map((m) => `<option value="${m.id}" ${m.id === state.serverModeId ? 'selected' : ''}>${escapeHtml(m.label)}</option>`).join('');
+
+    $('selectMcVersion').innerHTML = verOpts;
+    $('selectServerMode').innerHTML = srvOpts;
+    if ($('finishMcVersion')) $('finishMcVersion').innerHTML = verOpts;
+    if ($('finishServerMode')) $('finishServerMode').innerHTML = srvOpts;
 
     $('headerVersionPill').textContent = ver.shortLabel;
     $('headerServerPill').textContent = srv.shortLabel;
@@ -1869,12 +2105,25 @@
     `;
   }
 
+  function setVersion(newVerId) {
+    state.versionId = newVerId;
+    renderGlobalMeta();
+    if (state.activeModule === 'sign') renderSignModule();
+    updateAll();
+  }
+
+  function setServerMode(newSrvId) {
+    state.serverModeId = newSrvId;
+    renderGlobalMeta();
+    updateAll();
+  }
+
   function switchModule(modId) {
     if (!['item', 'book', 'sign', 'chat'].includes(modId)) return;
     state.activeModule = modId;
     document.querySelectorAll('.module-btn[data-module]').forEach((btn) => btn.classList.toggle('active', btn.dataset.module === modId));
-    document.querySelectorAll('.gen-panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${modId}`));
     renderActiveModuleEditor();
+    renderWizardChrome();
     updateAll();
   }
 
@@ -1885,11 +2134,10 @@
     else renderChatModule();
   }
 
-  function renderAllEditors() {
-    renderItemModule();
-    renderBookModule();
-    renderSignModule();
-    renderChatModule();
+  function copyCurrentCommands() {
+    const cmds = ui.lastCompiled.commands || [];
+    if (!cmds.length) return;
+    copyText(cmds.join('\n'), cmds.length > 1 ? t().copiedAll : t().copiedCmd);
   }
 
   function renderPresetsModal() {
@@ -1925,6 +2173,7 @@
         if (p.versionId && Data.VERSIONS.some((v) => v.id === p.versionId)) state.versionId = p.versionId;
         if (p.serverModeId && Data.SERVER_MODES.some((m) => m.id === p.serverModeId)) state.serverModeId = p.serverModeId;
         state[p.module] = JSON.parse(JSON.stringify(p.data));
+        ui.wizardStep[p.module] = 0;
         renderGlobalMeta();
         switchModule(p.module);
         closePresetsModal();
@@ -2043,21 +2292,13 @@
   }
 
   /* ------------------------------------------------------------------------
-     13. PODPIĘCIE ZDARZEŃ INTERFEJSU (w tym delegacja na liście 650+ itemów)
+     14. PODPIĘCIE ZDARZEŃ INTERFEJSU
      ------------------------------------------------------------------------ */
   function bindEvents() {
-    $('selectMcVersion').addEventListener('change', (e) => {
-      state.versionId = e.target.value;
-      renderGlobalMeta();
-      if (state.activeModule === 'sign') renderSignModule();
-      updateAll();
-    });
-
-    $('selectServerMode').addEventListener('change', (e) => {
-      state.serverModeId = e.target.value;
-      renderGlobalMeta();
-      updateAll();
-    });
+    $('selectMcVersion').addEventListener('change', (e) => setVersion(e.target.value));
+    $('selectServerMode').addEventListener('change', (e) => setServerMode(e.target.value));
+    if ($('finishMcVersion')) $('finishMcVersion').addEventListener('change', (e) => setVersion(e.target.value));
+    if ($('finishServerMode')) $('finishServerMode').addEventListener('change', (e) => setServerMode(e.target.value));
 
     document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
       btn.addEventListener('click', () => applyLanguage(btn.dataset.lang, true));
@@ -2067,7 +2308,70 @@
       btn.addEventListener('click', () => switchModule(btn.dataset.module));
     });
 
-    // Delegacja kliknięć w liście przedmiotów (błyskawiczne działanie dla 650+ pozycji)
+    // Nawigacja etapowa (Wstecz / Dalej / Zakończ)
+    $('btnWizardPrev').addEventListener('click', () => setWizardStep(getCurrentStep() - 1, true));
+    $('btnWizardNext').addEventListener('click', () => {
+      const steps = getStepsForModule(state.activeModule);
+      const cur = getCurrentStep();
+      if (cur >= steps.length - 1) {
+        copyCurrentCommands();
+      } else {
+        setWizardStep(cur + 1, true);
+      }
+    });
+
+    if ($('btnJumpToFinish')) {
+      $('btnJumpToFinish').addEventListener('click', () => {
+        const steps = getStepsForModule(state.activeModule);
+        setWizardStep(steps.length - 1, true);
+      });
+    }
+    if ($('btnQuickCopyCmd')) {
+      $('btnQuickCopyCmd').addEventListener('click', copyCurrentCommands);
+    }
+
+    // Przycisk "Wyczyść do zera" (usuwa domyślny szablon w aktywnym narzędziu)
+    $('btnClearToEmpty').addEventListener('click', () => {
+      const mod = state.activeModule;
+      if (mod === 'item') {
+        state.item = createEmptyItemState();
+        ui.activeLoreIdx = 0;
+        ui.itemSearch = '';
+        $('itemSearch').value = '';
+      } else if (mod === 'book') {
+        state.book = createEmptyBookState();
+        ui.activeBookPage = 0;
+      } else if (mod === 'sign') {
+        state.sign = createEmptySignState();
+        ui.activeSignSide = 'front';
+        ui.activeSignLine = 0;
+      } else {
+        state.chat = createEmptyChatState(state.chat.chatMode);
+      }
+      ui.wizardStep[mod] = 0;
+      Object.keys(ui.rteSegIdx).forEach((k) => { ui.rteSegIdx[k] = 0; });
+      renderActiveModuleEditor();
+      renderWizardChrome();
+      updateAll();
+      showToast(t().moduleCleared);
+    });
+
+    // Przycisk "Wczytaj szablon"
+    $('btnResetModule').addEventListener('click', () => {
+      const mod = state.activeModule;
+      if (mod === 'item') { state.item = createDefaultItemState(); ui.activeLoreIdx = 0; }
+      else if (mod === 'book') { state.book = createDefaultBookState(); ui.activeBookPage = 0; }
+      else if (mod === 'sign') { state.sign = createDefaultSignState(); ui.activeSignSide = 'front'; ui.activeSignLine = 0; }
+      else { state.chat = createDefaultChatState(); }
+      ui.wizardStep[mod] = 0;
+      Object.keys(ui.rteSegIdx).forEach((k) => { ui.rteSegIdx[k] = 0; });
+      renderActiveModuleEditor();
+      renderWizardChrome();
+      updateAll();
+      showToast(t().moduleReset);
+    });
+
+    // Delegacja kliknięć w liście przedmiotów
     $('itemInvGrid').addEventListener('click', (e) => {
       const customBtn = e.target.closest('[data-use-custom-id]');
       if (customBtn) {
@@ -2225,7 +2529,18 @@
     });
     for (let i = 0; i < 4; i++) {
       const lineEl = $(`prevSignLine${i}`);
-      if (lineEl) lineEl.addEventListener('click', () => { ui.activeSignLine = i; ui.rteSegIdx.signLine = 0; renderSignModule(); updateAll(); });
+      if (lineEl) {
+        lineEl.addEventListener('click', () => {
+          ui.activeSignLine = i;
+          ui.rteSegIdx.signLine = 0;
+          if (state.activeModule === 'sign' && getCurrentStep() !== 1) {
+            ui.wizardStep.sign = 1;
+            renderWizardChrome();
+          }
+          renderSignModule();
+          updateAll();
+        });
+      }
     }
 
     // --- CHAT / TITLE ---
@@ -2260,11 +2575,7 @@
     });
 
     // --- KOMENDY I PRESETY ---
-    $('btnCopyAllCommands').addEventListener('click', () => {
-      const cmds = ui.lastCompiled.commands || [];
-      if (!cmds.length) return;
-      copyText(cmds.join('\n'), cmds.length > 1 ? t().copiedAll : t().copiedCmd);
-    });
+    $('btnCopyAllCommands').addEventListener('click', copyCurrentCommands);
     $('btnCopyCmdBlock').addEventListener('click', () => copyText(Engine.getCommandBlockGive(state.serverModeId), t().copiedCmdBlock));
     $('btnOpenPresets').addEventListener('click', openPresetsModal);
     $('btnQuickSavePreset').addEventListener('click', openPresetsModal);
@@ -2272,27 +2583,15 @@
     $('btnSavePresetConfirm').addEventListener('click', saveCurrentAsPreset);
     $('presetNameInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveCurrentAsPreset(); });
     $('modalPresets').addEventListener('click', (e) => { if (e.target === $('modalPresets')) closePresetsModal(); });
-
-    $('btnResetModule').addEventListener('click', () => {
-      if (state.activeModule === 'item') { state.item = createDefaultItemState(); ui.activeLoreIdx = 0; }
-      else if (state.activeModule === 'book') { state.book = createDefaultBookState(); ui.activeBookPage = 0; }
-      else if (state.activeModule === 'sign') { state.sign = createDefaultSignState(); ui.activeSignSide = 'front'; ui.activeSignLine = 0; }
-      else { state.chat = createDefaultChatState(); }
-      Object.keys(ui.rteSegIdx).forEach((k) => { ui.rteSegIdx[k] = 0; });
-      renderActiveModuleEditor();
-      updateAll();
-      showToast(t().moduleReset);
-    });
-
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePresetsModal(); });
   }
 
   /* ------------------------------------------------------------------------
-     14. START APLIKACJI
+     15. START APLIKACJI
      ------------------------------------------------------------------------ */
   function init() {
-    injectItemListStyles();
     initSpaceCanvas();
+    initFloatingTooltips();
     bindEvents();
     applyLanguage(currentLang, false);
     renderGlobalMeta();
