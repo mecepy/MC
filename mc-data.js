@@ -1,18 +1,30 @@
 /* ==========================================================================
-   MECEPY — Studio Komend Minecraft (Baza danych + czyste ikonki SVG)
+   MECEPY — Studio Komend Minecraft (Baza danych + Ikonki SVG + PL/EN/ES)
    Plik: mc-data.js
    Eksport globalny: window.MecepyMCData
    ========================================================================== */
 (function (global) {
   'use strict';
 
+  function loc(obj, field, lang) {
+    if (!obj) return '';
+    const l = (lang === 'en' || lang === 'es') ? lang : 'pl';
+    if (l === 'en' && obj[field + 'En'] !== undefined) return obj[field + 'En'];
+    if (l === 'es' && obj[field + 'Es'] !== undefined) return obj[field + 'Es'];
+    if (l === 'en' && obj.en !== undefined && (field === 'label' || field === 'name' || field === 'pl')) return obj.en;
+    if (l === 'es' && obj.es !== undefined && (field === 'label' || field === 'name' || field === 'pl')) return obj.es;
+    return obj[field] !== undefined ? obj[field] : (obj.pl || obj.label || obj.name || '');
+  }
+
   /* ------------------------------------------------------------------------
-     1. PROGI WERSJI MINECRAFT JAVA EDITION
+     1. PROGI WERSJI MINECRAFT JAVA EDITION (PL / EN / ES)
      ------------------------------------------------------------------------ */
   const VERSIONS = [
     {
       id: '1.21.5+',
       label: '1.21.5 – 26.x (Najnowsza)',
+      labelEn: '1.21.5 – 26.x (Latest)',
+      labelEs: '1.21.5 – 26.x (Última)',
       shortLabel: '1.21.5+',
       format: 'components-snbt',
       supportsHex: true,
@@ -25,11 +37,15 @@
       doubleSidedSigns: true,
       hangingSigns: true,
       glowingSigns: true,
-      notes: 'Natywne SNBT w tekstach, click_event / hover_event (snake_case), płaskie enchantments, tooltip_display.'
+      notes: 'Natywne SNBT w tekstach, click_event / hover_event (snake_case), płaskie enchantments, tooltip_display.',
+      notesEn: 'Native SNBT text components, click_event / hover_event (snake_case), flat enchantments, tooltip_display.',
+      notesEs: 'Texto nativo SNBT, click_event / hover_event (snake_case), encantamientos planos y tooltip_display.'
     },
     {
       id: '1.20.5',
       label: '1.20.5 – 1.21.4',
+      labelEn: '1.20.5 – 1.21.4',
+      labelEs: '1.20.5 – 1.21.4',
       shortLabel: '1.20.5–1.21.4',
       format: 'components-json',
       supportsHex: true,
@@ -42,11 +58,15 @@
       doubleSidedSigns: true,
       hangingSigns: true,
       glowingSigns: true,
-      notes: 'Komponenty przedmiotów [...], teksty w JSON, enchantments={levels:{...}}, clickEvent / hoverEvent.'
+      notes: 'Komponenty przedmiotów [...], teksty w JSON, enchantments={levels:{...}}, clickEvent / hoverEvent.',
+      notesEn: 'Item components [...], JSON text, enchantments={levels:{...}}, clickEvent / hoverEvent.',
+      notesEs: 'Componentes de objetos [...], texto JSON, enchantments={levels:{...}}, clickEvent / hoverEvent.'
     },
     {
       id: '1.20',
       label: '1.20 – 1.20.4',
+      labelEn: '1.20 – 1.20.4',
+      labelEs: '1.20 – 1.20.4',
       shortLabel: '1.20–1.20.4',
       format: 'nbt-1.20',
       supportsHex: true,
@@ -59,11 +79,15 @@
       doubleSidedSigns: true,
       hangingSigns: true,
       glowingSigns: true,
-      notes: 'Klasyczne NBT {...} dla przedmiotów + dwustronne tabliczki (front_text / back_text) i woskowanie.'
+      notes: 'Klasyczne NBT {...} dla przedmiotów + dwustronne tabliczki (front_text / back_text) i woskowanie.',
+      notesEn: 'Classic item NBT {...} + double-sided signs (front_text / back_text) and waxing.',
+      notesEs: 'NBT clásico {...} para objetos + carteles de doble cara (front_text / back_text) y encerado.'
     },
     {
       id: '1.16',
       label: '1.16 – 1.19.4',
+      labelEn: '1.16 – 1.19.4',
+      labelEs: '1.16 – 1.19.4',
       shortLabel: '1.16–1.19.4',
       format: 'nbt-1.16',
       supportsHex: true,
@@ -76,11 +100,15 @@
       doubleSidedSigns: false,
       hangingSigns: false,
       glowingSigns: true,
-      notes: 'Klasyczne NBT {...}, pełne kolory HEX #RRGGBB, tabliczki jednostronne (Text1–Text4).'
+      notes: 'Klasyczne NBT {...}, pełne kolory HEX #RRGGBB, tabliczki jednostronne (Text1–Text4).',
+      notesEn: 'Classic NBT {...}, full #RRGGBB HEX colors, single-sided signs (Text1–Text4).',
+      notesEs: 'NBT clásico {...}, colores HEX #RRGGBB completos y carteles de una sola cara (Text1–Text4).'
     },
     {
       id: '1.13',
       label: '1.13 – 1.15.2',
+      labelEn: '1.13 – 1.15.2',
+      labelEs: '1.13 – 1.15.2',
       shortLabel: '1.13–1.15.2',
       format: 'nbt-1.13',
       supportsHex: false,
@@ -93,11 +121,15 @@
       doubleSidedSigns: false,
       hangingSigns: false,
       glowingSigns: false,
-      notes: 'Klasyczne NBT {...}, brak HEX (automatyczna zamiana na 16 kolorów MC), hoverEvent.value.'
+      notes: 'Klasyczne NBT {...}, brak HEX (automatyczna zamiana na 16 kolorów MC), hoverEvent.value.',
+      notesEn: 'Classic NBT {...}, no HEX (auto-mapped to 16 MC colors), hoverEvent.value.',
+      notesEs: 'NBT clásico {...}, sin HEX (conversión automática a 16 colores MC) y hoverEvent.value.'
     },
     {
       id: '1.12',
       label: '1.8 – 1.12.2 (Klasyczna)',
+      labelEn: '1.8 – 1.12.2 (Legacy)',
+      labelEs: '1.8 – 1.12.2 (Clásica)',
       shortLabel: '1.8–1.12.2',
       format: 'nbt-1.12',
       supportsHex: false,
@@ -110,7 +142,9 @@
       doubleSidedSigns: false,
       hangingSigns: false,
       glowingSigns: false,
-      notes: 'Numeryczne ID enchantów (ench:[{id,lvl}]), kody § w nazwach itemów, JSON w czacie, książkach i tabliczkach.'
+      notes: 'Numeryczne ID enchantów (ench:[{id,lvl}]), kody § w nazwach itemów, JSON w czacie, książkach i tabliczkach.',
+      notesEn: 'Numeric enchant IDs (ench:[{id,lvl}]), § codes in item names, JSON in chat, books and signs.',
+      notesEs: 'IDs numéricos de encantamientos (ench:[{id,lvl}]), códigos § en objetos y JSON en chat, libros y carteles.'
     }
   ];
 
@@ -121,23 +155,35 @@
     {
       id: 'vanilla',
       label: 'Czysta Vanilla (Java)',
+      labelEn: 'Pure Vanilla (Java)',
+      labelEs: 'Vanilla Pura (Java)',
       shortLabel: 'Vanilla',
       prefix: '/',
-      desc: 'Standardowe komendy gry (/give, /setblock, /tellraw, /title) dla singleplayera, Realms i czystych serwerów.'
+      desc: 'Standardowe komendy gry (/give, /setblock, /tellraw, /title) dla singleplayera, Realms i czystych serwerów.',
+      descEn: 'Standard game commands (/give, /setblock, /tellraw, /title) for singleplayer, Realms and vanilla servers.',
+      descEs: 'Comandos estándar (/give, /setblock, /tellraw, /title) para un jugador, Realms y servidores vanilla.'
     },
     {
       id: 'plugin_safe',
       label: 'Serwer z EssentialsX (/minecraft:)',
+      labelEn: 'EssentialsX Server (/minecraft:)',
+      labelEs: 'Servidor EssentialsX (/minecraft:)',
       shortLabel: 'EssentialsX Bypass',
       prefix: '/minecraft:',
-      desc: 'Wymusza prefiks /minecraft: (np. /minecraft:give), dzięki czemu EssentialsX nie przejmuje komendy i nie psuje zaawansowanych tagów NBT/komponentów.'
+      desc: 'Wymusza prefiks /minecraft:, dzięki czemu EssentialsX nie przejmuje komendy i nie psuje zaawansowanych tagów NBT/komponentów.',
+      descEn: 'Forces the /minecraft: prefix so EssentialsX does not override the command or strip advanced NBT/components.',
+      descEs: 'Fuerza el prefijo /minecraft: para que EssentialsX no intercepte el comando ni rompa los tags NBT/componentes.'
     },
     {
       id: 'essentials',
       label: 'Natywna składnia EssentialsX',
+      labelEn: 'Native EssentialsX Syntax',
+      labelEs: 'Sintaxis nativa EssentialsX',
       shortLabel: 'EssentialsX',
       prefix: '/essentials:',
-      desc: 'Dla przedmiotów generuje krótką komendę /essentials:give (name:, lore:, enchant:poziom, kody & i &#HEX). Dla książek/tabliczek/czatu automatycznie używa /minecraft:.'
+      desc: 'Dla przedmiotów generuje krótką komendę /essentials:give (name:, lore:, kody & i &#HEX). Dla reszty używa bezpiecznego /minecraft:.',
+      descEn: 'Generates short /essentials:give syntax for items (name:, lore:, & / &#HEX). Uses safe /minecraft: for other modules.',
+      descEs: 'Genera comandos cortos /essentials:give para objetos (name:, lore:, códigos & y &#HEX). Usa /minecraft: en el resto.'
     }
   ];
 
@@ -145,26 +191,26 @@
      3. 16 KLASYCZNYCH KOLORÓW MINECRAFTA
      ------------------------------------------------------------------------ */
   const MC_COLORS = [
-    { id: 'black',        name: 'Czarny',            hex: '#000000', code: '0' },
-    { id: 'dark_blue',    name: 'Ciemnoniebieski',   hex: '#0000AA', code: '1' },
-    { id: 'dark_green',   name: 'Ciemnozielony',     hex: '#00AA00', code: '2' },
-    { id: 'dark_aqua',    name: 'Ciemny morski',     hex: '#00AAAA', code: '3' },
-    { id: 'dark_red',     name: 'Ciemnoczerwony',    hex: '#AA0000', code: '4' },
-    { id: 'dark_purple',  name: 'Ciemnofioletowy',   hex: '#AA00AA', code: '5' },
-    { id: 'gold',         name: 'Złoty',             hex: '#FFAA00', code: '6' },
-    { id: 'gray',         name: 'Szary',             hex: '#AAAAAA', code: '7' },
-    { id: 'dark_gray',    name: 'Ciemnoszary',       hex: '#555555', code: '8' },
-    { id: 'blue',         name: 'Niebieski',         hex: '#5555FF', code: '9' },
-    { id: 'green',        name: 'Zielony',           hex: '#55FF55', code: 'a' },
-    { id: 'aqua',         name: 'Jasnoniebieski',    hex: '#55FFFF', code: 'b' },
-    { id: 'red',          name: 'Czerwony',          hex: '#FF5555', code: 'c' },
-    { id: 'light_purple', name: 'Jasnofioletowy',    hex: '#FF55FF', code: 'd' },
-    { id: 'yellow',       name: 'Żółty',             hex: '#FFFF55', code: 'e' },
-    { id: 'white',        name: 'Biały',             hex: '#FFFFFF', code: 'f' }
+    { id: 'black',        name: 'Czarny',          nameEn: 'Black',        nameEs: 'Negro',          hex: '#000000', code: '0' },
+    { id: 'dark_blue',    name: 'Ciemnoniebieski', nameEn: 'Dark Blue',    nameEs: 'Azul oscuro',    hex: '#0000AA', code: '1' },
+    { id: 'dark_green',   name: 'Ciemnozielony',   nameEn: 'Dark Green',   nameEs: 'Verde oscuro',   hex: '#00AA00', code: '2' },
+    { id: 'dark_aqua',    name: 'Ciemny morski',   nameEn: 'Dark Aqua',    nameEs: 'Aguamarina osc.', hex: '#00AAAA', code: '3' },
+    { id: 'dark_red',     name: 'Ciemnoczerwony',  nameEn: 'Dark Red',     nameEs: 'Rojo oscuro',    hex: '#AA0000', code: '4' },
+    { id: 'dark_purple',  name: 'Ciemnofioletowy', nameEn: 'Dark Purple',  nameEs: 'Morado oscuro',  hex: '#AA00AA', code: '5' },
+    { id: 'gold',         name: 'Złoty',           nameEn: 'Gold',         nameEs: 'Dorado',         hex: '#FFAA00', code: '6' },
+    { id: 'gray',         name: 'Szary',           nameEn: 'Gray',         nameEs: 'Gris',           hex: '#AAAAAA', code: '7' },
+    { id: 'dark_gray',    name: 'Ciemnoszary',     nameEn: 'Dark Gray',    nameEs: 'Gris oscuro',    hex: '#555555', code: '8' },
+    { id: 'blue',         name: 'Niebieski',       nameEn: 'Blue',         nameEs: 'Azul',           hex: '#5555FF', code: '9' },
+    { id: 'green',        name: 'Zielony',         nameEn: 'Green',        nameEs: 'Verde',          hex: '#55FF55', code: 'a' },
+    { id: 'aqua',         name: 'Jasnoniebieski',  nameEn: 'Aqua',         nameEs: 'Celeste',        hex: '#55FFFF', code: 'b' },
+    { id: 'red',          name: 'Czerwony',        nameEn: 'Red',          nameEs: 'Rojo',           hex: '#FF5555', code: 'c' },
+    { id: 'light_purple', name: 'Jasnofioletowy',  nameEn: 'Light Purple', nameEs: 'Magenta claro',  hex: '#FF55FF', code: 'd' },
+    { id: 'yellow',       name: 'Żółty',           nameEn: 'Yellow',       nameEs: 'Amarillo',       hex: '#FFFF55', code: 'e' },
+    { id: 'white',        name: 'Biały',           nameEn: 'White',        nameEs: 'Blanco',         hex: '#FFFFFF', code: 'f' }
   ];
 
   /* ------------------------------------------------------------------------
-     4. KATEGORIE I KATALOG PRZEDMIOTÓW / BLOKÓW (~650+ pozycji)
+     4. KATEGORIE I KATALOG PRZEDMIOTÓW / BLOKÓW
      ------------------------------------------------------------------------ */
   const ITEM_CATEGORIES = [
     { id: 'all',      label: 'Wszystkie',           labelEn: 'All',                labelEs: 'Todos' },
@@ -201,7 +247,7 @@
     );
   }
 
-  // --- A. BROŃ I NARZĘDZIA (6 materiałów) ---
+  // --- A. BROŃ I NARZĘDZIA ---
   const TOOL_TIERS = [
     ['netherite', 'Netherytowy', 'Netherytowa', '#716570'],
     ['diamond',   'Diamentowy',  'Diamentowa',  '#38bdf8'],
@@ -409,7 +455,7 @@
     ['resin_bricks', 'Żywiczne cegły (1.21.4+)', '#d96b27', 'block']
   ].forEach((x) => addItem(x[0], x[1], 'blocks', 'all', x[2], x[3] ? { svgType: x[3] } : null));
 
-  // --- D. DREWNO I ROŚLINY (12 gatunków) ---
+  // --- D. DREWNO I ROŚLINY ---
   const WOOD_FAMILIES = [
     { id: 'oak',      pl: 'Dębowy',     plF: 'Dębowa',      plP: 'Dębowe',      tint: '#b58d52', log: 'log',  wood: 'wood',   sapling: 'oak_sapling',     leaves: 'oak_leaves' },
     { id: 'spruce',   pl: 'Świerkowy',  plF: 'Świerkowa',   plP: 'Świerkowe',   tint: '#785532', log: 'log',  wood: 'wood',   sapling: 'spruce_sapling',  leaves: 'spruce_leaves' },
@@ -460,7 +506,7 @@
     ['wither_rose', 'Róża Withera', '#52525b']
   ].forEach((x) => addItem(x[0], x[1], 'wood', 'all', x[2], x[3] ? { svgType: x[3] } : null));
 
-  // --- E. BLOKI KOLOROWE (16 kolorów × 13 typów) ---
+  // --- E. BLOKI KOLOROWE ---
   const DYE_COLORS = [
     ['white',      'Biały',           'Biała',           'Białe',           '#f8fafc'],
     ['light_gray', 'Jasnoszary',      'Jasnoszara',      'Jasnoszare',      '#cbd5e1'],
@@ -571,7 +617,7 @@
     ['lightning_rod', 'Piorunochron', '#d97757']
   ].forEach((x) => addItem(x[0], x[1], 'redstone', 'all', x[2], x[3] ? { svgType: x[3] } : null));
 
-  // --- G. SUROWCE, PRZEDMIOTY UŻYTKOWE I RZADKIE ---
+  // --- G. SUROWCE I PRZEDMIOTY UŻYTKOWE ---
   [
     ['player_head', 'Głowa gracza (player_head)', '#f59e0b', { isHead: true, svgType: 'head' }],
     ['totem_of_undying', 'Totem nieśmiertelności', '#fbbf24', { svgType: 'star' }],
@@ -741,7 +787,7 @@
   ].forEach((x) => addItem(x[0], x[1], 'admin', 'all', x[2], { svgType: x[3] }));
 
   /* ------------------------------------------------------------------------
-     4B. CZYSTE IKONKI SVG DLA NAJWAŻNIEJSZYCH PRZEDMIOTÓW I BLOKÓW
+     4B. CZYSTE IKONKI SVG
      ------------------------------------------------------------------------ */
   const SVG_PATHS = {
     sword:
@@ -856,188 +902,236 @@
     const color = item && item.tint ? item.tint : '#94a3b8';
 
     if (!type || !SVG_PATHS[type]) {
-      // Dla mniej popularnych przedmiotów bez osobnej ikonki — czysty, dyskretny znacznik koloru
       return `<span class="mc-item-dot-fallback" style="background:${color};"></span>`;
     }
     return `<svg class="mc-item-svg" width="${px}" height="${px}" viewBox="0 0 24 24" aria-hidden="true" style="color:${color};">${SVG_PATHS[type]}</svg>`;
   }
 
   /* ------------------------------------------------------------------------
-     5. PEŁNA LISTA ZAKLĘĆ (42 oficjalne — z ID pod 1.12.2 i EssentialsX)
+     5. PEŁNA LISTA ZAKLĘĆ (42 OFICJALNE — PL / EN / ES)
      ------------------------------------------------------------------------ */
   const ENCHANTS = [
-    { id: 'sharpness',             name: 'Ostrość',                  maxVanilla: 5, legacyId: 16, essName: 'sharpness',             targets: ['sword', 'axe'] },
-    { id: 'smite',                 name: 'Pogromca nieumarłych',     maxVanilla: 5, legacyId: 17, essName: 'smite',                 targets: ['sword', 'axe', 'mace'] },
-    { id: 'bane_of_arthropods',    name: 'Zmora stawonogów',         maxVanilla: 5, legacyId: 18, essName: 'baneofarthropods',      targets: ['sword', 'axe', 'mace'] },
-    { id: 'knockback',             name: 'Odrzut',                   maxVanilla: 2, legacyId: 19, essName: 'knockback',             targets: ['sword'] },
-    { id: 'fire_aspect',           name: 'Zaklęty ogień',            maxVanilla: 2, legacyId: 20, essName: 'fireaspect',            targets: ['sword', 'mace'] },
-    { id: 'looting',               name: 'Grabież',                  maxVanilla: 3, legacyId: 21, essName: 'looting',               targets: ['sword'] },
-    { id: 'sweeping_edge',         name: 'Szerokie ostrze',          maxVanilla: 3, legacyId: 22, essName: 'sweeping',              targets: ['sword'] },
-    { id: 'density',               name: 'Gęstość (1.21+)',          maxVanilla: 5, legacyId: null, essName: 'density',             targets: ['mace'] },
-    { id: 'breach',                name: 'Przełamanie (1.21+)',      maxVanilla: 4, legacyId: null, essName: 'breach',              targets: ['mace'] },
-    { id: 'wind_burst',            name: 'Podmuch wiatru (1.21+)',   maxVanilla: 3, legacyId: null, essName: 'wind_burst',          targets: ['mace'] },
-    { id: 'efficiency',            name: 'Wydajność',                maxVanilla: 5, legacyId: 32, essName: 'efficiency',            targets: ['pickaxe', 'axe', 'tool'] },
-    { id: 'silk_touch',            name: 'Jedwabny dotyk',           maxVanilla: 1, legacyId: 33, essName: 'silktouch',             targets: ['pickaxe', 'axe', 'tool'] },
-    { id: 'fortune',               name: 'Szczęście',                maxVanilla: 3, legacyId: 35, essName: 'fortune',               targets: ['pickaxe', 'axe', 'tool'] },
-    { id: 'power',                 name: 'Moc',                      maxVanilla: 5, legacyId: 48, essName: 'power',                 targets: ['bow'] },
-    { id: 'punch',                 name: 'Uderzenie',                maxVanilla: 2, legacyId: 49, essName: 'punch',                 targets: ['bow'] },
-    { id: 'flame',                 name: 'Płomień',                  maxVanilla: 1, legacyId: 50, essName: 'flame',                 targets: ['bow'] },
-    { id: 'infinity',              name: 'Nieskończoność',           maxVanilla: 1, legacyId: 51, essName: 'infinity',              targets: ['bow'] },
-    { id: 'quick_charge',          name: 'Szybkie ładowanie',        maxVanilla: 3, legacyId: null, essName: 'quickcharge',         targets: ['crossbow'] },
-    { id: 'multishot',             name: 'Wielostrzał',              maxVanilla: 1, legacyId: null, essName: 'multishot',           targets: ['crossbow'] },
-    { id: 'piercing',              name: 'Przeszycie',               maxVanilla: 4, legacyId: null, essName: 'piercing',            targets: ['crossbow'] },
-    { id: 'loyalty',               name: 'Lojalność',                maxVanilla: 3, legacyId: null, essName: 'loyalty',             targets: ['trident'] },
-    { id: 'impaling',              name: 'Przebicie',                maxVanilla: 5, legacyId: null, essName: 'impaling',            targets: ['trident'] },
-    { id: 'riptide',               name: 'Torpeda',                  maxVanilla: 3, legacyId: null, essName: 'riptide',             targets: ['trident'] },
-    { id: 'channeling',            name: 'Porażenie',                maxVanilla: 1, legacyId: null, essName: 'channeling',          targets: ['trident'] },
-    { id: 'luck_of_the_sea',       name: 'Morska fortuna',           maxVanilla: 3, legacyId: 61, essName: 'luckofthesea',          targets: ['rod'] },
-    { id: 'lure',                  name: 'Przynęta',                 maxVanilla: 3, legacyId: 62, essName: 'lure',                  targets: ['rod'] },
-    { id: 'protection',            name: 'Ochrona',                  maxVanilla: 4, legacyId: 0,  essName: 'protection',            targets: ['armor', 'helmet', 'leggings', 'boots'] },
-    { id: 'fire_protection',       name: 'Ochrona przed ogniem',     maxVanilla: 4, legacyId: 1,  essName: 'fireprotection',        targets: ['armor', 'helmet', 'leggings', 'boots'] },
-    { id: 'feather_falling',       name: 'Powolne opadanie',         maxVanilla: 4, legacyId: 2,  essName: 'featherfalling',        targets: ['boots'] },
-    { id: 'blast_protection',      name: 'Ochrona przed wybuchem',   maxVanilla: 4, legacyId: 3,  essName: 'blastprotection',       targets: ['armor', 'helmet', 'leggings', 'boots'] },
-    { id: 'projectile_protection', name: 'Ochrona przed pociskami',  maxVanilla: 4, legacyId: 4,  essName: 'projectileprotection',  targets: ['armor', 'helmet', 'leggings', 'boots'] },
-    { id: 'respiration',           name: 'Oddychanie',               maxVanilla: 3, legacyId: 5,  essName: 'respiration',           targets: ['helmet'] },
-    { id: 'aqua_affinity',         name: 'Wydajność pod wodą',       maxVanilla: 1, legacyId: 6,  essName: 'aquaaffinity',          targets: ['helmet'] },
-    { id: 'thorns',                name: 'Ciernie',                  maxVanilla: 3, legacyId: 7,  essName: 'thorns',                targets: ['armor', 'helmet', 'leggings', 'boots'] },
-    { id: 'depth_strider',         name: 'Głębinowy wędrowiec',      maxVanilla: 3, legacyId: 8,  essName: 'depthstrider',          targets: ['boots'] },
-    { id: 'frost_walker',          name: 'Mroźny piechur',           maxVanilla: 2, legacyId: 9,  essName: 'frostwalker',           targets: ['boots'] },
-    { id: 'soul_speed',            name: 'Prędkość dusz',            maxVanilla: 3, legacyId: null, essName: 'soulspeed',           targets: ['boots'] },
-    { id: 'swift_sneak',           name: 'Szybkie skradanie',        maxVanilla: 3, legacyId: null, essName: 'swiftsneak',          targets: ['leggings'] },
-    { id: 'unbreaking',            name: 'Niezniszczalność',         maxVanilla: 3, legacyId: 34, essName: 'unbreaking',            targets: ['all'] },
-    { id: 'mending',               name: 'Naprawa',                  maxVanilla: 1, legacyId: 70, essName: 'mending',               targets: ['all'] },
-    { id: 'binding_curse',         name: 'Klątwa uwiązania',         maxVanilla: 1, legacyId: 10, essName: 'bindingcurse',          targets: ['armor', 'helmet', 'leggings', 'boots', 'elytra'], curse: true },
-    { id: 'vanishing_curse',       name: 'Klątwa znikania',          maxVanilla: 1, legacyId: 71, essName: 'vanishingcurse',        targets: ['all'], curse: true }
+    { id: 'sharpness',             name: 'Ostrość',                  nameEn: 'Sharpness',             nameEs: 'Filo',                      maxVanilla: 5, legacyId: 16, essName: 'sharpness',             targets: ['sword', 'axe'] },
+    { id: 'smite',                 name: 'Pogromca nieumarłych',     nameEn: 'Smite',                 nameEs: 'Castigo',                   maxVanilla: 5, legacyId: 17, essName: 'smite',                 targets: ['sword', 'axe', 'mace'] },
+    { id: 'bane_of_arthropods',    name: 'Zmora stawonogów',         nameEn: 'Bane of Arthropods',    nameEs: 'Perdición de artrópodos',   maxVanilla: 5, legacyId: 18, essName: 'baneofarthropods',      targets: ['sword', 'axe', 'mace'] },
+    { id: 'knockback',             name: 'Odrzut',                   nameEn: 'Knockback',             nameEs: 'Empuje',                    maxVanilla: 2, legacyId: 19, essName: 'knockback',             targets: ['sword'] },
+    { id: 'fire_aspect',           name: 'Zaklęty ogień',            nameEn: 'Fire Aspect',           nameEs: 'Aspecto ígneo',             maxVanilla: 2, legacyId: 20, essName: 'fireaspect',            targets: ['sword', 'mace'] },
+    { id: 'looting',               name: 'Grabież',                  nameEn: 'Looting',               nameEs: 'Saqueo',                    maxVanilla: 3, legacyId: 21, essName: 'looting',               targets: ['sword'] },
+    { id: 'sweeping_edge',         name: 'Szerokie ostrze',          nameEn: 'Sweeping Edge',         nameEs: 'Filo arrasador',            maxVanilla: 3, legacyId: 22, essName: 'sweeping',              targets: ['sword'] },
+    { id: 'density',               name: 'Gęstość (1.21+)',          nameEn: 'Density (1.21+)',       nameEs: 'Densidad (1.21+)',          maxVanilla: 5, legacyId: null, essName: 'density',             targets: ['mace'] },
+    { id: 'breach',                name: 'Przełamanie (1.21+)',      nameEn: 'Breach (1.21+)',        nameEs: 'Brecha (1.21+)',            maxVanilla: 4, legacyId: null, essName: 'breach',              targets: ['mace'] },
+    { id: 'wind_burst',            name: 'Podmuch wiatru (1.21+)',   nameEn: 'Wind Burst (1.21+)',    nameEs: 'Ráfaga de viento (1.21+)',  maxVanilla: 3, legacyId: null, essName: 'wind_burst',          targets: ['mace'] },
+    { id: 'efficiency',            name: 'Wydajność',                nameEn: 'Efficiency',            nameEs: 'Eficiencia',                maxVanilla: 5, legacyId: 32, essName: 'efficiency',            targets: ['pickaxe', 'axe', 'tool'] },
+    { id: 'silk_touch',            name: 'Jedwabny dotyk',           nameEn: 'Silk Touch',            nameEs: 'Toque de seda',             maxVanilla: 1, legacyId: 33, essName: 'silktouch',             targets: ['pickaxe', 'axe', 'tool'] },
+    { id: 'fortune',               name: 'Szczęście',                nameEn: 'Fortune',               nameEs: 'Fortuna',                   maxVanilla: 3, legacyId: 35, essName: 'fortune',               targets: ['pickaxe', 'axe', 'tool'] },
+    { id: 'power',                 name: 'Moc',                      nameEn: 'Power',                 nameEs: 'Poder',                     maxVanilla: 5, legacyId: 48, essName: 'power',                 targets: ['bow'] },
+    { id: 'punch',                 name: 'Uderzenie',                nameEn: 'Punch',                 nameEs: 'Retroceso',                 maxVanilla: 2, legacyId: 49, essName: 'punch',                 targets: ['bow'] },
+    { id: 'flame',                 name: 'Płomień',                  nameEn: 'Flame',                 nameEs: 'Fuego',                     maxVanilla: 1, legacyId: 50, essName: 'flame',                 targets: ['bow'] },
+    { id: 'infinity',              name: 'Nieskończoność',           nameEn: 'Infinity',              nameEs: 'Infinidad',                 maxVanilla: 1, legacyId: 51, essName: 'infinity',              targets: ['bow'] },
+    { id: 'quick_charge',          name: 'Szybkie ładowanie',        nameEn: 'Quick Charge',          nameEs: 'Carga rápida',              maxVanilla: 3, legacyId: null, essName: 'quickcharge',         targets: ['crossbow'] },
+    { id: 'multishot',             name: 'Wielostrzał',              nameEn: 'Multishot',             nameEs: 'Multidisparo',              maxVanilla: 1, legacyId: null, essName: 'multishot',           targets: ['crossbow'] },
+    { id: 'piercing',              name: 'Przeszycie',               nameEn: 'Piercing',              nameEs: 'Perforación',               maxVanilla: 4, legacyId: null, essName: 'piercing',            targets: ['crossbow'] },
+    { id: 'loyalty',               name: 'Lojalność',                nameEn: 'Loyalty',               nameEs: 'Lealtad',                   maxVanilla: 3, legacyId: null, essName: 'loyalty',             targets: ['trident'] },
+    { id: 'impaling',              name: 'Przebicie',                nameEn: 'Impaling',              nameEs: 'Empalamiento',              maxVanilla: 5, legacyId: null, essName: 'impaling',            targets: ['trident'] },
+    { id: 'riptide',               name: 'Torpeda',                  nameEn: 'Riptide',               nameEs: 'Propulsión acuática',       maxVanilla: 3, legacyId: null, essName: 'riptide',             targets: ['trident'] },
+    { id: 'channeling',            name: 'Porażenie',                nameEn: 'Channeling',            nameEs: 'Conductividad',             maxVanilla: 1, legacyId: null, essName: 'channeling',          targets: ['trident'] },
+    { id: 'luck_of_the_sea',       name: 'Morska fortuna',           nameEn: 'Luck of the Sea',       nameEs: 'Suerte marina',             maxVanilla: 3, legacyId: 61, essName: 'luckofthesea',          targets: ['rod'] },
+    { id: 'lure',                  name: 'Przynęta',                 nameEn: 'Lure',                  nameEs: 'Atracción',                 maxVanilla: 3, legacyId: 62, essName: 'lure',                  targets: ['rod'] },
+    { id: 'protection',            name: 'Ochrona',                  nameEn: 'Protection',            nameEs: 'Protección',                maxVanilla: 4, legacyId: 0,  essName: 'protection',            targets: ['armor', 'helmet', 'leggings', 'boots'] },
+    { id: 'fire_protection',       name: 'Ochrona przed ogniem',     nameEn: 'Fire Protection',       nameEs: 'Prot. contra el fuego',     maxVanilla: 4, legacyId: 1,  essName: 'fireprotection',        targets: ['armor', 'helmet', 'leggings', 'boots'] },
+    { id: 'feather_falling',       name: 'Powolne opadanie',         nameEn: 'Feather Falling',       nameEs: 'Caída de pluma',            maxVanilla: 4, legacyId: 2,  essName: 'featherfalling',        targets: ['boots'] },
+    { id: 'blast_protection',      name: 'Ochrona przed wybuchem',   nameEn: 'Blast Protection',      nameEs: 'Prot. contra explosiones',  maxVanilla: 4, legacyId: 3,  essName: 'blastprotection',       targets: ['armor', 'helmet', 'leggings', 'boots'] },
+    { id: 'projectile_protection', name: 'Ochrona przed pociskami',  nameEn: 'Projectile Protection', nameEs: 'Prot. contra proyectiles',  maxVanilla: 4, legacyId: 4,  essName: 'projectileprotection',  targets: ['armor', 'helmet', 'leggings', 'boots'] },
+    { id: 'respiration',           name: 'Oddychanie',               nameEn: 'Respiration',           nameEs: 'Respiración',               maxVanilla: 3, legacyId: 5,  essName: 'respiration',           targets: ['helmet'] },
+    { id: 'aqua_affinity',         name: 'Wydajność pod wodą',       nameEn: 'Aqua Affinity',         nameEs: 'Afinidad acuática',         maxVanilla: 1, legacyId: 6,  essName: 'aquaaffinity',          targets: ['helmet'] },
+    { id: 'thorns',                name: 'Ciernie',                  nameEn: 'Thorns',                nameEs: 'Espinas',                   maxVanilla: 3, legacyId: 7,  essName: 'thorns',                targets: ['armor', 'helmet', 'leggings', 'boots'] },
+    { id: 'depth_strider',         name: 'Głębinowy wędrowiec',      nameEn: 'Depth Strider',         nameEs: 'Agilidad acuática',         maxVanilla: 3, legacyId: 8,  essName: 'depthstrider',          targets: ['boots'] },
+    { id: 'frost_walker',          name: 'Mroźny piechur',           nameEn: 'Frost Walker',          nameEs: 'Paso helado',               maxVanilla: 2, legacyId: 9,  essName: 'frostwalker',           targets: ['boots'] },
+    { id: 'soul_speed',            name: 'Prędkość dusz',            nameEn: 'Soul Speed',            nameEs: 'Velocidad de almas',        maxVanilla: 3, legacyId: null, essName: 'soulspeed',           targets: ['boots'] },
+    { id: 'swift_sneak',           name: 'Szybkie skradanie',        nameEn: 'Swift Sneak',           nameEs: 'Sigilo veloz',              maxVanilla: 3, legacyId: null, essName: 'swiftsneak',          targets: ['leggings'] },
+    { id: 'unbreaking',            name: 'Niezniszczalność',         nameEn: 'Unbreaking',            nameEs: 'Irrompibilidad',            maxVanilla: 3, legacyId: 34, essName: 'unbreaking',            targets: ['all'] },
+    { id: 'mending',               name: 'Naprawa',                  nameEn: 'Mending',               nameEs: 'Reparación',                maxVanilla: 1, legacyId: 70, essName: 'mending',               targets: ['all'] },
+    { id: 'binding_curse',         name: 'Klątwa uwiązania',         nameEn: 'Curse of Binding',      nameEs: 'Maldición de ligamiento',   maxVanilla: 1, legacyId: 10, essName: 'bindingcurse',          targets: ['armor', 'helmet', 'leggings', 'boots', 'elytra'], curse: true },
+    { id: 'vanishing_curse',       name: 'Klątwa znikania',          nameEn: 'Curse of Vanishing',    nameEs: 'Maldición de desaparición', maxVanilla: 1, legacyId: 71, essName: 'vanishingcurse',        targets: ['all'], curse: true }
   ];
 
   /* ------------------------------------------------------------------------
-     6. ATRYBUTY PRZEDMIOTÓW (z obsługą zmiany generic.* w 1.21.2+)
+     6. ATRYBUTY PRZEDMIOTÓW (PL / EN / ES)
      ------------------------------------------------------------------------ */
   const ATTRIBUTES = [
-    { id: 'attack_damage',            legacyId: 'generic.attack_damage',            name: 'Obrażenia ataku',           defaultAmount: 10,  step: 1 },
-    { id: 'attack_speed',             legacyId: 'generic.attack_speed',             name: 'Szybkość ataku',            defaultAmount: 1.6, step: 0.1 },
-    { id: 'max_health',               legacyId: 'generic.max_health',               name: 'Maks. zdrowie (HP)',        defaultAmount: 10,  step: 2 },
-    { id: 'armor',                    legacyId: 'generic.armor',                    name: 'Punkty pancerza',           defaultAmount: 6,   step: 1 },
-    { id: 'armor_toughness',          legacyId: 'generic.armor_toughness',          name: 'Wytrzymałość pancerza',     defaultAmount: 3,   step: 1 },
-    { id: 'knockback_resistance',     legacyId: 'generic.knockback_resistance',     name: 'Odporność na odrzut (0–1)', defaultAmount: 0.5, step: 0.1 },
-    { id: 'movement_speed',           legacyId: 'generic.movement_speed',           name: 'Prędkość ruchu',            defaultAmount: 0.05, step: 0.01 },
-    { id: 'luck',                     legacyId: 'generic.luck',                     name: 'Szczęście (Loot)',          defaultAmount: 2,   step: 1 },
-    { id: 'scale',                    legacyId: 'generic.scale',                    name: 'Skala gracza (1.20.5+)',    defaultAmount: 0.5, step: 0.1 },
-    { id: 'step_height',              legacyId: 'generic.step_height',              name: 'Wysokość kroku (1.20.5+)',  defaultAmount: 1,   step: 0.5 },
-    { id: 'jump_strength',            legacyId: 'generic.jump_strength',            name: 'Siła skoku (1.20.5+)',      defaultAmount: 0.2, step: 0.05 },
-    { id: 'gravity',                  legacyId: 'generic.gravity',                  name: 'Grawitacja (1.20.5+)',      defaultAmount: -0.04, step: 0.01 },
-    { id: 'block_interaction_range',  legacyId: 'player.block_interaction_range',   name: 'Zasięg bloków (1.20.5+)',   defaultAmount: 3,   step: 1 },
-    { id: 'entity_interaction_range', legacyId: 'player.entity_interaction_range',  name: 'Zasięg walki (1.20.5+)',    defaultAmount: 2,   step: 0.5 }
+    { id: 'attack_damage',            legacyId: 'generic.attack_damage',            name: 'Obrażenia ataku',           nameEn: 'Attack Damage',          nameEs: 'Daño de ataque',          defaultAmount: 10,    step: 1 },
+    { id: 'attack_speed',             legacyId: 'generic.attack_speed',             name: 'Szybkość ataku',            nameEn: 'Attack Speed',           nameEs: 'Velocidad de ataque',     defaultAmount: 1.6,   step: 0.1 },
+    { id: 'max_health',               legacyId: 'generic.max_health',               name: 'Maks. zdrowie (HP)',        nameEn: 'Max Health (HP)',        nameEs: 'Salud máx. (HP)',         defaultAmount: 10,    step: 2 },
+    { id: 'armor',                    legacyId: 'generic.armor',                    name: 'Punkty pancerza',           nameEn: 'Armor Points',           nameEs: 'Puntos de armadura',      defaultAmount: 6,     step: 1 },
+    { id: 'armor_toughness',          legacyId: 'generic.armor_toughness',          name: 'Wytrzymałość pancerza',     nameEn: 'Armor Toughness',        nameEs: 'Dureza de armadura',      defaultAmount: 3,     step: 1 },
+    { id: 'knockback_resistance',     legacyId: 'generic.knockback_resistance',     name: 'Odporność na odrzut (0–1)', nameEn: 'Knockback Res. (0–1)',   nameEs: 'Res. al empuje (0–1)',    defaultAmount: 0.5,   step: 0.1 },
+    { id: 'movement_speed',           legacyId: 'generic.movement_speed',           name: 'Prędkość ruchu',            nameEn: 'Movement Speed',         nameEs: 'Velocidad de movimiento', defaultAmount: 0.05,  step: 0.01 },
+    { id: 'luck',                     legacyId: 'generic.luck',                     name: 'Szczęście (Loot)',          nameEn: 'Luck (Loot)',            nameEs: 'Suerte (Loot)',           defaultAmount: 2,     step: 1 },
+    { id: 'scale',                    legacyId: 'generic.scale',                    name: 'Skala gracza (1.20.5+)',    nameEn: 'Entity Scale (1.20.5+)', nameEs: 'Escala (1.20.5+)',        defaultAmount: 0.5,   step: 0.1 },
+    { id: 'step_height',              legacyId: 'generic.step_height',              name: 'Wysokość kroku (1.20.5+)',  nameEn: 'Step Height (1.20.5+)',  nameEs: 'Altura de paso (1.20.5+)', defaultAmount: 1,    step: 0.5 },
+    { id: 'jump_strength',            legacyId: 'generic.jump_strength',            name: 'Siła skoku (1.20.5+)',      nameEn: 'Jump Strength (1.20.5+)', nameEs: 'Fuerza de salto (1.20.5+)', defaultAmount: 0.2, step: 0.05 },
+    { id: 'gravity',                  legacyId: 'generic.gravity',                  name: 'Grawitacja (1.20.5+)',      nameEn: 'Gravity (1.20.5+)',      nameEs: 'Gravedad (1.20.5+)',      defaultAmount: -0.04, step: 0.01 },
+    { id: 'block_interaction_range',  legacyId: 'player.block_interaction_range',   name: 'Zasięg bloków (1.20.5+)',   nameEn: 'Block Reach (1.20.5+)',  nameEs: 'Alcance bloques (1.20.5+)', defaultAmount: 3,   step: 1 },
+    { id: 'entity_interaction_range', legacyId: 'player.entity_interaction_range',  name: 'Zasięg walki (1.20.5+)',    nameEn: 'Entity Reach (1.20.5+)', nameEs: 'Alcance combate (1.20.5+)', defaultAmount: 2,   step: 0.5 }
   ];
 
   const ATTRIBUTE_SLOTS = [
-    { id: 'mainhand', label: 'Główna ręka' },
-    { id: 'offhand',  label: 'Druga ręka' },
-    { id: 'head',     label: 'Głowa' },
-    { id: 'chest',    label: 'Klatka' },
-    { id: 'legs',     label: 'Nogi' },
-    { id: 'feet',     label: 'Stopy' },
-    { id: 'any',      label: 'Dowolny (1.20.5+)' }
+    { id: 'mainhand', label: 'Główna ręka',       labelEn: 'Main Hand',        labelEs: 'Mano principal' },
+    { id: 'offhand',  label: 'Druga ręka',        labelEn: 'Off Hand',         labelEs: 'Mano secundaria' },
+    { id: 'head',     label: 'Głowa',             labelEn: 'Head',             labelEs: 'Cabeza' },
+    { id: 'chest',    label: 'Klatka',            labelEn: 'Chest',            labelEs: 'Pecho' },
+    { id: 'legs',     label: 'Nogi',              labelEn: 'Legs',             labelEs: 'Piernas' },
+    { id: 'feet',     label: 'Stopy',             labelEn: 'Feet',             labelEs: 'Pies' },
+    { id: 'any',      label: 'Dowolny (1.20.5+)', labelEn: 'Any (1.20.5+)',    labelEs: 'Cualquiera (1.20.5+)' }
   ];
 
   const ATTRIBUTE_OPS = [
-    { id: 'add_value',            legacyOp: 0, label: 'Dodaj wartość (+X)' },
-    { id: 'add_multiplied_base',  legacyOp: 1, label: 'Mnożnik bazowy (+X%)' },
-    { id: 'add_multiplied_total', legacyOp: 2, label: 'Mnożnik całkowity (×X)' }
+    { id: 'add_value',            legacyOp: 0, label: 'Dodaj wartość (+X)',       labelEn: 'Add value (+X)',           labelEs: 'Sumar valor (+X)' },
+    { id: 'add_multiplied_base',  legacyOp: 1, label: 'Mnożnik bazowy (+X%)',     labelEn: 'Multiply base (+X%)',      labelEs: 'Multiplicar base (+X%)' },
+    { id: 'add_multiplied_total', legacyOp: 2, label: 'Mnożnik całkowity (×X)',   labelEn: 'Multiply total (×X)',      labelEs: 'Multiplicar total (×X)' }
   ];
 
   /* ------------------------------------------------------------------------
-     7. FLAGI UKRYWANIA TOOLTIPU, TABLICZKI, KOMPONENTY TEKSTU
+     7. FLAGI UKRYWANIA TOOLTIPU, TABLICZKI, KOMPONENTY TEKSTU (PL / EN / ES)
      ------------------------------------------------------------------------ */
   const HIDE_FLAGS = [
-    { id: 'enchantments', label: 'Ukryj zaklęcia',          bit: 1,  component: 'minecraft:enchantments',        tip: 'Nie pokazuje listy zaklęć w opisie przedmiotu (efekt nadal działa).' },
-    { id: 'attributes',   label: 'Ukryj atrybuty',          bit: 2,  component: 'minecraft:attribute_modifiers', tip: 'Ukrywa niebieskie napisy typu +7 Obrażeń w dymku.' },
-    { id: 'unbreakable',  label: 'Ukryj „Niezniszczalny”',  bit: 4,  component: 'minecraft:unbreakable',         tip: 'Ukrywa napis Niezniszczalny (przedmiot nadal się nie niszczy).' },
-    { id: 'can_destroy',  label: 'Ukryj „Może zniszczyć”',  bit: 8,  component: 'minecraft:can_break',           tip: 'Ukrywa listę bloków możliwych do zniszczenia w trybie Adventure.' },
-    { id: 'can_place',    label: 'Ukryj „Może położyć”',    bit: 16, component: 'minecraft:can_place_on',        tip: 'Ukrywa listę bloków, na których można położyć przedmiot.' },
-    { id: 'additional',   label: 'Ukryj dodatkowe opisy',   bit: 32, component: 'minecraft:potion_contents',     tip: 'Ukrywa efekty mikstur, fajerwerków i wzory sztandarów.' },
-    { id: 'dyed',         label: 'Ukryj kolor barwnika',    bit: 64, component: 'minecraft:dyed_color',          tip: 'Ukrywa etykietę koloru na skórzanej zbroi.' }
+    {
+      id: 'enchantments',
+      label: 'Ukryj zaklęcia', labelEn: 'Hide Enchants', labelEs: 'Ocultar encantamientos',
+      bit: 1, component: 'minecraft:enchantments',
+      tip: 'Nie pokazuje listy zaklęć w opisie przedmiotu (efekt nadal działa).',
+      tipEn: 'Hides the enchantment list from the tooltip (effects still work).',
+      tipEs: 'Oculta los encantamientos del tooltip (siguen activos).'
+    },
+    {
+      id: 'attributes',
+      label: 'Ukryj atrybuty', labelEn: 'Hide Attributes', labelEs: 'Ocultar atributos',
+      bit: 2, component: 'minecraft:attribute_modifiers',
+      tip: 'Ukrywa niebieskie napisy typu +7 Obrażeń w dymku.',
+      tipEn: 'Hides blue attribute lines such as +7 Attack Damage.',
+      tipEs: 'Oculta líneas azules como +7 Daño de ataque.'
+    },
+    {
+      id: 'unbreakable',
+      label: 'Ukryj „Niezniszczalny”', labelEn: 'Hide "Unbreakable"', labelEs: 'Ocultar "Irrompible"',
+      bit: 4, component: 'minecraft:unbreakable',
+      tip: 'Ukrywa napis Niezniszczalny (przedmiot nadal się nie niszczy).',
+      tipEn: 'Hides the Unbreakable label (item still never breaks).',
+      tipEs: 'Oculta la etiqueta Irrompible (el objeto sigue sin romperse).'
+    },
+    {
+      id: 'can_destroy',
+      label: 'Ukryj „Może zniszczyć”', labelEn: 'Hide "Can Break"', labelEs: 'Ocultar "Puede romper"',
+      bit: 8, component: 'minecraft:can_break',
+      tip: 'Ukrywa listę bloków możliwych do zniszczenia w trybie Adventure.',
+      tipEn: 'Hides the Can Break block list in Adventure mode.',
+      tipEs: 'Oculta la lista de bloques rompibles en modo Aventura.'
+    },
+    {
+      id: 'can_place',
+      label: 'Ukryj „Może położyć”', labelEn: 'Hide "Can Place On"', labelEs: 'Ocultar "Puede colocarse"',
+      bit: 16, component: 'minecraft:can_place_on',
+      tip: 'Ukrywa listę bloków, na których można położyć przedmiot.',
+      tipEn: 'Hides the Can Place On block list.',
+      tipEs: 'Oculta la lista de bloques donde se puede colocar.'
+    },
+    {
+      id: 'additional',
+      label: 'Ukryj dodatkowe opisy', labelEn: 'Hide Additional Info', labelEs: 'Ocultar info adicional',
+      bit: 32, component: 'minecraft:potion_contents',
+      tip: 'Ukrywa efekty mikstur, fajerwerków i wzory sztandarów.',
+      tipEn: 'Hides potion effects, firework details, and banner patterns.',
+      tipEs: 'Oculta efectos de pociones, detalles de cohetes y patrones.'
+    },
+    {
+      id: 'dyed',
+      label: 'Ukryj kolor barwnika', labelEn: 'Hide Dyed Color', labelEs: 'Ocultar color teñido',
+      bit: 64, component: 'minecraft:dyed_color',
+      tip: 'Ukrywa etykietę koloru na skórzanej zbroi.',
+      tipEn: 'Hides the dye color label on leather armor.',
+      tipEs: 'Oculta la etiqueta de tinte en la armadura de cuero.'
+    }
   ];
 
   const SIGN_WOODS = [
-    { id: 'oak',      name: 'Dąb',           board: '#b69057', border: '#7b5c31', text: '#16110b' },
-    { id: 'spruce',   name: 'Świerk',        board: '#755331', border: '#4c341d', text: '#140d07' },
-    { id: 'birch',    name: 'Brzoza',        board: '#d3c28a', border: '#9c8c58', text: '#1e1a10' },
-    { id: 'jungle',   name: 'Dżungla',       board: '#a87654', border: '#724c34', text: '#1c110b' },
-    { id: 'acacia',   name: 'Akacja',        board: '#b46237', border: '#793d1f', text: '#1a0c06' },
-    { id: 'dark_oak', name: 'Ciemny dąb',    board: '#4b321b', border: '#2c1c0d', text: '#f3e8d2' },
-    { id: 'mangrove', name: 'Namorzyn',      board: '#7e3533', border: '#521f1e', text: '#f7e5e4' },
-    { id: 'cherry',   name: 'Wiśnia',        board: '#e3b8c0', border: '#a87a84', text: '#2b161b' },
-    { id: 'bamboo',   name: 'Bambus',        board: '#c7b052', border: '#8c7931', text: '#1d1808' },
-    { id: 'crimson',  name: 'Karmazyn',      board: '#6f324a', border: '#481d2f', text: '#f7dce7' },
-    { id: 'warped',   name: 'Spaczone',      board: '#2b6f6a', border: '#194744', text: '#dcf7f5' },
-    { id: 'pale_oak', name: 'Blady dąb (1.21.4+)', board: '#dedad2', border: '#9e9990', text: '#1c1b19' }
+    { id: 'oak',      name: 'Dąb',                 nameEn: 'Oak',                 nameEs: 'Roble',               board: '#b69057', border: '#7b5c31', text: '#16110b' },
+    { id: 'spruce',   name: 'Świerk',              nameEn: 'Spruce',              nameEs: 'Abeto',               board: '#755331', border: '#4c341d', text: '#140d07' },
+    { id: 'birch',    name: 'Brzoza',              nameEn: 'Birch',               nameEs: 'Abedul',              board: '#d3c28a', border: '#9c8c58', text: '#1e1a10' },
+    { id: 'jungle',   name: 'Dżungla',             nameEn: 'Jungle',              nameEs: 'Jungla',              board: '#a87654', border: '#724c34', text: '#1c110b' },
+    { id: 'acacia',   name: 'Akacja',              nameEn: 'Acacia',              nameEs: 'Acacia',              board: '#b46237', border: '#793d1f', text: '#1a0c06' },
+    { id: 'dark_oak', name: 'Ciemny dąb',          nameEn: 'Dark Oak',            nameEs: 'Roble oscuro',        board: '#4b321b', border: '#2c1c0d', text: '#f3e8d2' },
+    { id: 'mangrove', name: 'Namorzyn',            nameEn: 'Mangrove',            nameEs: 'Manglar',             board: '#7e3533', border: '#521f1e', text: '#f7e5e4' },
+    { id: 'cherry',   name: 'Wiśnia',              nameEn: 'Cherry',              nameEs: 'Cerezo',              board: '#e3b8c0', border: '#a87a84', text: '#2b161b' },
+    { id: 'bamboo',   name: 'Bambus',              nameEn: 'Bamboo',              nameEs: 'Bambú',               board: '#c7b052', border: '#8c7931', text: '#1d1808' },
+    { id: 'crimson',  name: 'Karmazyn',            nameEn: 'Crimson',             nameEs: 'Carmesí',             board: '#6f324a', border: '#481d2f', text: '#f7dce7' },
+    { id: 'warped',   name: 'Spaczone',            nameEn: 'Warped',              nameEs: 'Distorsionada',       board: '#2b6f6a', border: '#194744', text: '#dcf7f5' },
+    { id: 'pale_oak', name: 'Blady dąb (1.21.4+)', nameEn: 'Pale Oak (1.21.4+)',  nameEs: 'Roble pálido (1.21.4+)', board: '#dedad2', border: '#9e9990', text: '#1c1b19' }
   ];
 
   const SIGN_MODES = [
-    { id: 'give_sign',         label: 'Item — Tabliczka (/give)',              cmd: 'give',     suffix: '_sign' },
-    { id: 'give_hanging_sign', label: 'Item — Wisząca tabliczka (/give)',      cmd: 'give',     suffix: '_hanging_sign', requiresHanging: true },
-    { id: 'setblock_standing', label: 'Postaw stojącą (/setblock ~ ~ ~)',      cmd: 'setblock', suffix: '_sign' },
-    { id: 'setblock_wall',     label: 'Postaw ścienną (/setblock ~ ~ ~)',      cmd: 'setblock', suffix: '_wall_sign' },
-    { id: 'setblock_hanging',  label: 'Postaw wiszącą (/setblock ~ ~ ~)',      cmd: 'setblock', suffix: '_hanging_sign', requiresHanging: true }
+    { id: 'give_sign',         label: 'Item — Tabliczka (/give)',          labelEn: 'Item — Sign (/give)',            labelEs: 'Objeto — Cartel (/give)',           cmd: 'give',     suffix: '_sign' },
+    { id: 'give_hanging_sign', label: 'Item — Wisząca tabliczka (/give)',  labelEn: 'Item — Hanging Sign (/give)',    labelEs: 'Objeto — Cartel colgante (/give)',  cmd: 'give',     suffix: '_hanging_sign', requiresHanging: true },
+    { id: 'setblock_standing', label: 'Postaw stojącą (/setblock ~ ~ ~)',  labelEn: 'Place Standing (/setblock)',     labelEs: 'Colocar de pie (/setblock)',        cmd: 'setblock', suffix: '_sign' },
+    { id: 'setblock_wall',     label: 'Postaw ścienną (/setblock ~ ~ ~)',  labelEn: 'Place Wall Sign (/setblock)',    labelEs: 'Colocar en pared (/setblock)',      cmd: 'setblock', suffix: '_wall_sign' },
+    { id: 'setblock_hanging',  label: 'Postaw wiszącą (/setblock ~ ~ ~)',  labelEn: 'Place Hanging Sign (/setblock)', labelEs: 'Colocar colgante (/setblock)',      cmd: 'setblock', suffix: '_hanging_sign', requiresHanging: true }
   ];
 
   const SEGMENT_TYPES = [
-    { id: 'text',      label: 'Tekst',         desc: 'Zwykły fragment tekstu z kolorami, gradientem i stylami.' },
-    { id: 'selector',  label: 'Selektor (@p)', desc: 'Wstawia na żywo nick gracza/bytu (np. @p, @s, @a).' },
-    { id: 'score',     label: 'Wynik (Score)', desc: 'Wyświetla bieżącą wartość z tablicy wyników (scoreboard).' },
-    { id: 'keybind',   label: 'Klawisz',       desc: 'Pokazuje aktualny klawisz przypisany przez gracza (np. Spacja).' },
-    { id: 'translate', label: 'Klucz gry',     desc: 'Wstawia przetłumaczony tekst z plików językowych Minecrafta.' }
+    { id: 'text',      label: 'Tekst',         labelEn: 'Text',          labelEs: 'Texto' },
+    { id: 'selector',  label: 'Selektor (@p)', labelEn: 'Selector (@p)', labelEs: 'Selector (@p)' },
+    { id: 'score',     label: 'Wynik (Score)', labelEn: 'Score',         labelEs: 'Puntuación (Score)' },
+    { id: 'keybind',   label: 'Klawisz',       labelEn: 'Keybind',       labelEs: 'Tecla' },
+    { id: 'translate', label: 'Klucz gry',     labelEn: 'Translate Key', labelEs: 'Clave de traducción' }
   ];
 
   const CLICK_ACTIONS = [
-    { id: 'none',              label: 'Brak akcji po kliknięciu', scopes: ['chat', 'book', 'sign'] },
-    { id: 'run_command',       label: 'Uruchom komendę (/...)',   scopes: ['chat', 'book', 'sign'], placeholder: '/tp @s 0 100 0' },
-    { id: 'suggest_command',   label: 'Wpisz komendę na czat',    scopes: ['chat', 'book'],         placeholder: '/msg Mecepy ' },
-    { id: 'open_url',          label: 'Otwórz link (https://)',   scopes: ['chat', 'book'],         placeholder: 'https://mecepy.github.io/' },
-    { id: 'copy_to_clipboard', label: 'Kopiuj do schowka',        scopes: ['chat', 'book'],         placeholder: 'tmsmp.maxcraft.pl' },
-    { id: 'change_page',       label: 'Przejdź do strony nr...',  scopes: ['book'],                 placeholder: '2' }
+    { id: 'none',              label: 'Brak akcji po kliknięciu', labelEn: 'No click action',          labelEs: 'Sin acción al clic',       scopes: ['chat', 'book', 'sign'] },
+    { id: 'run_command',       label: 'Uruchom komendę (/...)',   labelEn: 'Run command (/...)',       labelEs: 'Ejecutar comando (/...)',  scopes: ['chat', 'book', 'sign'], placeholder: '/tp @s 0 100 0' },
+    { id: 'suggest_command',   label: 'Wpisz komendę na czat',    labelEn: 'Suggest command in chat',  labelEs: 'Sugerir comando en chat',  scopes: ['chat', 'book'],         placeholder: '/msg Mecepy ' },
+    { id: 'open_url',          label: 'Otwórz link (https://)',   labelEn: 'Open URL (https://)',      labelEs: 'Abrir enlace (https://)',  scopes: ['chat', 'book'],         placeholder: 'https://mecepy.github.io/' },
+    { id: 'copy_to_clipboard', label: 'Kopiuj do schowka',        labelEn: 'Copy to clipboard',        labelEs: 'Copiar al portapapeles',   scopes: ['chat', 'book'],         placeholder: 'tmsmp.maxcraft.pl' },
+    { id: 'change_page',       label: 'Przejdź do strony nr...',  labelEn: 'Go to page #...',          labelEs: 'Ir a la página #...',      scopes: ['book'],                 placeholder: '2' }
   ];
 
   const HOVER_ACTIONS = [
-    { id: 'none',        label: 'Brak dymku po najechaniu' },
-    { id: 'show_text',   label: 'Pokaż tekst (tooltip)' },
-    { id: 'show_item',   label: 'Pokaż przedmiot (podgląd itemu)' },
-    { id: 'show_entity', label: 'Pokaż moba / gracza (entity)' }
+    { id: 'none',        label: 'Brak dymku po najechaniu',        labelEn: 'No hover tooltip',       labelEs: 'Sin tooltip al pasar' },
+    { id: 'show_text',   label: 'Pokaż tekst (tooltip)',           labelEn: 'Show text (tooltip)',    labelEs: 'Mostrar texto (tooltip)' },
+    { id: 'show_item',   label: 'Pokaż przedmiot (podgląd itemu)', labelEn: 'Show item preview',      labelEs: 'Mostrar objeto' },
+    { id: 'show_entity', label: 'Pokaż moba / gracza (entity)',    labelEn: 'Show mob / player',      labelEs: 'Mostrar mob / jugador' }
   ];
 
   const KEYBINDS = [
-    { id: 'key.jump',        label: 'Skok (Spacja)' },
-    { id: 'key.inventory',   label: 'Ekwipunek (E)' },
-    { id: 'key.sneak',       label: 'Skradanie (Shift)' },
-    { id: 'key.sprint',      label: 'Sprint (Ctrl)' },
-    { id: 'key.drop',        label: 'Wyrzuć przedmiot (Q)' },
-    { id: 'key.swapOffhand', label: 'Zamiana ręki (F)' },
-    { id: 'key.attack',      label: 'Atak / Niszczenie (LPM)' },
-    { id: 'key.use',         label: 'Użyj / Postaw (PPM)' },
-    { id: 'key.chat',        label: 'Czat (T)' },
-    { id: 'key.playerlist',  label: 'Lista graczy (Tab)' }
+    { id: 'key.jump',        label: 'Skok (Spacja)',           labelEn: 'Jump (Space)',        labelEs: 'Saltar (Espacio)' },
+    { id: 'key.inventory',   label: 'Ekwipunek (E)',           labelEn: 'Inventory (E)',       labelEs: 'Inventario (E)' },
+    { id: 'key.sneak',       label: 'Skradanie (Shift)',       labelEn: 'Sneak (Shift)',       labelEs: 'Agacharse (Shift)' },
+    { id: 'key.sprint',      label: 'Sprint (Ctrl)',           labelEn: 'Sprint (Ctrl)',       labelEs: 'Correr (Ctrl)' },
+    { id: 'key.drop',        label: 'Wyrzuć przedmiot (Q)',    labelEn: 'Drop Item (Q)',       labelEs: 'Soltar objeto (Q)' },
+    { id: 'key.swapOffhand', label: 'Zamiana ręki (F)',        labelEn: 'Swap Hands (F)',      labelEs: 'Cambiar mano (F)' },
+    { id: 'key.attack',      label: 'Atak / Niszczenie (LPM)', labelEn: 'Attack / Break (LMB)', labelEs: 'Atacar / Romper (LMB)' },
+    { id: 'key.use',         label: 'Użyj / Postaw (PPM)',     labelEn: 'Use / Place (RMB)',   labelEs: 'Usar / Colocar (RMB)' },
+    { id: 'key.chat',        label: 'Czat (T)',                labelEn: 'Chat (T)',            labelEs: 'Chat (T)' },
+    { id: 'key.playerlist',  label: 'Lista graczy (Tab)',      labelEn: 'Player List (Tab)',   labelEs: 'Lista jugadores (Tab)' }
   ];
 
   const ENTITIES = [
-    { id: 'minecraft:player',       label: 'Gracz' },
-    { id: 'minecraft:zombie',       label: 'Zombie' },
-    { id: 'minecraft:skeleton',     label: 'Szkielet' },
-    { id: 'minecraft:creeper',      label: 'Creeper' },
-    { id: 'minecraft:enderman',     label: 'Enderman' },
-    { id: 'minecraft:villager',     label: 'Osadnik' },
-    { id: 'minecraft:iron_golem',   label: 'Żelazny Golem' },
-    { id: 'minecraft:warden',       label: 'Nadzorca (Warden)' },
-    { id: 'minecraft:ender_dragon', label: 'Smok Endu' },
-    { id: 'minecraft:wither',       label: 'Wither' },
-    { id: 'minecraft:armor_stand',  label: 'Stojak na zbroję' }
+    { id: 'minecraft:player',       label: 'Gracz',               labelEn: 'Player',        labelEs: 'Jugador' },
+    { id: 'minecraft:zombie',       label: 'Zombie',              labelEn: 'Zombie',        labelEs: 'Zombi' },
+    { id: 'minecraft:skeleton',     label: 'Szkielet',            labelEn: 'Skeleton',      labelEs: 'Esqueleto' },
+    { id: 'minecraft:creeper',      label: 'Creeper',             labelEn: 'Creeper',       labelEs: 'Creeper' },
+    { id: 'minecraft:enderman',     label: 'Enderman',            labelEn: 'Enderman',      labelEs: 'Enderman' },
+    { id: 'minecraft:villager',     label: 'Osadnik',             labelEn: 'Villager',      labelEs: 'Aldeano' },
+    { id: 'minecraft:iron_golem',   label: 'Żelazny Golem',       labelEn: 'Iron Golem',    labelEs: 'Gólem de hierro' },
+    { id: 'minecraft:warden',       label: 'Nadzorca (Warden)',   labelEn: 'Warden',        labelEs: 'Warden' },
+    { id: 'minecraft:ender_dragon', label: 'Smok Endu',           labelEn: 'Ender Dragon',  labelEs: 'Dragón del End' },
+    { id: 'minecraft:wither',       label: 'Wither',              labelEn: 'Wither',        labelEs: 'Wither' },
+    { id: 'minecraft:armor_stand',  label: 'Stojak na zbroję',    labelEn: 'Armor Stand',   labelEs: 'Soporte de armadura' }
   ];
 
   const TARGET_SELECTORS = [
-    { id: '@p', label: '@p (Najbliższy gracz)' },
-    { id: '@s', label: '@s (Wykonujący komendę)' },
-    { id: '@a', label: '@a (Wszyscy gracze)' },
-    { id: '@r', label: '@r (Losowy gracz)' }
+    { id: '@p', label: '@p (Najbliższy gracz)',   labelEn: '@p (Nearest player)',  labelEs: '@p (Jugador más cercano)' },
+    { id: '@s', label: '@s (Wykonujący komendę)', labelEn: '@s (Command sender)',  labelEs: '@s (Ejecutor)' },
+    { id: '@a', label: '@a (Wszyscy gracze)',     labelEn: '@a (All players)',     labelEs: '@a (Todos los jugadores)' },
+    { id: '@r', label: '@r (Losowy gracz)',       labelEn: '@r (Random player)',   labelEs: '@r (Jugador aleatorio)' }
   ];
 
   const ROMAN_MAP = [
@@ -1071,15 +1165,12 @@
 
   function getItemDisplayName(item, lang) {
     if (!item) return '';
-    if (lang === 'en') return formatIdToEnglish(item.id);
+    if (lang === 'en' || lang === 'es') return formatIdToEnglish(item.id);
     return item.name;
   }
 
   function getCategoryLabel(cat, lang) {
-    if (!cat) return '';
-    if (lang === 'en' && cat.labelEn) return cat.labelEn;
-    if (lang === 'es' && cat.labelEs) return cat.labelEs;
-    return cat.label;
+    return loc(cat, 'label', lang);
   }
 
   function getVersion(id) {
@@ -1123,6 +1214,7 @@
     KEYBINDS,
     ENTITIES,
     TARGET_SELECTORS,
+    loc,
     toRoman,
     formatIdToEnglish,
     getItemDisplayName,
