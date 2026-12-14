@@ -12,7 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="/motywy.css?v=2" />
 
   <style>
     .lang-switcher {
@@ -101,7 +102,7 @@
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <div class="app">
-    <!-- GÓRNY PASEK NAWIGACJI I USTAWIEŃ GLOBALNYCH -->
+    <!-- GÓRNY PASEK NAWIGACJI, USTAWIEŃ ORAZ KONTENER .utility-bar DLA /motywy.js -->
     <nav class="topbar" aria-label="Nawigacja i ustawienia globalne">
       <a class="home-link" href="/" data-tip="Powrót na główną stronę projektu MECEPY.">
         <span>←</span>
@@ -128,28 +129,32 @@
           <span class="btn-lbl" data-pl="Projekty" data-en="Presets" data-es="Proyectos">Projekty</span>
         </button>
 
-        <div class="lang-switcher" aria-label="Wybór języka / Language" data-tip="Zmień język interfejsu oraz nazw przedmiotów (PL / EN / ES).">
-          <button type="button" class="lang-btn active" data-lang="pl">PL</button>
-          <span>/</span>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <span>/</span>
-          <button type="button" class="lang-btn" data-lang="es">ES</button>
+        <!-- Kontener zgodny ze stroną główną — tutaj /motywy.js wstrzykuje przycisk Motyw: WŁ/WYŁ -->
+        <div class="utility-bar">
+          <div class="lang-switcher" aria-label="Wybór języka / Language" data-tip="Zmień język interfejsu oraz nazw przedmiotów (PL / EN / ES).">
+            <button type="button" class="lang-btn active" data-lang="pl">PL</button>
+            <span>/</span>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <span>/</span>
+            <button type="button" class="lang-btn" data-lang="es">ES</button>
+          </div>
         </div>
       </div>
     </nav>
 
-    <!-- NAGŁÓWEK -->
-    <header class="page-header">
-      <div class="page-header-left">
-        <div class="page-title-row">
-          <h1 class="page-title" data-pl="STUDIO KOMEND MC" data-en="MC COMMAND STUDIO" data-es="ESTUDIO COMANDOS MC">STUDIO KOMEND MC</h1>
+    <!-- NAGŁÓWEK ZGODNY ZE STRONĄ GŁÓWNĄ (.site-header / .site-title / .site-subtitle) -->
+    <header class="page-header site-header">
+      <div class="page-header-top">
+        <div class="page-header-left">
+          <div class="page-title-row">
+            <h1 class="page-title site-title" data-pl="STUDIO KOMEND MC" data-en="MC COMMAND STUDIO" data-es="ESTUDIO COMANDOS MC">STUDIO KOMEND MC</h1>
+          </div>
+          <p class="page-subtitle site-subtitle" data-pl="Etapowy generator komend Minecraft Java (1.8–26.x) z obsługą Vanilla i EssentialsX. Najedź lub przytrzymaj element, aby zobaczyć opis." data-en="Step-by-step Minecraft Java command generator (1.8–26.x) with Vanilla & EssentialsX support. Hover or hold elements for tips." data-es="Generador paso a paso de comandos Minecraft Java (1.8–26.x) para Vanilla y EssentialsX. Mantén pulsado un elemento para ver su descripción.">Etapowy generator komend Minecraft Java (1.8–26.x) z obsługą Vanilla i EssentialsX. Najedź lub przytrzymaj element, aby zobaczyć opis.</p>
         </div>
-        <p class="page-subtitle" data-pl="Etapowy generator komend Minecraft Java (1.8–26.x) z obsługą Vanilla i EssentialsX. Najedź lub przytrzymaj element, aby zobaczyć opis." data-en="Step-by-step Minecraft Java command generator (1.8–26.x) with Vanilla & EssentialsX support. Hover or hold elements for tips." data-es="Generador paso a paso de comandos Minecraft Java (1.8–26.x) para Vanilla y EssentialsX. Mantén pulsado un elemento para ver su descripción.">Etapowy generator komend Minecraft Java (1.8–26.x) z obsługą Vanilla i EssentialsX. Najedź lub przytrzymaj element, aby zobaczyć opis.</p>
-      </div>
-      <div class="page-header-meta">
-        <span id="seasonPillBadge" class="season-pill-badge"></span>
-        <span id="headerVersionPill" class="header-stat-pill">1.21.5+</span>
-        <span id="headerServerPill" class="header-stat-pill">Vanilla</span>
+        <div class="page-header-meta">
+          <span id="headerVersionPill" class="header-stat-pill">1.21.5+</span>
+          <span id="headerServerPill" class="header-stat-pill">Vanilla</span>
+        </div>
       </div>
     </header>
 
