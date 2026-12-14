@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#07080c" />
   <title>Minecraft Studio Komend — MECEPY</title>
-  <meta name="description" content="Etapowy generator komend do Minecraft Java Edition (1.8–26.x) z obsługą Vanilla i EssentialsX: przedmioty, zaklęcia, klikalne książki, tabliczki, /tellraw i /title." />
+  <meta name="description" content="Etapowy generator komend do Minecraft Java Edition (1.8–26.x) z obsługą Vanilla i EssentialsX: przedmioty, książki, tabliczki, czat, fajerwerki, hologramy, bossowie i kalkulator portali." />
   <meta name="author" content="Mecepy" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
   <link rel="stylesheet" href="/motywy.css?v=2" />
 
   <style>
@@ -49,7 +49,6 @@
   </style>
 </head>
 <body>
-  <!-- Lekki komunikat wyłącznie przy całkowicie wyłączonym JavaScript -->
   <noscript>
     <style>
       .mecepy-noscript-banner {
@@ -92,7 +91,7 @@
     <div class="mecepy-noscript-banner" role="alertdialog" aria-modal="true">
       <div class="mecepy-noscript-box">
         <h2>Włącz JavaScript, aby korzystać z Minecraft Studio Komend</h2>
-        <p>Strona nie zawiera reklam, ale generator komend i podgląd Minecrafta działają w całości lokalnie w JavaScript.</p>
+        <p>Strona nie zawiera reklam, ale generator komend, symulatory i podgląd Minecrafta działają lokalnie w JavaScript.</p>
         <a href="">Odśwież stronę</a>
       </div>
     </div>
@@ -102,7 +101,7 @@
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <div class="app">
-    <!-- GÓRNY PASEK NAWIGACJI, USTAWIEŃ ORAZ KONTENER .utility-bar DLA /motywy.js -->
+    <!-- GÓRNY PASEK NAWIGACJI, USTAWIEŃ ORAZ .utility-bar DLA /motywy.js -->
     <nav class="topbar" aria-label="Nawigacja i ustawienia globalne">
       <a class="home-link" href="/" data-tip="Powrót na główną stronę projektu MECEPY.">
         <span>←</span>
@@ -129,7 +128,6 @@
           <span class="btn-lbl" data-pl="Projekty" data-en="Presets" data-es="Proyectos">Projekty</span>
         </button>
 
-        <!-- Kontener zgodny ze stroną główną — tutaj /motywy.js wstrzykuje przycisk Motyw: WŁ/WYŁ -->
         <div class="utility-bar">
           <div class="lang-switcher" aria-label="Wybór języka / Language" data-tip="Zmień język interfejsu oraz nazw przedmiotów (PL / EN / ES).">
             <button type="button" class="lang-btn active" data-lang="pl">PL</button>
@@ -142,7 +140,7 @@
       </div>
     </nav>
 
-    <!-- NAGŁÓWEK ZGODNY ZE STRONĄ GŁÓWNĄ (.site-header / .site-title / .site-subtitle) -->
+    <!-- NAGŁÓWEK ZGODNY ZE STRONĄ GŁÓWNĄ -->
     <header class="page-header site-header">
       <div class="page-header-top">
         <div class="page-header-left">
@@ -158,55 +156,116 @@
       </div>
     </header>
 
-    <!-- GŁÓWNY UKŁAD: MODUŁY | KREATOR ETAPOWY | PODGLĄD NA ŻYWO -->
+    <!-- GŁÓWNY UKŁAD: ZAKŁADKI NARZĘDZI | KREATOR ETAPOWY | PODGLĄD NA ŻYWO -->
     <div class="studio-layout">
-      <!-- LEWY PASEK MODUŁÓW -->
+      <!-- LEWY PASEK MODUŁÓW (GŁÓWNE + DODATKOWE) -->
       <aside class="module-rail" aria-label="Wybór generatora">
         <div class="panel-box">
           <div class="section-title">
             <span data-pl="Narzędzia" data-en="Tools" data-es="Herramientas">Narzędzia</span>
-            <span>4</span>
+            <span>8</span>
           </div>
-          <div class="module-list">
-            <button type="button" class="module-btn active" data-module="item" data-tip="Kreator przedmiotów i bloków (/give): nazwa, lore, zaklęcia, atrybuty i flagi krok po kroku.">
-              <span class="module-btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M19 3l2 2-9.5 9.5-2-2L19 3z" fill="currentColor"/><path d="M7 11l6 6M5 19l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </span>
-              <span class="module-btn-text">
-                <span class="module-btn-name" data-pl="Przedmioty" data-en="Items" data-es="Objetos">Przedmioty</span>
-                <span class="module-btn-sub">/give • 5 etapów</span>
-              </span>
-            </button>
 
-            <button type="button" class="module-btn" data-module="book" data-tip="Kreator zapisanych książek (written_book) z wieloma stronami, klikalnymi guzikami i dymkami po najechaniu.">
-              <span class="module-btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z" fill="currentColor" opacity="0.88"/><path d="M7 16h11v4H7a2 2 0 0 1 0-4z" fill="#e2e8f0"/></svg>
-              </span>
-              <span class="module-btn-text">
-                <span class="module-btn-name" data-pl="Książki" data-en="Books" data-es="Libros">Książki</span>
-                <span class="module-btn-sub" data-pl="Strony • 3 etapy" data-en="Pages • 3 steps" data-es="Páginas • 3 pasos">Strony • 3 etapy</span>
-              </span>
+          <!-- PRZEŁĄCZNIK ZAKŁADEK: GŁÓWNE / DODATKOWE -->
+          <div class="module-tabs" role="tablist" aria-label="Kategorie narzędzi">
+            <button type="button" class="module-tab-btn active" data-rail-tab="main" role="tab" aria-selected="true" data-tip="Podstawowe narzędzia: przedmioty (/give), książki, tabliczki oraz czat i napisy.">
+              <span data-pl="Główne" data-en="Main" data-es="Principales">Główne</span>
+              <span class="module-tab-count">4</span>
             </button>
+            <button type="button" class="module-tab-btn" data-rail-tab="extra" role="tab" aria-selected="false" data-tip="Zaawansowane narzędzia dodatkowe: symulator fajerwerków, hologramy, generator mobów/bossów oraz kalkulator portali i chunków.">
+              <span data-pl="Dodatkowe" data-en="Extras" data-es="Extras">Dodatkowe</span>
+              <span class="module-tab-count">4</span>
+            </button>
+          </div>
 
-            <button type="button" class="module-btn" data-module="sign" data-tip="Kreator tabliczek stojących, ściennych i wiszących (przód/tył, woskowanie, świecenie i komendy PPM).">
-              <span class="module-btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="2" fill="currentColor" opacity="0.88"/><path d="M12 15v6M7 8h10M7 11.5h6" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/><path d="M12 15v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-              </span>
-              <span class="module-btn-text">
-                <span class="module-btn-name" data-pl="Tabliczki" data-en="Signs" data-es="Carteles">Tabliczki</span>
-                <span class="module-btn-sub" data-pl="4 linie • 3 etapy" data-en="4 lines • 3 steps" data-es="4 líneas • 3 pasos">4 linie • 3 etapy</span>
-              </span>
-            </button>
+          <!-- ZAKŁADKA 1: NARZĘDZIA GŁÓWNE -->
+          <div class="module-group active" data-rail-group="main">
+            <div class="module-list">
+              <button type="button" class="module-btn active" data-module="item" data-tip="Kreator przedmiotów i bloków (/give): nazwa, lore, zaklęcia, atrybuty i flagi krok po kroku.">
+                <span class="module-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M19 3l2 2-9.5 9.5-2-2L19 3z" fill="currentColor"/><path d="M7 11l6 6M5 19l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <span class="module-btn-text">
+                  <span class="module-btn-name" data-pl="Przedmioty" data-en="Items" data-es="Objetos">Przedmioty</span>
+                  <span class="module-btn-sub">/give • 5 etapów</span>
+                </span>
+              </button>
 
-            <button type="button" class="module-btn" data-module="chat" data-tip="Kreator kolorowych wiadomości na czat (/tellraw), dużych napisów na ekranie (/title) i paska Actionbar.">
-              <span class="module-btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor" opacity="0.88"/></svg>
-              </span>
-              <span class="module-btn-text">
-                <span class="module-btn-name" data-pl="Czat i napisy" data-en="Chat & Titles" data-es="Chat y Títulos">Czat i napisy</span>
-                <span class="module-btn-sub">/tellraw • 3 etapy</span>
-              </span>
-            </button>
+              <button type="button" class="module-btn" data-module="book" data-tip="Kreator zapisanych książek (written_book) z wieloma stronami, klikalnymi guzikami i dymkami po najechaniu.">
+                <span class="module-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z" fill="currentColor" opacity="0.88"/><path d="M7 16h11v4H7a2 2 0 0 1 0-4z" fill="#e2e8f0"/></svg>
+                </span>
+                <span class="module-btn-text">
+                  <span class="module-btn-name" data-pl="Książki" data-en="Books" data-es="Libros">Książki</span>
+                  <span class="module-btn-sub" data-pl="Strony • 3 etapy" data-en="Pages • 3 steps" data-es="Páginas • 3 pasos">Strony • 3 etapy</span>
+                </span>
+              </button>
+
+              <button type="button" class="module-btn" data-module="sign" data-tip="Kreator tabliczek stojących, ściennych i wiszących (przód/tył, woskowanie, świecenie i komendy PPM).">
+                <span class="module-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="2" fill="currentColor" opacity="0.88"/><path d="M12 15v6M7 8h10M7 11.5h6" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/><path d="M12 15v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                </span>
+                <span class="module-btn-text">
+                  <span class="module-btn-name" data-pl="Tabliczki" data-en="Signs" data-es="Carteles">Tabliczki</span>
+                  <span class="module-btn-sub" data-pl="4 linie • 3 etapy" data-en="4 lines • 3 steps" data-es="4 líneas • 3 pasos">4 linie • 3 etapy</span>
+                </span>
+              </button>
+
+              <button type="button" class="module-btn" data-module="chat" data-tip="Kreator kolorowych wiadomości na czat (/tellraw), dużych napisów na ekranie (/title) i paska Actionbar.">
+                <span class="module-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor" opacity="0.88"/></svg>
+                </span>
+                <span class="module-btn-text">
+                  <span class="module-btn-name" data-pl="Czat i napisy" data-en="Chat & Titles" data-es="Chat y Títulos">Czat i napisy</span>
+                  <span class="module-btn-sub">/tellraw • 3 etapy</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ZAKŁADKA 2: NARZĘDZIA DODATKOWE -->
+          <div class="module-group" data-rail-group="extra">
+            <div class="module-list">
+              <button type="button" class="module-btn" data-module="firework" data-tip="Wizualny symulator i generator fajerwerków — mieszaj do 7 warstw, 5 kształtów (w tym Creeper i Gwiazda), kolory i zanikanie.">
+                <span class="module-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
+                </span>
+                <span class="module-btn-text">
+                  <span class="module-btn-name" data-pl="Fajerwerki" data-en="Fireworks" data-es="Fuegos art.">Fajerwerki</span>
+                  <span class="module-btn-sub" data-pl="Symulator • 4 etapy" data-en="Simulator • 4 steps" data-es="Simulador • 4 pasos">Symulator • 4 etapy</span>
+                </span>
+              </button>
+
+              <button type="button" class="module-btn" data-module="hologram" data-tip="Generator hologramów w powietrzu (text_display 1.19.4+ z przezroczystym tłem i skalą lub klasyczne Armor Standy).">
+                <span class="module-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="10" rx="2"/><path d="M7 8h10M9 11h6M8 18h8M10 21h4"/></svg>
+                </span>
+                <span class="module-btn-text">
+                  <span class="module-btn-name" data-pl="Hologramy" data-en="Holograms" data-es="Hologramas">Hologramy</span>
+                  <span class="module-btn-sub">text_display • 3 etapy</span>
+                </span>
+              </button>
+
+              <button type="button" class="module-btn" data-module="mob" data-tip="Zaawansowany kreator mobów i bossów (/summon): HP, obrażenia, skala, flagi AI, 6 slotów ekwipunku z enchantami i efekty mikstur.">
+                <span class="module-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="3" opacity="0.88"/><rect x="7.5" y="9" width="3" height="3" fill="#0f172a"/><rect x="13.5" y="9" width="3" height="3" fill="#0f172a"/><path d="M10.5 12h3v4h-1.2v-1.5h-.6V16h-1.2v-4z" fill="#0f172a"/></svg>
+                </span>
+                <span class="module-btn-text">
+                  <span class="module-btn-name" data-pl="Moby i Bossy" data-en="Mobs & Bosses" data-es="Mobs y Jefes">Moby i Bossy</span>
+                  <span class="module-btn-sub">/summon • 5 etapów</span>
+                </span>
+              </button>
+
+              <button type="button" class="module-btn" data-module="calc" data-tip="Kalkulator portali Overworld ↔ Nether (×8 / ÷8), podgląd pozycji w chunku 16×16, nazwa pliku regionu .mca i czasy podróży.">
+                <span class="module-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>
+                </span>
+                <span class="module-btn-text">
+                  <span class="module-btn-name" data-pl="Kalkulator MC" data-en="MC Calculator" data-es="Calculadora MC">Kalkulator MC</span>
+                  <span class="module-btn-sub" data-pl="Portale • Chunki" data-en="Portals • Chunks" data-es="Portales • Chunks">Portale • Chunki</span>
+                </span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -220,7 +279,7 @@
 
       <!-- ŚRODKOWA KOLUMNA: KREATOR ETAPOWY -->
       <main class="editor-column">
-        <!-- GÓRNY PASEK KREATORA: KROKI + PRZYCISK CZYSZCZENIA DO ZERA -->
+        <!-- GÓRNY PASEK KREATORA: KROKI + CZYSZCZENIE DO ZERA -->
         <div class="wizard-shell">
           <div class="wizard-top-bar">
             <div class="wizard-module-meta">
@@ -232,7 +291,7 @@
                 id="btnClearToEmpty"
                 type="button"
                 class="btn-danger"
-                data-tip="Czyści bieżące narzędzie całkowicie do zera — usuwa domyślny szablon, nazwy, opisy, zaklęcia i atrybuty, zostawiając czysty formularz."
+                data-tip="Czyści bieżące narzędzie całkowicie do zera — usuwa domyślny szablon, nazwy, opisy, zaklęcia i ustawienia, zostawiając czysty formularz."
                 data-pl="Wyczyść do zera"
                 data-en="Clear to blank"
                 data-es="Limpiar a cero"
@@ -253,9 +312,8 @@
           <div id="wizardStepper" class="wizard-stepper" role="tablist" aria-label="Etapy konfiguracji"></div>
         </div>
 
-        <!-- ==================== MODUŁ 1: PRZEDMIOTY (/give) ==================== -->
+        <!-- ==================== MODUŁ 1 (GŁÓWNY): PRZEDMIOTY (/give) ==================== -->
         <section id="panel-item" class="gen-panel active" aria-label="Generator przedmiotów">
-          <!-- ETAP 1: WYBÓR PRZEDMIOTU / BLOKU -->
           <div class="wizard-step active" data-step="0">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
@@ -312,7 +370,6 @@
             </div>
           </div>
 
-          <!-- ETAP 2: NAZWA I LORE -->
           <div class="wizard-step" data-step="1">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
@@ -345,7 +402,6 @@
             </div>
           </div>
 
-          <!-- ETAP 3: ZAKLĘCIA -->
           <div class="wizard-step" data-step="2">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
@@ -370,7 +426,6 @@
             </div>
           </div>
 
-          <!-- ETAP 4: ATRYBUTY I FLAGI -->
           <div class="wizard-step" data-step="3">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
@@ -416,9 +471,8 @@
           </div>
         </section>
 
-        <!-- ==================== MODUŁ 2: KLIKALNE KSIĄŻKI ==================== -->
+        <!-- ==================== MODUŁ 2 (GŁÓWNY): KSIĄŻKI ==================== -->
         <section id="panel-book" class="gen-panel" aria-label="Generator książek">
-          <!-- ETAP 1: OKŁADKA -->
           <div class="wizard-step active" data-step="0">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
@@ -460,7 +514,6 @@
             </div>
           </div>
 
-          <!-- ETAP 2: STRONY -->
           <div class="wizard-step" data-step="1">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
@@ -489,9 +542,8 @@
           </div>
         </section>
 
-        <!-- ==================== MODUŁ 3: TABLICZKI ==================== -->
+        <!-- ==================== MODUŁ 3 (GŁÓWNY): TABLICZKI ==================== -->
         <section id="panel-sign" class="gen-panel" aria-label="Generator tabliczek">
-          <!-- ETAP 1: TYP I DREWNO -->
           <div class="wizard-step active" data-step="0">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
@@ -544,7 +596,6 @@
             </div>
           </div>
 
-          <!-- ETAP 2: TEKST 4 LINII -->
           <div class="wizard-step" data-step="1">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
@@ -574,9 +625,8 @@
           </div>
         </section>
 
-        <!-- ==================== MODUŁ 4: CZAT I NAPISY ==================== -->
+        <!-- ==================== MODUŁ 4 (GŁÓWNY): CZAT I NAPISY ==================== -->
         <section id="panel-chat" class="gen-panel" aria-label="Generator czatu i napisów">
-          <!-- ETAP 1: TRYB I ODBIORCA -->
           <div class="wizard-step active" data-step="0">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
@@ -627,7 +677,6 @@
             </div>
           </div>
 
-          <!-- ETAP 2: TREŚĆ -->
           <div class="wizard-step" data-step="1">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
@@ -647,6 +696,497 @@
                 <span class="mc-gui-badge">subtitle</span>
               </div>
               <div id="rteChatSubtitle"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MODUŁ 5 (DODATKOWY): FAJERWERKI ==================== -->
+        <section id="panel-firework" class="gen-panel" aria-label="Generator fajerwerków">
+          <!-- ETAP 1: RAKIETA I PRESETY -->
+          <div class="wizard-step active" data-step="0">
+            <div class="mc-gui-window">
+              <div class="mc-gui-header">
+                <span class="mc-gui-title">
+                  <span data-pl="Etap 1 — Rakieta, moc lotu i szybkie miksy" data-en="Step 1 — Rocket, Flight Power & Mixes" data-es="Paso 1 — Cohete, vuelo y mezclas">Etap 1 — Rakieta, moc lotu i szybkie miksy</span>
+                </span>
+                <span class="mc-gui-badge">firework_rocket</span>
+              </div>
+
+              <div class="field">
+                <span class="field-label" data-pl="Gotowe miksy wielowarstwowe (kliknij, aby podejrzeć)" data-en="Ready multi-layer mixes" data-es="Mezclas listas">Gotowe miksy wielowarstwowe (kliknij, aby podejrzeć)</span>
+                <div id="fwPresetsBar" class="cat-pills"></div>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label class="field-label" for="fwTarget" data-pl="Odbiorca (@p / nick)" data-en="Target (@p / player)" data-es="Objetivo">Odbiorca (@p / nick)</label>
+                  <input id="fwTarget" class="text-input" type="text" value="@p" list="mcTargetPresets" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="fwCount" data-pl="Ilość rakiet" data-en="Count" data-es="Cantidad">Ilość rakiet</label>
+                  <input id="fwCount" class="num-input" type="number" value="16" min="1" max="6400" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="fwFlight">
+                    <span data-pl="Moc lotu (Proch 1–3)" data-en="Flight duration (1–3)" data-es="Duración (1–3)">Moc lotu (Proch 1–3)</span>
+                    <span id="fwFlightLabel" style="color:var(--accent);">2</span>
+                  </label>
+                  <input id="fwFlight" class="mc-range" type="range" min="1" max="3" step="1" value="2" data-tip="Określa wysokość lotu przed wybuchem (1 = nisko, 2 = średnio, 3 = wysoko)." />
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label" data-pl="Własna nazwa rakiety (opcjonalnie)" data-en="Custom rocket name (optional)" data-es="Nombre del cohete (opcional)">Własna nazwa rakiety (opcjonalnie)</span>
+                <div id="rteFwName"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ETAP 2: MIESZANIE ŁADUNKÓW I KSZTAŁTÓW -->
+          <div class="wizard-step" data-step="1">
+            <div class="mc-gui-window">
+              <div class="mc-gui-header">
+                <span class="mc-gui-title">
+                  <span data-pl="Etap 2 — Mieszanie ładunków (gwiazdek) i kształty" data-en="Step 2 — Mix Explosion Stars & Shapes" data-es="Paso 2 — Mezcla de cargas y formas">Etap 2 — Mieszanie ładunków (gwiazdek) i kształty</span>
+                </span>
+                <span id="fwLayerCountBadge" class="mc-gui-badge">2 / 7</span>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div id="fwLayersBar" class="fw-layers-bar"></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button id="btnFwAddLayer" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-tip="Dodaje kolejną warstwę wybuchu do tej samej rakiety — wszystkie warstwy wybuchną razem w jednym momencie." data-pl="+ Dodaj ładunek" data-en="+ Add star" data-es="+ Añadir carga">+ Dodaj ładunek</button>
+                  <button id="btnFwDupLayer" type="button" class="mc-btn mc-btn-sm" data-tip="Duplikuje aktualny ładunek z jego kolorami i efektami." data-pl="Duplikuj" data-en="Duplicate" data-es="Duplicar">Duplikuj</button>
+                  <button id="btnFwDelLayer" type="button" class="mc-btn mc-btn-sm mc-btn-danger" data-tip="Usuwa aktualnie zaznaczony ładunek z rakiety." data-pl="Usuń" data-en="Delete" data-es="Eliminar">Usuń</button>
+                </div>
+              </div>
+
+              <div id="fwLayerEditorBody" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="field">
+                  <span class="field-label" data-pl="Kształt wybuchu wybranej warstwy" data-en="Explosion shape for active star" data-es="Forma de la carga activa">Kształt wybuchu wybranej warstwy</span>
+                  <div id="fwShapeGrid" class="fw-shape-grid"></div>
+                </div>
+
+                <div class="field">
+                  <span class="field-label" data-pl="Efekty specjalne warstwy" data-en="Special effects" data-es="Efectos especiales">Efekty specjalne warstwy</span>
+                  <div class="check-grid">
+                    <label class="check-pill" data-tip="Dodaje efekt iskrzącego migotania pod koniec wybuchu (Glowstone Dust).">
+                      <input id="fwFlicker" type="checkbox" />
+                      <span data-pl="Migotanie (Twinkle / Flicker)" data-en="Twinkle / Flicker" data-es="Parpadeo (Twinkle)">Migotanie (Twinkle / Flicker)</span>
+                    </label>
+                    <label class="check-pill" data-tip="Każda cząsteczka zostawia za sobą świetlisty ogon podczas lotu (Diament).">
+                      <input id="fwTrail" type="checkbox" />
+                      <span data-pl="Świetlista smuga (Trail)" data-en="Glowing Trail" data-es="Estela (Trail)">Świetlista smuga (Trail)</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ETAP 3: KOLORY GŁÓWNE I ZANIKANIE -->
+          <div class="wizard-step" data-step="2">
+            <div class="mc-gui-window">
+              <div class="mc-gui-header">
+                <span class="mc-gui-title">
+                  <span data-pl="Etap 3 — Kolory wybuchu i zanikanie (Fade)" data-en="Step 3 — Explosion Colors & Fade" data-es="Paso 3 — Colores y fundido">Etap 3 — Kolory wybuchu i zanikanie (Fade)</span>
+                </span>
+                <span class="mc-gui-badge">HEX + 16 Dyes</span>
+              </div>
+
+              <div id="fwColorStepEmpty" style="display:none;font-size:0.8rem;color:var(--text-muted);padding:10px 2px;">
+                Wróć do Etapu 2 i dodaj przynajmniej jeden ładunek, aby ustawić jego kolory.
+              </div>
+
+              <div id="fwColorStepBody" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="mc-panel-inset" style="display:flex;flex-direction:column;gap:9px;">
+                  <div class="rte-head">
+                    <span class="rte-title" data-pl="Kolory główne (wybuch)" data-en="Primary colors" data-es="Colores principales">Kolory główne (wybuch)</span>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <label class="color-picker-pill"><span>HEX:</span><input id="fwHexMain" type="color" value="#38bdf8" /></label>
+                      <button id="btnFwAddHexMain" type="button" class="mc-btn mc-btn-sm" data-tip="Dodaje dowolny kolor HEX spoza standardowej palety 16 barwników Minecrafta.">+ Dodaj HEX</button>
+                    </div>
+                  </div>
+                  <div id="fwColorsList" class="fw-colors-list"></div>
+                  <div id="fwDyesMain" class="rte-color-swatches"></div>
+                </div>
+
+                <div class="mc-panel-inset" style="display:flex;flex-direction:column;gap:9px;">
+                  <div class="rte-head">
+                    <span class="rte-title" data-pl="Kolory zanikania (Fade — zmiana barwy w trakcie gaśnięcia)" data-en="Fade colors (color shift)" data-es="Colores de fundido (Fade)">Kolory zanikania (Fade — zmiana barwy w trakcie gaśnięcia)</span>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <label class="color-picker-pill"><span>HEX:</span><input id="fwHexFade" type="color" value="#f472b6" /></label>
+                      <button id="btnFwAddHexFade" type="button" class="mc-btn mc-btn-sm" data-tip="Dodaje własny kolor HEX, w który zmienią się iskry tuż przed zgaśnięciem.">+ Dodaj HEX</button>
+                    </div>
+                  </div>
+                  <div id="fwFadeList" class="fw-colors-list"></div>
+                  <div id="fwDyesFade" class="rte-color-swatches"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MODUŁ 6 (DODATKOWY): HOLOGRAMY ==================== -->
+        <section id="panel-hologram" class="gen-panel" aria-label="Generator hologramów">
+          <!-- ETAP 1: SILNIK, SKALA, TŁO -->
+          <div class="wizard-step active" data-step="0">
+            <div class="mc-gui-window">
+              <div class="mc-gui-header">
+                <span class="mc-gui-title">
+                  <span data-pl="Etap 1 — Typ hologramu, skala i tło" data-en="Step 1 — Hologram Engine, Scale & Background" data-es="Paso 1 — Tipo, escala y fondo">Etap 1 — Typ hologramu, skala i tło</span>
+                </span>
+                <button id="btnHoloCopyKill" type="button" class="mc-btn mc-btn-sm mc-btn-danger" data-tip="Kopiuje gotową komendę /kill do szybkiego usunięcia najbliższego hologramu w grze." data-pl="Kopiuj /kill" data-en="Copy /kill" data-es="Copiar /kill">Kopiuj /kill</button>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <span class="field-label">
+                    <span data-pl="Technologia hologramu" data-en="Hologram engine" data-es="Motor de holograma">Technologia hologramu</span>
+                    <span class="tip-dot" data-tip="text_display (1.19.4+) robi wieloliniowy napis jedną komendą ze skalowaniem i tłem. Armor Stand działa na wszystkich starych wersjach (1.8–1.19.3).">?</span>
+                  </span>
+                  <div id="holoEngineSeg" class="seg-control">
+                    <button type="button" class="seg-btn active" data-holo-engine="text_display">text_display (1.19.4+)</button>
+                    <button type="button" class="seg-btn" data-holo-engine="armor_stand">Armor Stand (Klasyk)</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="holoCoords">
+                    <span data-pl="Współrzędne spawnu" data-en="Spawn coordinates" data-es="Coordenadas">Współrzędne spawnu</span>
+                    <span class="tip-dot" data-tip="Domyślnie ~ ~2 ~ stawia hologram 2 bloki nad miejscem wykonania komendy.">?</span>
+                  </label>
+                  <input id="holoCoords" class="text-input" type="text" value="~ ~2 ~" autocomplete="off" />
+                </div>
+              </div>
+
+              <div id="holoDisplayOptions" style="display:flex;flex-direction:column;gap:11px;">
+                <div class="field-grid-2">
+                  <div class="field">
+                    <label class="field-label" for="holoBillboard">
+                      <span data-pl="Obracanie do gracza (Billboard)" data-en="Billboard mode" data-es="Modo Billboard">Obracanie do gracza (Billboard)</span>
+                      <span class="tip-dot" data-tip="center = napis zawsze patrzy prosto na gracza; vertical = kręci się tylko w lewo/prawo; fixed = wisi sztywno jak plakat na ścianie.">?</span>
+                    </label>
+                    <select id="holoBillboard" class="select-input"></select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="holoAlignment" data-pl="Wyrównanie tekstu" data-en="Text alignment" data-es="Alineación">Wyrównanie tekstu</label>
+                    <select id="holoAlignment" class="select-input"></select>
+                  </div>
+                </div>
+
+                <div class="field-grid-2">
+                  <div class="field">
+                    <label class="field-label" for="holoScale">
+                      <span data-pl="Skala napisu" data-en="Text scale" data-es="Escala">Skala napisu</span>
+                      <span id="holoScaleVal" style="color:var(--accent);">1.2×</span>
+                    </label>
+                    <input id="holoScale" class="mc-range" type="range" min="0.4" max="5" step="0.1" value="1.2" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="holoLineWidth">
+                      <span data-pl="Maks. szerokość linii (px)" data-en="Max line width (px)" data-es="Ancho máximo">Maks. szerokość linii (px)</span>
+                      <span class="tip-dot" data-tip="Gdy linia przekroczy tę szerokość w pikselach, Minecraft automatycznie zawinie ją do kolejnego wiersza.">?</span>
+                    </label>
+                    <input id="holoLineWidth" class="num-input" type="number" min="60" max="600" value="240" />
+                  </div>
+                </div>
+
+                <div class="field-grid-2">
+                  <div class="field">
+                    <span class="field-label" data-pl="Kolor tła panelu" data-en="Background color" data-es="Color de fondo">Kolor tła panelu</span>
+                    <label class="color-picker-pill" style="width:fit-content;">
+                      <span>HEX:</span>
+                      <input id="holoBgColor" type="color" value="#000000" />
+                    </label>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="holoBgAlpha">
+                      <span data-pl="Krycie tła (0% = brak tła)" data-en="Background opacity" data-es="Opacidad">Krycie tła (0% = brak tła)</span>
+                      <span id="holoBgAlphaVal" style="color:var(--accent);">45%</span>
+                    </label>
+                    <input id="holoBgAlpha" class="mc-range" type="range" min="0" max="100" step="5" value="45" />
+                  </div>
+                </div>
+
+                <div id="holoFixedRotWrap" class="field-grid-2" style="display:none;">
+                  <div class="field">
+                    <label class="field-label" for="holoYaw" data-pl="Obrót poziomy (Yaw °)" data-en="Horizontal Yaw (°)" data-es="Giro Yaw (°)">Obrót poziomy (Yaw °)</label>
+                    <input id="holoYaw" class="num-input" type="number" min="-180" max="180" value="0" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="holoPitch" data-pl="Pochylenie (Pitch °)" data-en="Vertical Pitch (°)" data-es="Inclinación Pitch (°)">Pochylenie (Pitch °)</label>
+                    <input id="holoPitch" class="num-input" type="number" min="-90" max="90" value="0" />
+                  </div>
+                </div>
+
+                <div class="check-grid">
+                  <label class="check-pill" data-tip="Dodaje ciemny cień pod literami — poprawia czytelność przy przezroczystym tle.">
+                    <input id="holoShadow" type="checkbox" checked />
+                    <span data-pl="Cień tekstu (Shadow)" data-en="Text Shadow" data-es="Sombra">Cień tekstu (Shadow)</span>
+                  </label>
+                  <label class="check-pill" data-tip="Sprawia, że hologram prześwituje przez ściany i bloki jak nicki graczy.">
+                    <input id="holoSeeThrough" type="checkbox" />
+                    <span data-pl="Widoczny przez ściany (see_through)" data-en="Visible through walls" data-es="Visible a través de muros">Widoczny przez ściany (see_through)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ETAP 2: LINIE TEKSTU HOLOGRAMU -->
+          <div class="wizard-step" data-step="1">
+            <div class="mc-gui-window">
+              <div class="mc-gui-header">
+                <span class="mc-gui-title">
+                  <span data-pl="Etap 2 — Linie tekstu hologramu" data-en="Step 2 — Hologram Text Lines" data-es="Paso 2 — Líneas del holograma">Etap 2 — Linie tekstu hologramu</span>
+                </span>
+                <span id="holoLineCountBadge" class="mc-gui-badge">3 linii</span>
+              </div>
+
+              <div class="rte-head">
+                <span class="rte-title" data-pl="Kolejność linii (kliknij linię, aby ją edytować poniżej)" data-en="Line order (click to edit)" data-es="Orden de líneas">Kolejność linii (kliknij linię, aby ją edytować poniżej)</span>
+                <button id="btnHoloAddLine" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-pl="+ Dodaj linię" data-en="+ Add line" data-es="+ Añadir línea">+ Dodaj linię</button>
+              </div>
+
+              <div id="holoLinesList" class="lore-list"></div>
+              <div id="rteHoloLine"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MODUŁ 7 (DODATKOWY): MOBY I BOSSOWIE ==================== -->
+        <section id="panel-mob" class="gen-panel" aria-label="Generator mobów i bossów">
+          <!-- ETAP 1: WYBÓR MOBA I NAZWA -->
+          <div class="wizard-step active" data-step="0">
+            <div class="mc-gui-window">
+              <div class="mc-gui-header">
+                <span class="mc-gui-title">
+                  <span data-pl="Etap 1 — Wybierz moba i nazwę nad głową" data-en="Step 1 — Pick Mob & Nameplate" data-es="Paso 1 — Elige Mob y nombre">Etap 1 — Wybierz moba i nazwę nad głową</span>
+                </span>
+                <span id="mobSelectedBadge" class="mc-gui-badge">wither_skeleton</span>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label class="field-label" for="mobCoords" data-pl="Współrzędne spawnu (/summon)" data-en="Spawn coordinates" data-es="Coordenadas">Współrzędne spawnu (/summon)</label>
+                  <input id="mobCoords" class="text-input" type="text" value="~ ~1 ~" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <span class="field-label" data-pl="Widoczność nazwy" data-en="Nameplate visibility" data-es="Visibilidad">Widoczność nazwy</span>
+                  <label class="check-pill" style="width:fit-content;" data-tip="Zawsze pokazuje nazwę nad głową moba (nawet gdy gracz nie celuje w niego kursorem).">
+                    <input id="mobNameVisible" type="checkbox" checked />
+                    <span data-pl="Zawsze widoczna nazwa (CustomNameVisible)" data-en="Always show name" data-es="Nombre siempre visible">Zawsze widoczna nazwa (CustomNameVisible)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="mobSpecialWrap" style="display:none;gap:10px;flex-wrap:wrap;align-items:center;">
+                <label id="mobPoweredCreeperWrap" class="check-pill" style="display:none;" data-tip="Tworzy Naładowanego Creepera (Charged Creeper) z niebieską aurą błyskawic.">
+                  <input id="mobPoweredCreeper" type="checkbox" />
+                  <span>Naładowany Creeper (powered)</span>
+                </label>
+                <div id="mobSlimeSizeWrap" class="field" style="display:none;max-width:190px;">
+                  <label class="field-label" for="mobSlimeSize">Rozmiar Szlamu (0–20)</label>
+                  <input id="mobSlimeSize" class="num-input" type="number" min="0" max="20" value="4" />
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label class="field-label" for="mobSearch" data-pl="Szukaj moba" data-en="Search mob" data-es="Buscar mob">Szukaj moba</label>
+                  <input id="mobSearch" class="text-input" type="text" placeholder="np. warden, zombie, wither, szkielet..." autocomplete="off" />
+                </div>
+                <div class="field">
+                  <span class="field-label" data-pl="Kategoria" data-en="Category" data-es="Categoría">Kategoria</span>
+                  <div id="mobCatPills" class="cat-pills"></div>
+                </div>
+              </div>
+
+              <div id="mobGrid" class="mc-inv-grid" style="max-height:220px;"></div>
+
+              <div class="field">
+                <span class="field-label" data-pl="Nazwa własna moba / bossa (HEX / Gradient)" data-en="Custom mob name" data-es="Nombre del mob">Nazwa własna moba / bossa (HEX / Gradient)</span>
+                <div id="rteMobName"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ETAP 2: STATYSTYKI, SKALA I FLAGI AI -->
+          <div class="wizard-step" data-step="1">
+            <div class="mc-gui-window">
+              <div class="mc-gui-header">
+                <span class="mc-gui-title">
+                  <span data-pl="Etap 2 — Statystyki bojowe, skala i flagi AI" data-en="Step 2 — Combat Stats, Scale & AI Flags" data-es="Paso 2 — Estadísticas e IA">Etap 2 — Statystyki bojowe, skala i flagi AI</span>
+                </span>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <button id="mobPresetMiniBoss" type="button" class="btn-link-subtle">Mini-Boss</button>
+                  <button id="mobPresetRaidBoss" type="button" class="btn-link-subtle">Raid Boss</button>
+                  <button id="mobPresetStatue" type="button" class="btn-link-subtle">Posąg / NPC</button>
+                </div>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label class="field-label" for="mobHp">
+                    <span>Zdrowie (HP)</span>
+                    <span class="tip-dot" data-tip="20 HP = 10 pełnych serc. Bossowie mają zwykle 150–1000 HP.">?</span>
+                  </label>
+                  <input id="mobHp" class="num-input" type="number" min="1" max="100000" value="250" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="mobDmg" data-pl="Obrażenia bazowe" data-en="Base Attack" data-es="Daño base">Obrażenia bazowe</label>
+                  <input id="mobDmg" class="num-input" type="number" min="0" max="2048" step="0.5" value="14" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="mobArmor" data-pl="Punkty pancerza" data-en="Armor points" data-es="Armadura">Punkty pancerza</label>
+                  <input id="mobArmor" class="num-input" type="number" min="0" max="30" value="12" />
+                </div>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label class="field-label" for="mobSpeed">
+                    <span data-pl="Prędkość ruchu" data-en="Move speed" data-es="Velocidad">Prędkość ruchu</span>
+                    <span class="tip-dot" data-tip="Standardowy zombie ma 0.23, szybki mob 0.35–0.45.">?</span>
+                  </label>
+                  <input id="mobSpeed" class="num-input" type="number" min="0" max="3" step="0.01" value="0.28" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="mobKbRes">
+                    <span data-pl="Odporność odrzut (0–1)" data-en="Knockback Res (0–1)" data-es="Res. empuje">Odporność odrzut (0–1)</span>
+                    <span class="tip-dot" data-tip="1.0 oznacza pełną odporność na odrzut od ciosów (jak Żelazny Golem).">?</span>
+                  </label>
+                  <input id="mobKbRes" class="num-input" type="number" min="0" max="1" step="0.1" value="0.6" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="mobScale">
+                    <span data-pl="Skala (1.20.5+)" data-en="Scale (1.20.5+)" data-es="Escala">Skala (1.20.5+)</span>
+                    <span id="mobScaleVal" style="color:var(--accent);">1.35×</span>
+                  </label>
+                  <input id="mobScale" class="mc-range" type="range" min="0.25" max="4" step="0.05" value="1.35" />
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label" data-pl="Flagi zachowania i AI" data-en="Behavior & AI flags" data-es="Banderas de IA">Flagi zachowania i AI</span>
+                <div id="mobFlagsGrid" class="check-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ETAP 3: EKWIPUNEK MOBA -->
+          <div class="wizard-step" data-step="2">
+            <div class="mc-gui-window">
+              <div class="mc-gui-header">
+                <span class="mc-gui-title">
+                  <span data-pl="Etap 3 — Broń, zbroja i szansa na drop" data-en="Step 3 — Weapons, Armor & Drop Chance" data-es="Paso 3 — Equipamiento y drop">Etap 3 — Broń, zbroja i szansa na drop</span>
+                </span>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <button id="btnMobKitNetherite" type="button" class="btn-link-subtle">Zestaw Netheryt</button>
+                  <button id="btnMobKitDiamond" type="button" class="btn-link-subtle">Zestaw Diament</button>
+                  <button id="btnMobKitArcher" type="button" class="btn-link-subtle">Łucznik</button>
+                  <button id="btnMobKitClear" type="button" class="btn-link-subtle" style="color:#fca5a5;">Wyczyść</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="mobDropChance">
+                  <span data-pl="Szansa na wypadnięcie ekwipunku po zabiciu" data-en="Equipment drop chance on death" data-es="Probabilidad de drop">Szansa na wypadnięcie ekwipunku po zabiciu</span>
+                  <span id="mobDropChanceVal" style="color:var(--accent);">15%</span>
+                </label>
+                <input id="mobDropChance" class="mc-range" type="range" min="0" max="100" step="0.5" value="15" data-tip="0% = boss nigdy nie zrzuci swojej broni/zbroi; 100% = gwarantowany drop po pokonaniu." />
+              </div>
+
+              <div id="mobEquipGrid" class="mob-equip-grid"></div>
+            </div>
+          </div>
+
+          <!-- ETAP 4: EFEKTY MIKSTUR NA MOBIE -->
+          <div class="wizard-step" data-step="3">
+            <div class="mc-gui-window">
+              <div class="mc-gui-header">
+                <span class="mc-gui-title">
+                  <span data-pl="Etap 4 — Stałe efekty mikstur na mobie" data-en="Step 4 — Active Potion Effects" data-es="Paso 4 — Efectos de pociones">Etap 4 — Stałe efekty mikstur na mobie</span>
+                </span>
+                <button id="btnMobAddEffect" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-pl="+ Dodaj efekt" data-en="+ Add effect" data-es="+ Añadir efecto">+ Dodaj efekt</button>
+              </div>
+              <div id="mobEffectsList" class="attr-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MODUŁ 8 (DODATKOWY): KALKULATOR MC ==================== -->
+        <section id="panel-calc" class="gen-panel" aria-label="Kalkulator portali i chunków">
+          <!-- ETAP 1: PORTALE I CHUNKI -->
+          <div class="wizard-step active" data-step="0">
+            <div class="mc-gui-window">
+              <div class="mc-gui-header">
+                <span class="mc-gui-title">
+                  <span data-pl="Etap 1 — Portale Netheru, chunki i plik regionu" data-en="Step 1 — Nether Portals, Chunks & Region" data-es="Paso 1 — Portales y Chunks">Etap 1 — Portale Netheru, chunki i plik regionu</span>
+                </span>
+                <button id="btnCalcResetZero" type="button" class="btn-outline">0, 64, 0</button>
+              </div>
+
+              <div class="field">
+                <span class="field-label">
+                  <span data-pl="Wymiar wpisywanych współrzędnych" data-en="Input dimension" data-es="Dimensión de entrada">Wymiar wpisywanych współrzędnych</span>
+                  <span class="tip-dot" data-tip="Wybierz, czy wpisujesz pozycję ze Świata Głównego (przeliczy na Nether ÷8), czy z Netheru (przeliczy na Overworld ×8).">?</span>
+                </span>
+                <div id="calcSourceSeg" class="seg-control">
+                  <button type="button" class="seg-btn active" data-calc-src="overworld">Overworld → Nether (÷8)</button>
+                  <button type="button" class="seg-btn" data-calc-src="nether">Nether → Overworld (×8)</button>
+                </div>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label class="field-label" for="calcX">Współrzędna X</label>
+                  <input id="calcX" class="num-input" type="number" value="1248" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="calcY">Wysokość Y</label>
+                  <input id="calcY" class="num-input" type="number" min="-64" max="320" value="64" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="calcZ">Współrzędna Z</label>
+                  <input id="calcZ" class="num-input" type="number" value="-832" />
+                </div>
+              </div>
+
+              <div id="calcPortalResult" class="calc-portal-grid"></div>
+              <div id="calcChunkResult"></div>
+            </div>
+          </div>
+
+          <!-- ETAP 2: DYSTANS I CZAS PODRÓŻY -->
+          <div class="wizard-step" data-step="1">
+            <div class="mc-gui-window">
+              <div class="mc-gui-header">
+                <span class="mc-gui-title">
+                  <span data-pl="Etap 2 — Dystans 2D/3D i czas podróży (Overworld vs Nether)" data-en="Step 2 — Distance & Travel Time" data-es="Paso 2 — Distancia y viaje">Etap 2 — Dystans 2D/3D i czas podróży (Overworld vs Nether)</span>
+                </span>
+                <button id="btnCalcUseFromStep1" type="button" class="btn-outline" data-tip="Podstawia współrzędne Overworld z Etapu 1 jako Punkt A.">Użyj z Etapu 1 jako A</button>
+              </div>
+
+              <div class="mc-panel-inset" style="display:flex;flex-direction:column;gap:8px;">
+                <span class="rte-title">Punkt A (Start — Overworld)</span>
+                <div class="field-grid-3">
+                  <div class="field"><label class="field-label" for="calcAX">X</label><input id="calcAX" class="num-input" type="number" value="1248" /></div>
+                  <div class="field"><label class="field-label" for="calcAY">Y</label><input id="calcAY" class="num-input" type="number" value="64" /></div>
+                  <div class="field"><label class="field-label" for="calcAZ">Z</label><input id="calcAZ" class="num-input" type="number" value="-832" /></div>
+                </div>
+              </div>
+
+              <div class="mc-panel-inset" style="display:flex;flex-direction:column;gap:8px;">
+                <span class="rte-title">Punkt B (Cel — Overworld)</span>
+                <div class="field-grid-3">
+                  <div class="field"><label class="field-label" for="calcBX">X</label><input id="calcBX" class="num-input" type="number" value="-420" /></div>
+                  <div class="field"><label class="field-label" for="calcBY">Y</label><input id="calcBY" class="num-input" type="number" value="72" /></div>
+                  <div class="field"><label class="field-label" for="calcBZ">Z</label><input id="calcBZ" class="num-input" type="number" value="910" /></div>
+                </div>
+              </div>
+
+              <div id="calcDistResult"></div>
             </div>
           </div>
         </section>
@@ -708,7 +1248,7 @@
         </div>
       </main>
 
-      <!-- PRAWA KOLUMNA: PRZYPIĘTY PODGLĄD NA ŻYWO -->
+      <!-- PRAWA KOLUMNA: PRZYPIĘTY PODGLĄD NA ŻYWO DLA WSZYSTKICH 8 NARZĘDZI -->
       <aside class="preview-column" aria-label="Podgląd w grze">
         <div class="mc-gui-window">
           <div class="mc-gui-header">
@@ -718,7 +1258,7 @@
             <span id="previewModeBadge" class="mc-gui-badge">Tooltip</span>
           </div>
 
-          <!-- Podgląd 1: Przedmiot + Fioletowy Tooltip -->
+          <!-- Podgląd 1: Przedmiot -->
           <div id="preview-item" class="mc-item-preview-wrap">
             <div class="mc-item-showcase">
               <div id="prevItemSlot" class="mc-item-showcase-slot">
@@ -731,7 +1271,7 @@
             <div id="prevItemTooltip" class="mc-tooltip"></div>
           </div>
 
-          <!-- Podgląd 2: Pergamin Książki -->
+          <!-- Podgląd 2: Książka -->
           <div id="preview-book" class="mc-book-frame" style="display:none;">
             <div class="mc-book-page">
               <div id="prevBookPageNum" class="mc-book-page-num">Strona 1 z 1</div>
@@ -744,7 +1284,7 @@
             <div id="prevBookHoverTip" class="mc-live-hover-tip"></div>
           </div>
 
-          <!-- Podgląd 3: Deska Tabliczki -->
+          <!-- Podgląd 3: Tabliczka -->
           <div id="preview-sign" class="mc-sign-wrap" style="display:none;">
             <div id="prevSignChains" class="mc-sign-chains">
               <span class="mc-sign-chain"></span>
@@ -761,14 +1301,13 @@
             <div id="prevSignHoverTip" class="mc-live-hover-tip"></div>
           </div>
 
-          <!-- Podgląd 4: Okno gry (Czat / Title / Actionbar) -->
+          <!-- Podgląd 4: Czat / Title / Actionbar -->
           <div id="preview-chat" style="display:none;">
             <div id="prevChatViewport" class="mc-viewport">
               <div id="prevTitleOverlay" class="mc-title-overlay">
                 <div id="prevTitleMain" class="mc-title-main"></div>
                 <div id="prevTitleSub" class="mc-title-sub"></div>
               </div>
-
               <div style="display:flex;flex-direction:column;gap:8px;">
                 <div id="prevChatBox" class="mc-chat-box"></div>
                 <div id="prevActionbar" class="mc-actionbar-text" style="display:none;"></div>
@@ -786,6 +1325,54 @@
               </div>
             </div>
             <div id="prevChatHoverTip" class="mc-live-hover-tip"></div>
+          </div>
+
+          <!-- Podgląd 5 (Dodatkowy): Symulator Fajerwerków na Canvas -->
+          <div id="preview-firework" style="display:none;flex-direction:column;">
+            <div class="fw-canvas-wrap">
+              <canvas id="fwPreviewCanvas"></canvas>
+            </div>
+            <div class="fw-sim-controls">
+              <button id="btnFwLaunchNow" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-tip="Wystrzeliwuje rakietę z aktualnym miksem ładunków w podglądzie nieba.">Odpal rakietę</button>
+              <div style="display:flex;gap:5px;">
+                <button id="btnFwSalvoToggle" type="button" class="btn-outline" data-tip="Przełącza pomiędzy pojedynczą rakietą a salwą 3 rakiet pod rząd.">Tryb: 1 rakieta</button>
+                <button id="btnFwAutoToggle" type="button" class="btn-outline" data-tip="Włącza lub zatrzymuje automatyczne odpalanie fajerwerków co chwilę.">Auto: WŁ</button>
+              </div>
+            </div>
+            <div id="fwPreviewMeta" class="fw-preview-meta"></div>
+          </div>
+
+          <!-- Podgląd 6 (Dodatkowy): Hologram -->
+          <div id="preview-hologram" class="mc-holo-stage" style="display:none;">
+            <div id="prevHoloBox" class="mc-holo-box"></div>
+            <div id="prevHoloMeta" class="mc-holo-meta"></div>
+          </div>
+
+          <!-- Podgląd 7 (Dodatkowy): Karta Moba / Bossa -->
+          <div id="preview-mob" class="mob-card-preview" style="display:none;">
+            <div class="mob-prev-header">
+              <div id="prevMobAvatar" class="mob-prev-avatar">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="#f8fafc"><rect x="4" y="4" width="16" height="16" rx="3" opacity="0.9"/><rect x="7.5" y="9" width="3" height="3" fill="#0f172a"/><rect x="13.5" y="9" width="3" height="3" fill="#0f172a"/><rect x="9.5" y="14" width="5" height="2.2" fill="#0f172a"/></svg>
+              </div>
+              <div style="min-width:0;flex:1;">
+                <div id="prevMobName" class="mob-prev-name"></div>
+                <div id="prevMobTypeId" class="mob-prev-type"></div>
+              </div>
+            </div>
+            <div class="mob-hp-bar">
+              <div id="prevMobHpFill" class="mob-hp-fill" style="width:65%;"></div>
+              <span id="prevMobHpText" class="mob-hp-text">250 HP</span>
+            </div>
+            <div id="prevMobStats" class="mob-stats-grid"></div>
+            <div id="prevMobEquip" class="mob-prev-equip-grid"></div>
+            <div id="prevMobBadges" class="mob-prev-badges"></div>
+          </div>
+
+          <!-- Podgląd 8 (Dodatkowy): Siatka Chunka 16x16 i Portale -->
+          <div id="preview-calc" class="calc-preview-wrap" style="display:none;">
+            <canvas id="calcChunkCanvas"></canvas>
+            <div id="prevCalcPortalSummary" class="calc-prev-summary"></div>
+            <div id="prevCalcMeta" class="mc-holo-meta"></div>
           </div>
         </div>
 
@@ -818,7 +1405,7 @@
       </div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input id="presetNameInput" class="text-input" style="flex:1;min-width:180px;" type="text" maxlength="40" data-ph-pl="Nazwa projektu (np. Miecz VIP, Tabliczka Spawn)..." data-ph-en="Preset name (e.g. VIP Sword, Spawn Sign)..." data-ph-es="Nombre del proyecto..." placeholder="Nazwa projektu (np. Miecz VIP, Tabliczka Spawn)..." autocomplete="off" />
+        <input id="presetNameInput" class="text-input" style="flex:1;min-width:180px;" type="text" maxlength="40" data-ph-pl="Nazwa projektu (np. Miecz VIP, Boss, Rakieta)..." data-ph-en="Preset name (e.g. VIP Sword, Boss, Rocket)..." data-ph-es="Nombre del proyecto..." placeholder="Nazwa projektu (np. Miecz VIP, Boss, Rakieta)..." autocomplete="off" />
         <button id="btnSavePresetConfirm" class="btn-primary" type="button" data-pl="Zapisz bieżący" data-en="Save current" data-es="Guardar actual">Zapisz bieżący</button>
       </div>
 
@@ -841,12 +1428,14 @@
   <div id="mcFloatingTip" class="mc-floating-tip" role="tooltip" aria-hidden="true"></div>
 
   <!-- SKRYPTY STUDIO KOMEND -->
-  <script src="mc-data.js?v=3" defer></script>
-  <script src="mc-engine.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="mc-data.js?v=5" defer></script>
+  <script src="mc-engine.js?v=5" defer></script>
+  <script src="mc-extras-engine.js?v=5" defer></script>
+  <script src="mc-extras-ui.js?v=5" defer></script>
+  <script src="app.js?v=5" defer></script>
 
   <!-- WSPÓLNE SKRYPTY EKOSYSTEMU MECEPY -->
-  <script src="/motywy.js?v=2" defer></script>
+  <script src="/motywy.js?v=3" defer></script>
   <script src="/licencja.js?v=2" defer></script>
   <script src="/regulamin.js?v=2" defer></script>
 </body>
