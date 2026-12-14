@@ -78,11 +78,13 @@
       deleteBtn: 'Usuń',
       copyBtn: 'Kopiuj',
       cmdLabel: 'Komenda',
+      charsShort: 'zn.',
       chatLimitWarn: 'Komenda przekracza limit czatu (256 znaków) — wklej ją do Bloku Poleceń (Command Block).',
       chatOkBadge: 'Czat OK',
       cmdBlockBadge: 'Wymaga Command Blocka',
       noLore: 'Brak linii opisu. Kliknij „+ Dodaj linię opisu”.',
       noAttrs: 'Brak własnych atrybutów. Kliknij „+ Dodaj atrybut”.',
+      enchToggleTip: (name, max) => `Kliknij, aby włączyć/wyłączyć zaklęcie ${name} (maks. w grze: ${max}, w komendzie do 255).`,
       itemsCount: (shown, total) => `Pozycji na liście: ${shown} / ${total}`,
       noItemsFound: 'Brak pozycji na liście dla tej frazy.',
       notOnList: 'Nie ma na liście?',
@@ -214,11 +216,13 @@
       deleteBtn: 'Delete',
       copyBtn: 'Copy',
       cmdLabel: 'Command',
+      charsShort: 'ch.',
       chatLimitWarn: 'Command exceeds the 256-character chat limit — paste it into a Command Block.',
       chatOkBadge: 'Chat OK',
       cmdBlockBadge: 'Command Block required',
       noLore: 'No lore lines yet. Click "+ Add lore line".',
       noAttrs: 'No custom attributes yet. Click "+ Add attribute".',
+      enchToggleTip: (name, max) => `Click to toggle ${name} (vanilla max: ${max}, command max: 255).`,
       itemsCount: (shown, total) => `Items listed: ${shown} / ${total}`,
       noItemsFound: 'No matching items in the catalog.',
       notOnList: 'Not on the list?',
@@ -350,11 +354,13 @@
       deleteBtn: 'Eliminar',
       copyBtn: 'Copiar',
       cmdLabel: 'Comando',
+      charsShort: 'car.',
       chatLimitWarn: 'El comando supera el límite del chat (256 caracteres) — pégalo en un Bloque de Comandos.',
       chatOkBadge: 'Chat OK',
       cmdBlockBadge: 'Requiere Bloque de Comandos',
       noLore: 'Sin líneas de Lore. Pulsa "+ Añadir línea".',
       noAttrs: 'Sin atributos personalizados. Pulsa "+ Añadir atributo".',
+      enchToggleTip: (name, max) => `Pulsa para activar/desactivar ${name} (máx. en juego: ${max}, en comando hasta 255).`,
       itemsCount: (shown, total) => `Objetos listados: ${shown} / ${total}`,
       noItemsFound: 'No se encontraron objetos en la lista.',
       notOnList: '¿No está en la lista?',
@@ -783,7 +789,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. POMOCNIKI DOM, ESCAPING, KOPIOWANIE, TOAST I PODPOWIEDZI (HOVER / HOLD)
+     5. POMOCNIKI DOM, ESCAPING, KOPIOWANIE, TOAST I PODPOWIEDZI (PL/EN/ES)
      ------------------------------------------------------------------------ */
   const $ = (id) => document.getElementById(id);
 
@@ -834,6 +840,17 @@
     }
   }
 
+  function getLocalizedTip(el) {
+    if (!el) return '';
+    if (currentLang === 'en') {
+      return el.getAttribute('data-tip-en') || el.getAttribute('data-tip') || '';
+    }
+    if (currentLang === 'es') {
+      return el.getAttribute('data-tip-es') || el.getAttribute('data-tip-en') || el.getAttribute('data-tip') || '';
+    }
+    return el.getAttribute('data-tip') || '';
+  }
+
   function initFloatingTooltips() {
     const tipEl = $('mcFloatingTip');
     if (!tipEl) return;
@@ -872,7 +889,7 @@
     }
 
     function showTip(el, px, py, autoHideMs) {
-      const text = el && el.getAttribute('data-tip');
+      const text = getLocalizedTip(el);
       if (!text) return;
       activeTarget = el;
       tipEl.textContent = text;
@@ -895,14 +912,14 @@
     }
 
     document.addEventListener('mouseover', (e) => {
-      const el = e.target.closest('[data-tip]');
+      const el = e.target.closest('[data-tip],[data-tip-en],[data-tip-es]');
       if (!el || el === activeTarget) return;
       showTip(el, e.clientX, e.clientY);
     });
 
     document.addEventListener('mousemove', (e) => {
       if (!activeTarget) return;
-      if (!e.target.closest('[data-tip]')) {
+      if (!e.target.closest('[data-tip],[data-tip-en],[data-tip-es]')) {
         hideTip();
         return;
       }
@@ -929,7 +946,7 @@
     });
 
     document.addEventListener('touchstart', (e) => {
-      const el = e.target.closest('[data-tip]');
+      const el = e.target.closest('[data-tip],[data-tip-en],[data-tip-es]');
       if (!el) { hideTip(); return; }
       if (holdTimer) clearTimeout(holdTimer);
       const touch = e.touches && e.touches[0];
@@ -1049,6 +1066,13 @@
     $('wizardModuleTitle').textContent = headPair[0];
     $('wizardModuleHint').textContent = headPair[1];
 
+    // Animowany pasek postępu
+    const progressEl = $('wizardProgressFill');
+    if (progressEl) {
+      const pct = steps.length > 0 ? ((cur + 1) / steps.length) * 100 : 100;
+      progressEl.style.width = `${pct.toFixed(1)}%`;
+    }
+
     const stepper = $('wizardStepper');
     stepper.innerHTML = steps
       .map((st, idx) => {
@@ -1121,7 +1145,8 @@
         else if (seg.type === 'score') displayText = '42';
         else if (seg.type === 'keybind') {
           const kb = Data.KEYBINDS.find((k) => k.id === seg.keybind);
-          displayText = kb ? `[${kb.label.split(' ')[0]}]` : `[${seg.keybind}]`;
+          const kbLabel = kb ? Data.loc(kb, 'label', currentLang) : seg.keybind;
+          displayText = `[${kbLabel.split(' ')[0]}]`;
         } else if (seg.type === 'translate') {
           displayText = seg.translate || '';
         } else {
@@ -1166,7 +1191,7 @@
       return `${tr.hoverItemLabel}: ${label}`;
     }
     if (seg.hoverAction === 'show_entity') {
-      return `${tr.hoverEntityLabel}: ${seg.hoverEntityName || 'Gracz'} (${seg.hoverEntityType || 'minecraft:player'})`;
+      return `${tr.hoverEntityLabel}: ${seg.hoverEntityName || 'Player'} (${seg.hoverEntityType || 'minecraft:player'})`;
     }
     return '';
   }
@@ -1204,7 +1229,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. WSPÓLNY EDYTOR RICH TEXT
+     9. WSPÓLNY EDYTOR RICH TEXT (PEŁNY PL / EN / ES)
      ------------------------------------------------------------------------ */
   function renderRichTextEditor(cfg) {
     const container = $(cfg.containerId);
@@ -1268,7 +1293,7 @@
           <div class="field"><label class="field-label">${tr.scoreObj}</label><input class="text-input" type="text" data-rte-field="scoreObjective" value="${escapeHtml(seg.scoreObjective)}" autocomplete="off" /></div>
         </div>`;
     } else if (seg.type === 'keybind') {
-      const kbOpts = Data.KEYBINDS.map((k) => `<option value="${k.id}" ${seg.keybind === k.id ? 'selected' : ''}>${escapeHtml(k.label)} (${k.id})</option>`).join('');
+      const kbOpts = Data.KEYBINDS.map((k) => `<option value="${k.id}" ${seg.keybind === k.id ? 'selected' : ''}>${escapeHtml(Data.loc(k, 'label', currentLang))} (${k.id})</option>`).join('');
       typeFieldsHtml = `<div class="field"><label class="field-label">${tr.keybind}</label><select class="select-input" data-rte-field="keybind">${kbOpts}</select></div>`;
     } else if (seg.type === 'translate') {
       typeFieldsHtml = `<div class="field"><label class="field-label">${tr.translateKey}</label><input class="text-input" type="text" data-rte-field="translate" value="${escapeHtml(seg.translate)}" placeholder="item.minecraft.diamond_sword" autocomplete="off" /></div>`;
@@ -1276,7 +1301,7 @@
 
     let colorPickerHtml = '';
     if (seg.colorMode === 'mc') {
-      colorPickerHtml = `<div class="rte-color-swatches">${Data.MC_COLORS.map((c) => `<button type="button" class="mc-swatch ${seg.color === c.id ? 'active' : ''}" data-rte-mc-color="${c.id}" style="background:${c.hex};" data-tip="${escapeHtml(c.name)} (${c.id})"></button>`).join('')}</div>`;
+      colorPickerHtml = `<div class="rte-color-swatches">${Data.MC_COLORS.map((c) => `<button type="button" class="mc-swatch ${seg.color === c.id ? 'active' : ''}" data-rte-mc-color="${c.id}" style="background:${c.hex};" data-tip="${escapeHtml(Data.loc(c, 'name', currentLang))} (${c.id})"></button>`).join('')}</div>`;
     } else if (seg.colorMode === 'hex') {
       colorPickerHtml = `
         <div class="rte-hex-row">
@@ -1297,7 +1322,7 @@
     let clickHtml = '';
     if (allowClick) {
       const clickMeta = availableClicks.find((c) => c.id === seg.clickAction) || availableClicks[0];
-      const clickOpts = availableClicks.map((c) => `<option value="${c.id}" ${seg.clickAction === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('');
+      const clickOpts = availableClicks.map((c) => `<option value="${c.id}" ${seg.clickAction === c.id ? 'selected' : ''}>${escapeHtml(Data.loc(c, 'label', currentLang))}</option>`).join('');
       clickHtml = `
         <div class="rte-subpanel">
           <div class="field-grid-2">
@@ -1309,10 +1334,10 @@
 
     let hoverHtml = '';
     if (allowHover) {
-      const hoverOpts = Data.HOVER_ACTIONS.map((h) => `<option value="${h.id}" ${seg.hoverAction === h.id ? 'selected' : ''}>${escapeHtml(h.label)}</option>`).join('');
+      const hoverOpts = Data.HOVER_ACTIONS.map((h) => `<option value="${h.id}" ${seg.hoverAction === h.id ? 'selected' : ''}>${escapeHtml(Data.loc(h, 'label', currentLang))}</option>`).join('');
       let hoverDetail = '';
       if (seg.hoverAction === 'show_text') {
-        const colOpts = Data.MC_COLORS.map((c) => `<option value="${c.id}" ${seg.hoverColor === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
+        const colOpts = Data.MC_COLORS.map((c) => `<option value="${c.id}" ${seg.hoverColor === c.id ? 'selected' : ''}>${escapeHtml(Data.loc(c, 'name', currentLang))}</option>`).join('');
         hoverDetail = `
           <div class="field-grid-2">
             <div class="field"><label class="field-label">${tr.hoverText}</label><input class="text-input" type="text" data-rte-field="hoverText" value="${escapeHtml(seg.hoverText)}" placeholder="${escapeHtml(tr.hoverTextPh)}" autocomplete="off" /></div>
@@ -1321,7 +1346,7 @@
       } else if (seg.hoverAction === 'show_item') {
         hoverDetail = `<div class="field"><label class="field-label">${tr.hoverItem}</label><input class="text-input" type="text" data-rte-field="hoverItemId" value="${escapeHtml(seg.hoverItemId)}" placeholder="diamond_sword" autocomplete="off" /></div>`;
       } else if (seg.hoverAction === 'show_entity') {
-        const entOpts = Data.ENTITIES.map((en) => `<option value="${en.id}" ${seg.hoverEntityType === en.id ? 'selected' : ''}>${escapeHtml(en.label)}</option>`).join('');
+        const entOpts = Data.ENTITIES.map((en) => `<option value="${en.id}" ${seg.hoverEntityType === en.id ? 'selected' : ''}>${escapeHtml(Data.loc(en, 'label', currentLang))}</option>`).join('');
         hoverDetail = `
           <div class="field-grid-2">
             <div class="field"><label class="field-label">${tr.hoverEntityType}</label><select class="select-input" data-rte-field="hoverEntityType">${entOpts}</select></div>
@@ -1331,7 +1356,7 @@
       hoverHtml = `<div class="rte-subpanel"><div class="field"><label class="field-label">${tr.hoverEvent}</label><select class="select-input" data-rte-select-rerender="hoverAction">${hoverOpts}</select></div>${hoverDetail}</div>`;
     }
 
-    const segTypeOpts = Data.SEGMENT_TYPES.map((st) => `<option value="${st.id}" ${seg.type === st.id ? 'selected' : ''}>${escapeHtml(st.label)}</option>`).join('');
+    const segTypeOpts = Data.SEGMENT_TYPES.map((st) => `<option value="${st.id}" ${seg.type === st.id ? 'selected' : ''}>${escapeHtml(Data.loc(st, 'label', currentLang))}</option>`).join('');
 
     container.innerHTML = `
       <div class="rte-box">
@@ -1630,7 +1655,7 @@
           <div class="lore-row ${i === ui.activeLoreIdx ? 'active' : ''}" data-lore-pick="${i}">
             <span class="lore-line-num">#${i + 1}</span>
             <span class="lore-line-preview mc-font">${prevHtml}</span>
-            <button type="button" class="btn-link-subtle" style="color:#fca5a5;" data-lore-del="${i}" aria-label="Usuń linię">✕</button>
+            <button type="button" class="btn-link-subtle" style="color:#fca5a5;" data-lore-del="${i}" aria-label="Delete line">✕</button>
           </div>
         `;
       })
@@ -1692,16 +1717,22 @@
         }
       }
       if (!q) return true;
-      return enc.name.toLowerCase().includes(q) || enc.id.toLowerCase().includes(q);
+      return (
+        enc.name.toLowerCase().includes(q) ||
+        (enc.nameEn && enc.nameEn.toLowerCase().includes(q)) ||
+        (enc.nameEs && enc.nameEs.toLowerCase().includes(q)) ||
+        enc.id.toLowerCase().includes(q)
+      );
     });
 
     listEl.innerHTML = visible
       .map((enc) => {
         const lvl = activeMap.get(enc.id) || 0;
+        const encName = Data.loc(enc, 'name', currentLang);
         return `
           <div class="enchant-row ${lvl > 0 ? 'active' : ''} ${enc.curse ? 'is-curse' : ''}" data-ench-row="${enc.id}">
-            <div class="enchant-info" data-ench-toggle="${enc.id}" data-tip="Kliknij, aby włączyć/wyłączyć zaklęcie ${escapeHtml(enc.name)} (maks. w grze: ${enc.maxVanilla}, w komendzie do 255).">
-              <span class="enchant-name">${escapeHtml(enc.name)}</span>
+            <div class="enchant-info" data-ench-toggle="${enc.id}" data-tip="${escapeHtml(t().enchToggleTip(encName, enc.maxVanilla))}">
+              <span class="enchant-name">${escapeHtml(encName)}</span>
               <span class="enchant-meta">${enc.id} • max ${enc.maxVanilla}</span>
             </div>
             <div class="enchant-lvl-wrap">
@@ -1757,9 +1788,11 @@
 
   function renderHideFlagsGrid() {
     const grid = $('itemHideFlagsGrid');
-    grid.innerHTML = Data.HIDE_FLAGS.map(
-      (f) => `<label class="check-pill" ${f.tip ? `data-tip="${escapeHtml(f.tip)}"` : ''}><input type="checkbox" data-hide-flag="${f.id}" ${state.item.hideFlags.includes(f.id) ? 'checked' : ''} /><span>${escapeHtml(f.label)}</span></label>`
-    ).join('');
+    grid.innerHTML = Data.HIDE_FLAGS.map((f) => {
+      const lbl = Data.loc(f, 'label', currentLang);
+      const tip = Data.loc(f, 'tip', currentLang);
+      return `<label class="check-pill" ${tip ? `data-tip="${escapeHtml(tip)}"` : ''}><input type="checkbox" data-hide-flag="${f.id}" ${state.item.hideFlags.includes(f.id) ? 'checked' : ''} /><span>${escapeHtml(lbl)}</span></label>`;
+    }).join('');
 
     grid.querySelectorAll('[data-hide-flag]').forEach((cb) => {
       cb.addEventListener('change', () => {
@@ -1784,16 +1817,16 @@
 
     list.innerHTML = attrs
       .map((a, idx) => {
-        const attrOpts = Data.ATTRIBUTES.map((m) => `<option value="${m.id}" ${a.id === m.id ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
-        const opOpts = Data.ATTRIBUTE_OPS.map((o) => `<option value="${o.id}" ${a.operation === o.id ? 'selected' : ''}>${escapeHtml(o.label)}</option>`).join('');
-        const slotOpts = Data.ATTRIBUTE_SLOTS.map((s) => `<option value="${s.id}" ${a.slot === s.id ? 'selected' : ''}>${escapeHtml(s.label)}</option>`).join('');
+        const attrOpts = Data.ATTRIBUTES.map((m) => `<option value="${m.id}" ${a.id === m.id ? 'selected' : ''}>${escapeHtml(Data.loc(m, 'name', currentLang))}</option>`).join('');
+        const opOpts = Data.ATTRIBUTE_OPS.map((o) => `<option value="${o.id}" ${a.operation === o.id ? 'selected' : ''}>${escapeHtml(Data.loc(o, 'label', currentLang))}</option>`).join('');
+        const slotOpts = Data.ATTRIBUTE_SLOTS.map((s) => `<option value="${s.id}" ${a.slot === s.id ? 'selected' : ''}>${escapeHtml(Data.loc(s, 'label', currentLang))}</option>`).join('');
         return `
           <div class="attr-row" data-attr-idx="${idx}">
             <select class="select-input" data-attr-field="id">${attrOpts}</select>
             <input class="num-input" type="number" step="0.05" data-attr-field="amount" value="${escapeHtml(String(a.amount))}" />
             <select class="select-input" data-attr-field="operation">${opOpts}</select>
             <select class="select-input" data-attr-field="slot">${slotOpts}</select>
-            <button type="button" class="btn-danger" style="padding:6px 9px;" data-attr-del="${idx}" aria-label="Usuń">✕</button>
+            <button type="button" class="btn-danger" style="padding:6px 9px;" data-attr-del="${idx}" aria-label="Delete">✕</button>
           </div>
         `;
       })
@@ -1866,7 +1899,7 @@
     const ver = Data.getVersion(state.versionId);
 
     const modeSel = $('signMode');
-    modeSel.innerHTML = Data.SIGN_MODES.map((m) => `<option value="${m.id}" ${sg.signMode === m.id ? 'selected' : ''}>${escapeHtml(m.label)}</option>`).join('');
+    modeSel.innerHTML = Data.SIGN_MODES.map((m) => `<option value="${m.id}" ${sg.signMode === m.id ? 'selected' : ''}>${escapeHtml(Data.loc(m, 'label', currentLang))}</option>`).join('');
 
     const modeMeta = Data.SIGN_MODES.find((m) => m.id === sg.signMode) || Data.SIGN_MODES[0];
     $('signTargetWrap').style.display = modeMeta.cmd === 'give' ? 'flex' : 'none';
@@ -1880,7 +1913,7 @@
 
     const woodGrid = $('signWoodGrid');
     woodGrid.innerHTML = Data.SIGN_WOODS.map(
-      (w) => `<button type="button" class="wood-chip ${sg.wood === w.id ? 'active' : ''}" data-sign-wood="${w.id}"><span class="wood-swatch" style="background:${w.board};border-color:${w.border};"></span><span>${escapeHtml(w.name)}</span></button>`
+      (w) => `<button type="button" class="wood-chip ${sg.wood === w.id ? 'active' : ''}" data-sign-wood="${w.id}"><span class="wood-swatch" style="background:${w.board};border-color:${w.border};"></span><span>${escapeHtml(Data.loc(w, 'name', currentLang))}</span></button>`
     ).join('');
     woodGrid.querySelectorAll('[data-sign-wood]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1979,7 +2012,7 @@
     if (it.enchants.length > 0 && !hide.includes('enchantments')) {
       it.enchants.forEach((e) => {
         const em = Data.getEnchant(e.id);
-        const name = em ? em.name : e.id;
+        const name = em ? Data.loc(em, 'name', currentLang) : e.id;
         const lvlTxt = em && em.maxVanilla === 1 && Number(e.level) === 1 ? '' : ` ${Data.toRoman(e.level)}`;
         lines.push(`<div class="mc-tooltip-ench ${em && em.curse ? 'is-curse' : ''}">${escapeHtml(name + lvlTxt)}</div>`);
       });
@@ -2009,7 +2042,7 @@
           const sign = Number(a.amount) >= 0 ? '+' : '';
           const suffix = a.operation === 'add_value' ? '' : '%';
           const valDisplay = a.operation === 'add_value' ? a.amount : Math.round(Number(a.amount) * 100);
-          lines.push(`<div class="mc-tooltip-attr">${sign}${valDisplay}${suffix} ${escapeHtml(am ? am.name : a.id)}</div>`);
+          lines.push(`<div class="mc-tooltip-attr">${sign}${valDisplay}${suffix} ${escapeHtml(am ? Data.loc(am, 'name', currentLang) : a.id)}</div>`);
         });
       });
     }
@@ -2153,7 +2186,7 @@
         const multiHeader =
           compiled.commands.length > 1
             ? `<div style="display:flex;align-items:center;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);">
-                 <span>${escapeHtml(t().cmdLabel)} #${idx + 1} (${cmd.length} zn.)</span>
+                 <span>${escapeHtml(t().cmdLabel)} #${idx + 1} (${cmd.length} ${escapeHtml(t().charsShort)})</span>
                  <button type="button" class="btn-link-subtle" data-copy-single="${idx}">${escapeHtml(t().copyBtn)}</button>
                </div>`
             : '';
@@ -2179,8 +2212,8 @@
     const ver = Data.getVersion(state.versionId);
     const srv = Data.getServerMode(state.serverModeId);
 
-    const verOpts = Data.VERSIONS.map((v) => `<option value="${v.id}" ${v.id === state.versionId ? 'selected' : ''}>${escapeHtml(v.label)}</option>`).join('');
-    const srvOpts = Data.SERVER_MODES.map((m) => `<option value="${m.id}" ${m.id === state.serverModeId ? 'selected' : ''}>${escapeHtml(m.label)}</option>`).join('');
+    const verOpts = Data.VERSIONS.map((v) => `<option value="${v.id}" ${v.id === state.versionId ? 'selected' : ''}>${escapeHtml(Data.loc(v, 'label', currentLang))}</option>`).join('');
+    const srvOpts = Data.SERVER_MODES.map((m) => `<option value="${m.id}" ${m.id === state.serverModeId ? 'selected' : ''}>${escapeHtml(Data.loc(m, 'label', currentLang))}</option>`).join('');
 
     $('selectMcVersion').innerHTML = verOpts;
     $('selectServerMode').innerHTML = srvOpts;
@@ -2192,9 +2225,9 @@
 
     $('versionInfoBox').innerHTML = `
       <div><strong>${escapeHtml(t().verInfoFormat)}</strong> ${escapeHtml(ver.shortLabel)}</div>
-      <div>${escapeHtml(ver.notes)}</div>
+      <div>${escapeHtml(Data.loc(ver, 'notes', currentLang))}</div>
       <div style="padding-top:4px;border-top:1px solid var(--border);"><strong>${escapeHtml(t().verInfoServer)}</strong> ${escapeHtml(srv.shortLabel)}</div>
-      <div>${escapeHtml(srv.desc)}</div>
+      <div>${escapeHtml(Data.loc(srv, 'desc', currentLang))}</div>
     `;
   }
 
@@ -2464,6 +2497,7 @@
       renderActiveModuleEditor();
       renderWizardChrome();
       updateAll();
+      if (ExtrasUI) ExtrasUI.onModuleSwitch(mod);
       showToast(t().moduleCleared);
     });
 
@@ -2486,6 +2520,7 @@
       renderActiveModuleEditor();
       renderWizardChrome();
       updateAll();
+      if (ExtrasUI) ExtrasUI.onModuleSwitch(mod);
       showToast(t().moduleReset);
     });
 
