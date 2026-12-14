@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
   <link rel="stylesheet" href="/motywy.css?v=2" />
 
   <style>
@@ -103,23 +103,46 @@
   <div class="app">
     <!-- GÓRNY PASEK NAWIGACJI, USTAWIEŃ ORAZ .utility-bar DLA /motywy.js -->
     <nav class="topbar" aria-label="Nawigacja i ustawienia globalne">
-      <a class="home-link" href="/" data-tip="Powrót na główną stronę projektu MECEPY.">
+      <a
+        class="home-link"
+        href="/"
+        data-tip="Powrót na główną stronę projektu MECEPY."
+        data-tip-en="Return to the MECEPY home page."
+        data-tip-es="Volver a la página principal de MECEPY."
+      >
         <span>←</span>
         <span data-pl="Strona główna" data-en="Home" data-es="Inicio">Strona główna</span>
       </a>
 
       <div class="topbar-controls">
-        <div class="topbar-select-group" data-tip="Wybierz wersję Minecraft Java Edition — składnia komendy dostosuje się automatycznie (SNBT, komponenty lub stare NBT).">
+        <div
+          class="topbar-select-group"
+          data-tip="Wybierz wersję Minecraft Java Edition — składnia komendy dostosuje się automatycznie (SNBT, komponenty lub stare NBT)."
+          data-tip-en="Select your Minecraft Java Edition version — syntax adapts automatically (SNBT, components, or legacy NBT)."
+          data-tip-es="Elige tu versión de Minecraft Java Edition — la sintaxis se adapta automáticamente (SNBT, componentes o NBT clásico)."
+        >
           <label class="topbar-select-lbl" for="selectMcVersion" data-pl="Wersja" data-en="Version" data-es="Versión">Wersja</label>
           <select id="selectMcVersion" class="topbar-select" aria-label="Wersja Minecraft Java Edition"></select>
         </div>
 
-        <div class="topbar-select-group" data-tip="Wybierz silnik serwera: czysta Java Vanilla, obejście /minecraft: pod EssentialsX lub krótka składnia /essentials:give.">
+        <div
+          class="topbar-select-group"
+          data-tip="Wybierz silnik serwera: czysta Java Vanilla, obejście /minecraft: pod EssentialsX lub krótka składnia /essentials:give."
+          data-tip-en="Choose server engine: pure Java Vanilla, /minecraft: bypass for EssentialsX, or native /essentials:give syntax."
+          data-tip-es="Elige motor del servidor: Java Vanilla pura, prefijo /minecraft: para EssentialsX o sintaxis nativa /essentials:give."
+        >
           <label class="topbar-select-lbl" for="selectServerMode" data-pl="Silnik" data-en="Engine" data-es="Motor">Silnik</label>
           <select id="selectServerMode" class="topbar-select" aria-label="Tryb serwera / EssentialsX"></select>
         </div>
 
-        <button id="btnOpenPresets" class="icon-btn" type="button" data-tip="Otwórz bibliotekę lokalnie zapisanych projektów (możesz zapisywać i wczytywać własne komendy).">
+        <button
+          id="btnOpenPresets"
+          class="icon-btn"
+          type="button"
+          data-tip="Otwórz bibliotekę lokalnie zapisanych projektów (możesz zapisywać i wczytywać własne komendy)."
+          data-tip-en="Open your local saved presets library (save and reload your custom commands)."
+          data-tip-es="Abre tu biblioteca local de proyectos guardados (guarda y carga tus comandos)."
+        >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
             <polyline points="17 21 17 13 7 13 7 21"/>
@@ -129,7 +152,13 @@
         </button>
 
         <div class="utility-bar">
-          <div class="lang-switcher" aria-label="Wybór języka / Language" data-tip="Zmień język interfejsu oraz nazw przedmiotów (PL / EN / ES).">
+          <div
+            class="lang-switcher"
+            aria-label="Wybór języka / Language"
+            data-tip="Zmień język interfejsu oraz nazw przedmiotów (PL / EN / ES)."
+            data-tip-en="Switch interface and item language (PL / EN / ES)."
+            data-tip-es="Cambia el idioma de la interfaz y objetos (PL / EN / ES)."
+          >
             <button type="button" class="lang-btn active" data-lang="pl">PL</button>
             <span>/</span>
             <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -147,7 +176,12 @@
           <div class="page-title-row">
             <h1 class="page-title site-title" data-pl="STUDIO KOMEND MC" data-en="MC COMMAND STUDIO" data-es="ESTUDIO COMANDOS MC">STUDIO KOMEND MC</h1>
           </div>
-          <p class="page-subtitle site-subtitle" data-pl="Etapowy generator komend Minecraft Java (1.8–26.x) z obsługą Vanilla i EssentialsX. Najedź lub przytrzymaj element, aby zobaczyć opis." data-en="Step-by-step Minecraft Java command generator (1.8–26.x) with Vanilla & EssentialsX support. Hover or hold elements for tips." data-es="Generador paso a paso de comandos Minecraft Java (1.8–26.x) para Vanilla y EssentialsX. Mantén pulsado un elemento para ver su descripción.">Etapowy generator komend Minecraft Java (1.8–26.x) z obsługą Vanilla i EssentialsX. Najedź lub przytrzymaj element, aby zobaczyć opis.</p>
+          <p
+            class="page-subtitle site-subtitle"
+            data-pl="Etapowy generator komend Minecraft Java (1.8–26.x) z obsługą Vanilla i EssentialsX. Najedź lub przytrzymaj element, aby zobaczyć opis."
+            data-en="Step-by-step Minecraft Java command generator (1.8–26.x) with Vanilla & EssentialsX support. Hover or hold elements for tips."
+            data-es="Generador paso a paso de comandos Minecraft Java (1.8–26.x) para Vanilla y EssentialsX. Mantén pulsado un elemento para ver su descripción."
+          >Etapowy generator komend Minecraft Java (1.8–26.x) z obsługą Vanilla i EssentialsX. Najedź lub przytrzymaj element, aby zobaczyć opis.</p>
         </div>
         <div class="page-header-meta">
           <span id="headerVersionPill" class="header-stat-pill">1.21.5+</span>
@@ -166,13 +200,30 @@
             <span>8</span>
           </div>
 
-          <!-- PRZEŁĄCZNIK ZAKŁADEK: GŁÓWNE / DODATKOWE -->
           <div class="module-tabs" role="tablist" aria-label="Kategorie narzędzi">
-            <button type="button" class="module-tab-btn active" data-rail-tab="main" role="tab" aria-selected="true" data-tip="Podstawowe narzędzia: przedmioty (/give), książki, tabliczki oraz czat i napisy.">
+            <button
+              type="button"
+              class="module-tab-btn active"
+              data-rail-tab="main"
+              role="tab"
+              aria-selected="true"
+              data-tip="Podstawowe narzędzia: przedmioty (/give), książki, tabliczki oraz czat i napisy."
+              data-tip-en="Core tools: items (/give), clickable books, signs, and chat/titles."
+              data-tip-es="Herramientas principales: objetos (/give), libros, carteles y chat/títulos."
+            >
               <span data-pl="Główne" data-en="Main" data-es="Principales">Główne</span>
               <span class="module-tab-count">4</span>
             </button>
-            <button type="button" class="module-tab-btn" data-rail-tab="extra" role="tab" aria-selected="false" data-tip="Zaawansowane narzędzia dodatkowe: symulator fajerwerków, hologramy, generator mobów/bossów oraz kalkulator portali i chunków.">
+            <button
+              type="button"
+              class="module-tab-btn"
+              data-rail-tab="extra"
+              role="tab"
+              aria-selected="false"
+              data-tip="Zaawansowane narzędzia dodatkowe: symulator fajerwerków, hologramy, generator mobów/bossów oraz kalkulator portali i chunków."
+              data-tip-en="Advanced extra tools: firework simulator, holograms, mob/boss generator, and portal/chunk calculator."
+              data-tip-es="Herramientas avanzadas: simulador de fuegos artificiales, hologramas, generador de mobs/jefes y calculadora de portales."
+            >
               <span data-pl="Dodatkowe" data-en="Extras" data-es="Extras">Dodatkowe</span>
               <span class="module-tab-count">4</span>
             </button>
@@ -181,17 +232,31 @@
           <!-- ZAKŁADKA 1: NARZĘDZIA GŁÓWNE -->
           <div class="module-group active" data-rail-group="main">
             <div class="module-list">
-              <button type="button" class="module-btn active" data-module="item" data-tip="Kreator przedmiotów i bloków (/give): nazwa, lore, zaklęcia, atrybuty i flagi krok po kroku.">
+              <button
+                type="button"
+                class="module-btn active"
+                data-module="item"
+                data-tip="Kreator przedmiotów i bloków (/give): nazwa, lore, zaklęcia, atrybuty i flagi krok po kroku."
+                data-tip-en="Item & block builder (/give): custom name, lore, enchants, attributes, and flags."
+                data-tip-es="Creador de objetos y bloques (/give): nombre, lore, encantamientos, atributos y banderas."
+              >
                 <span class="module-btn-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M19 3l2 2-9.5 9.5-2-2L19 3z" fill="currentColor"/><path d="M7 11l6 6M5 19l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 </span>
                 <span class="module-btn-text">
                   <span class="module-btn-name" data-pl="Przedmioty" data-en="Items" data-es="Objetos">Przedmioty</span>
-                  <span class="module-btn-sub">/give • 5 etapów</span>
+                  <span class="module-btn-sub" data-pl="/give • 5 etapów" data-en="/give • 5 steps" data-es="/give • 5 pasos">/give • 5 etapów</span>
                 </span>
               </button>
 
-              <button type="button" class="module-btn" data-module="book" data-tip="Kreator zapisanych książek (written_book) z wieloma stronami, klikalnymi guzikami i dymkami po najechaniu.">
+              <button
+                type="button"
+                class="module-btn"
+                data-module="book"
+                data-tip="Kreator zapisanych książek (written_book) z wieloma stronami, klikalnymi guzikami i dymkami po najechaniu."
+                data-tip-en="Written book builder with multiple pages, clickable buttons, and hover tooltips."
+                data-tip-es="Creador de libros escritos con varias páginas, botones clicables y tooltips."
+              >
                 <span class="module-btn-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z" fill="currentColor" opacity="0.88"/><path d="M7 16h11v4H7a2 2 0 0 1 0-4z" fill="#e2e8f0"/></svg>
                 </span>
@@ -201,7 +266,14 @@
                 </span>
               </button>
 
-              <button type="button" class="module-btn" data-module="sign" data-tip="Kreator tabliczek stojących, ściennych i wiszących (przód/tył, woskowanie, świecenie i komendy PPM).">
+              <button
+                type="button"
+                class="module-btn"
+                data-module="sign"
+                data-tip="Kreator tabliczek stojących, ściennych i wiszących (przód/tył, woskowanie, świecenie i komendy PPM)."
+                data-tip-en="Standing, wall & hanging sign builder (front/back, waxing, glowing, right-click commands)."
+                data-tip-es="Creador de carteles de pie, pared y colgantes (frente/dorso, encerado, brillo y comandos)."
+              >
                 <span class="module-btn-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="2" fill="currentColor" opacity="0.88"/><path d="M12 15v6M7 8h10M7 11.5h6" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/><path d="M12 15v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
                 </span>
@@ -211,13 +283,20 @@
                 </span>
               </button>
 
-              <button type="button" class="module-btn" data-module="chat" data-tip="Kreator kolorowych wiadomości na czat (/tellraw), dużych napisów na ekranie (/title) i paska Actionbar.">
+              <button
+                type="button"
+                class="module-btn"
+                data-module="chat"
+                data-tip="Kreator kolorowych wiadomości na czat (/tellraw), dużych napisów na ekranie (/title) i paska Actionbar."
+                data-tip-en="Rich chat messages (/tellraw), large screen titles (/title), and Actionbar text."
+                data-tip-es="Mensajes de chat con color (/tellraw), títulos grandes (/title) y barra Actionbar."
+              >
                 <span class="module-btn-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor" opacity="0.88"/></svg>
                 </span>
                 <span class="module-btn-text">
                   <span class="module-btn-name" data-pl="Czat i napisy" data-en="Chat & Titles" data-es="Chat y Títulos">Czat i napisy</span>
-                  <span class="module-btn-sub">/tellraw • 3 etapy</span>
+                  <span class="module-btn-sub" data-pl="/tellraw • 3 etapy" data-en="/tellraw • 3 steps" data-es="/tellraw • 3 pasos">/tellraw • 3 etapy</span>
                 </span>
               </button>
             </div>
@@ -226,7 +305,14 @@
           <!-- ZAKŁADKA 2: NARZĘDZIA DODATKOWE -->
           <div class="module-group" data-rail-group="extra">
             <div class="module-list">
-              <button type="button" class="module-btn" data-module="firework" data-tip="Wizualny symulator i generator fajerwerków — mieszaj do 7 warstw, 5 kształtów (w tym Creeper i Gwiazda), kolory i zanikanie.">
+              <button
+                type="button"
+                class="module-btn"
+                data-module="firework"
+                data-tip="Wizualny symulator i generator fajerwerków (/give i /summon) — mieszaj do 7 warstw, 5 kształtów, kolory i zanikanie."
+                data-tip-en="Visual firework simulator & builder (/give & /summon) — mix up to 7 stars, 5 shapes, colors & fades."
+                data-tip-es="Simulador y generador visual de fuegos artificiales (/give y /summon) — mezcla hasta 7 cargas, 5 formas y colores."
+              >
                 <span class="module-btn-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
                 </span>
@@ -236,27 +322,48 @@
                 </span>
               </button>
 
-              <button type="button" class="module-btn" data-module="hologram" data-tip="Generator hologramów w powietrzu (text_display 1.19.4+ z przezroczystym tłem i skalą lub klasyczne Armor Standy).">
+              <button
+                type="button"
+                class="module-btn"
+                data-module="hologram"
+                data-tip="Generator hologramów w powietrzu (text_display 1.19.4+ z przezroczystym tłem i skalą lub klasyczne Armor Standy)."
+                data-tip-en="Floating hologram generator (text_display 1.19.4+ with transparent background & scale, or classic Armor Stands)."
+                data-tip-es="Generador de hologramas flotantes (text_display 1.19.4+ con escala y fondo, o Armor Stands clásicos)."
+              >
                 <span class="module-btn-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="10" rx="2"/><path d="M7 8h10M9 11h6M8 18h8M10 21h4"/></svg>
                 </span>
                 <span class="module-btn-text">
                   <span class="module-btn-name" data-pl="Hologramy" data-en="Holograms" data-es="Hologramas">Hologramy</span>
-                  <span class="module-btn-sub">text_display • 3 etapy</span>
+                  <span class="module-btn-sub" data-pl="text_display • 3 etapy" data-en="text_display • 3 steps" data-es="text_display • 3 pasos">text_display • 3 etapy</span>
                 </span>
               </button>
 
-              <button type="button" class="module-btn" data-module="mob" data-tip="Zaawansowany kreator mobów i bossów (/summon): HP, obrażenia, skala, flagi AI, 6 slotów ekwipunku z enchantami i efekty mikstur.">
+              <button
+                type="button"
+                class="module-btn"
+                data-module="mob"
+                data-tip="Zaawansowany kreator mobów i bossów (/summon): HP, obrażenia, skala, flagi AI, 6 slotów ekwipunku z enchantami i efekty mikstur."
+                data-tip-en="Advanced mob & boss generator (/summon): HP, damage, scale, AI flags, 6 equipment slots, and potion effects."
+                data-tip-es="Generador avanzado de mobs y jefes (/summon): vida, daño, escala, IA, 6 ranuras de equipo y pociones."
+              >
                 <span class="module-btn-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="3" opacity="0.88"/><rect x="7.5" y="9" width="3" height="3" fill="#0f172a"/><rect x="13.5" y="9" width="3" height="3" fill="#0f172a"/><path d="M10.5 12h3v4h-1.2v-1.5h-.6V16h-1.2v-4z" fill="#0f172a"/></svg>
                 </span>
                 <span class="module-btn-text">
                   <span class="module-btn-name" data-pl="Moby i Bossy" data-en="Mobs & Bosses" data-es="Mobs y Jefes">Moby i Bossy</span>
-                  <span class="module-btn-sub">/summon • 5 etapów</span>
+                  <span class="module-btn-sub" data-pl="/summon • 5 etapów" data-en="/summon • 5 steps" data-es="/summon • 5 pasos">/summon • 5 etapów</span>
                 </span>
               </button>
 
-              <button type="button" class="module-btn" data-module="calc" data-tip="Kalkulator portali Overworld ↔ Nether (×8 / ÷8), podgląd pozycji w chunku 16×16, nazwa pliku regionu .mca i czasy podróży.">
+              <button
+                type="button"
+                class="module-btn"
+                data-module="calc"
+                data-tip="Kalkulator portali Overworld ↔ Nether (×8 / ÷8), podgląd pozycji w chunku 16×16, nazwa pliku regionu .mca i czasy podróży."
+                data-tip-en="Overworld ↔ Nether portal calculator (×8 / ÷8), 16×16 chunk visualizer, .mca region file, and travel times."
+                data-tip-es="Calculadora de portales Overworld ↔ Nether (×8 / ÷8), mapa de chunk 16×16, región .mca y tiempos de viaje."
+              >
                 <span class="module-btn-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>
                 </span>
@@ -279,7 +386,6 @@
 
       <!-- ŚRODKOWA KOLUMNA: KREATOR ETAPOWY -->
       <main class="editor-column">
-        <!-- GÓRNY PASEK KREATORA: KROKI + CZYSZCZENIE DO ZERA -->
         <div class="wizard-shell">
           <div class="wizard-top-bar">
             <div class="wizard-module-meta">
@@ -291,7 +397,9 @@
                 id="btnClearToEmpty"
                 type="button"
                 class="btn-danger"
-                data-tip="Czyści bieżące narzędzie całkowicie do zera — usuwa domyślny szablon, nazwy, opisy, zaklęcia i ustawienia, zostawiając czysty formularz."
+                data-tip="Czyści bieżące narzędzie całkowicie do zera — usuwa domyślny szablon, nazwy, opisy, zaklęcia i ustawienia."
+                data-tip-en="Clears the current tool completely to a blank form (removes template names, lore, enchants, and settings)."
+                data-tip-es="Limpia la herramienta actual por completo a cero (borra plantilla, nombres, lore y ajustes)."
                 data-pl="Wyczyść do zera"
                 data-en="Clear to blank"
                 data-es="Limpiar a cero"
@@ -301,12 +409,18 @@
                 id="btnResetModule"
                 type="button"
                 class="btn-outline"
-                data-tip="Przywraca przykładowy szablon startowy dla tego narzędzia, jeśli chcesz podpatrzeć gotową konfigurację."
+                data-tip="Przywraca przykładowy szablon startowy dla tego narzędzia."
+                data-tip-en="Loads the sample starter template for the current tool."
+                data-tip-es="Carga la plantilla de ejemplo para esta herramienta."
                 data-pl="Wczytaj szablon"
                 data-en="Load template"
                 data-es="Cargar plantilla"
               >Wczytaj szablon</button>
             </div>
+          </div>
+
+          <div class="wizard-progress-track" aria-hidden="true">
+            <div id="wizardProgressFill" class="wizard-progress-fill"></div>
           </div>
 
           <div id="wizardStepper" class="wizard-stepper" role="tablist" aria-label="Etapy konfiguracji"></div>
@@ -327,21 +441,36 @@
                 <div class="field">
                   <label class="field-label" for="itemTarget">
                     <span data-pl="Odbiorca (@p / nick)" data-en="Target (@p / player)" data-es="Objetivo (@p / jugador)">Odbiorca (@p / nick)</span>
-                    <span class="tip-dot" data-tip="Komu gra ma przekazać przedmiot: @p (najbliższy gracz), @s (Ty), @a (wszyscy) lub konkretny nick gracza.">?</span>
+                    <span
+                      class="tip-dot"
+                      data-tip="Komu gra ma przekazać przedmiot: @p (najbliższy gracz), @s (Ty), @a (wszyscy) lub konkretny nick gracza."
+                      data-tip-en="Who receives the item: @p (nearest player), @s (yourself), @a (all players), or a player username."
+                      data-tip-es="Quién recibe el objeto: @p (más cercano), @s (tú), @a (todos) o un nombre de jugador."
+                    >?</span>
                   </label>
                   <input id="itemTarget" class="text-input" type="text" value="@p" list="mcTargetPresets" autocomplete="off" />
                 </div>
                 <div class="field">
                   <label class="field-label" for="itemCount">
                     <span data-pl="Ilość" data-en="Count" data-es="Cantidad">Ilość</span>
-                    <span class="tip-dot" data-tip="Liczba sztuk przedmiotu lub bloków do wydania (zwykle 1–64).">?</span>
+                    <span
+                      class="tip-dot"
+                      data-tip="Liczba sztuk przedmiotu lub bloków do wydania (zwykle 1–64)."
+                      data-tip-en="Number of items or blocks to give (typically 1–64)."
+                      data-tip-es="Cantidad de objetos o bloques a entregar (normalmente 1–64)."
+                    >?</span>
                   </label>
                   <input id="itemCount" class="num-input" type="number" value="1" min="1" max="6400" />
                 </div>
                 <div class="field">
                   <label class="field-label" for="itemCustomId">
                     <span data-pl="Własne ID (opcjonalnie)" data-en="Custom ID (optional)" data-es="ID personalizado">Własne ID (opcjonalnie)</span>
-                    <span class="tip-dot" data-tip="Wpisz dowolne angielskie ID z Minecrafta lub moda (np. dirt, oak_stairs, modded:miecz), jeśli chcesz je wpisać ręcznie.">?</span>
+                    <span
+                      class="tip-dot"
+                      data-tip="Wpisz dowolne angielskie ID z Minecrafta lub moda (np. dirt, oak_stairs, modded:miecz)."
+                      data-tip-en="Enter any Minecraft or modded item ID manually (e.g. dirt, oak_stairs, mod:sword)."
+                      data-tip-es="Escribe cualquier ID de Minecraft o de un mod (ej. dirt, oak_stairs, mod:espada)."
+                    >?</span>
                   </label>
                   <input id="itemCustomId" class="text-input" type="text" data-ph-pl="np. dirt, diamond_sword..." data-ph-en="e.g. dirt, diamond_sword..." data-ph-es="ej. dirt, diamond_sword..." placeholder="np. dirt, diamond_sword..." autocomplete="off" />
                 </div>
@@ -350,7 +479,12 @@
               <div id="itemHeadWrap" class="field" style="display:none;">
                 <label class="field-label" for="itemHeadOwner">
                   <span data-pl="Nick właściciela głowy (player_head)" data-en="Player head owner name" data-es="Dueño de la cabeza">Nick właściciela głowy (player_head)</span>
-                  <span class="tip-dot" data-tip="Wpisz nick gracza premium, z którego skina zostanie pobrana tekstura głowy.">?</span>
+                  <span
+                    class="tip-dot"
+                    data-tip="Wpisz nick gracza premium, z którego skina zostanie pobrana tekstura głowy."
+                    data-tip-en="Enter a premium Minecraft username whose skin texture will be used for this head."
+                    data-tip-es="Escribe el nombre de un jugador premium para usar la textura de su cabeza."
+                  >?</span>
                 </label>
                 <input id="itemHeadOwner" class="text-input" type="text" data-ph-pl="np. Mecepy, Notch, MHF_Chest..." data-ph-en="e.g. Mecepy, Notch..." data-ph-es="ej. Mecepy, Notch..." placeholder="np. Mecepy, Notch, MHF_Chest..." autocomplete="off" />
               </div>
@@ -358,7 +492,7 @@
               <div class="field-grid-2">
                 <div class="field">
                   <label class="field-label" for="itemSearch" data-pl="Szukaj po nazwie lub ID" data-en="Search by name or ID" data-es="Buscar por nombre o ID">Szukaj po nazwie lub ID</label>
-                  <input id="itemSearch" class="text-input" type="text" data-ph-pl="Wpisz np. miecz, dirt, beton, kilof..." data-ph-en="Type e.g. sword, dirt, concrete..." data-ph-es="Escribe ej. dirt, sword..." placeholder="Wpisz np. miecz, dirt, beton, kilof..." autocomplete="off" />
+                  <input id="itemSearch" class="text-input" type="text" data-ph-pl="Wpisz np. miecz, dirt, beton, kilof..." data-ph-en="Type e.g. sword, dirt, concrete..." data-ph-es="Escribe ej. dirt, sword, concrete..." placeholder="Wpisz np. miecz, dirt, beton, kilof..." autocomplete="off" />
                 </div>
                 <div class="field">
                   <span class="field-label" data-pl="Kategoria" data-en="Category" data-es="Categoría">Kategoria</span>
@@ -385,7 +519,7 @@
                 </div>
                 <div style="font-size:0.78rem;color:var(--text-secondary);line-height:1.4;">
                   <strong style="color:var(--text);" data-pl="Własna nazwa przedmiotu (opcjonalnie)" data-en="Custom item name (optional)" data-es="Nombre personalizado (opcional)">Własna nazwa przedmiotu (opcjonalnie)</strong><br />
-                  <span data-pl="Zostaw puste, jeśli chcesz zachować oryginalną nazwę z gry. Możesz łączyć segmenty, kolory i gradienty." data-en="Leave empty to keep the vanilla item name. Combine segments, colors, and gradients." data-es="Déjalo vacío para mantener el nombre original del juego.">Zostaw puste, jeśli chcesz zachować oryginalną nazwę z gry. Możesz łączyć segmenty, kolory i gradienty.</span>
+                  <span data-pl="Zostaw puste, jeśli chcesz zachować oryginalną nazwę z gry. Możesz łączyć segmenty, kolory i gradienty." data-en="Leave empty to keep the vanilla item name. Combine segments, colors, and gradients." data-es="Déjalo vacío para mantener el nombre original del juego. Combina segmentos, colores y degradados.">Zostaw puste, jeśli chcesz zachować oryginalną nazwę z gry. Możesz łączyć segmenty, kolory i gradienty.</span>
                 </div>
               </div>
 
@@ -394,7 +528,17 @@
               <div class="mc-panel-inset" style="display:flex;flex-direction:column;gap:9px;">
                 <div class="rte-head">
                   <span class="rte-title" data-pl="Linie opisu pod nazwą (Lore)" data-en="Lore lines below name" data-es="Líneas de Lore">Linie opisu pod nazwą (Lore)</span>
-                  <button id="btnAddLoreLine" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-tip="Dodaje nową linijkę opisu wyświetlaną w dymku po najechaniu na przedmiot w ekwipunku." data-pl="+ Dodaj linię opisu" data-en="+ Add lore line" data-es="+ Añadir línea">+ Dodaj linię opisu</button>
+                  <button
+                    id="btnAddLoreLine"
+                    type="button"
+                    class="mc-btn mc-btn-sm mc-btn-green"
+                    data-tip="Dodaje nową linijkę opisu wyświetlaną w dymku po najechaniu na przedmiot w ekwipunku."
+                    data-tip-en="Adds a new lore line displayed in the item tooltip."
+                    data-tip-es="Añade una nueva línea de descripción (Lore) al objeto."
+                    data-pl="+ Dodaj linię opisu"
+                    data-en="+ Add lore line"
+                    data-es="+ Añadir línea"
+                  >+ Dodaj linię opisu</button>
                 </div>
                 <div id="itemLoreList" class="lore-list"></div>
                 <div id="rteItemLore"></div>
@@ -412,14 +556,30 @@
               </div>
 
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                <input id="enchantSearch" class="text-input" style="flex:1;min-width:170px;" type="text" data-ph-pl="Szukaj zaklęcia (np. ostrość, sharpness, odrzut)..." data-ph-en="Search enchant (e.g. sharpness, mending)..." data-ph-es="Buscar encantamiento..." placeholder="Szukaj zaklęcia (np. ostrość, sharpness, odrzut)..." autocomplete="off" />
+                <input id="enchantSearch" class="text-input" style="flex:1;min-width:170px;" type="text" data-ph-pl="Szukaj zaklęcia (np. ostrość, sharpness, odrzut)..." data-ph-en="Search enchant (e.g. sharpness, mending)..." data-ph-es="Buscar encantamiento (ej. filo, reparación)..." placeholder="Szukaj zaklęcia (np. ostrość, sharpness, odrzut)..." autocomplete="off" />
 
-                <div id="enchantFilterSeg" class="seg-control" data-tip="„Pasujące” pokazuje zaklęcia przypisane do tego typu przedmiotu. „Wszystkie” pozwala zakląć nawet zwykły blok (np. ziemię) dowolnym enchantem.">
+                <div
+                  id="enchantFilterSeg"
+                  class="seg-control"
+                  data-tip="„Pasujące” pokazuje zaklęcia przypisane do tego typu przedmiotu. „Wszystkie” pozwala zakląć nawet zwykły blok dowolnym enchantem."
+                  data-tip-en="'Matching' shows enchants compatible with this item. 'All' lets you enchant any item or block with anything."
+                  data-tip-es="'Compatibles' muestra los encantamientos válidos. 'Todos' permite encantar cualquier objeto o bloque."
+                >
                   <button type="button" class="seg-btn active" data-filter="matching" data-pl="Pasujące" data-en="Matching" data-es="Compatibles">Pasujące</button>
                   <button type="button" class="seg-btn" data-filter="all" data-pl="Wszystkie (42)" data-en="All (42)" data-es="Todos (42)">Wszystkie (42)</button>
                 </div>
 
-                <button id="btnClearEnchants" type="button" class="btn-outline" data-tip="Usuwa wszystkie dodane zaklęcia z tego przedmiotu." data-pl="Wyczyść zaklęcia" data-en="Clear enchants" data-es="Limpiar">Wyczyść zaklęcia</button>
+                <button
+                  id="btnClearEnchants"
+                  type="button"
+                  class="btn-outline"
+                  data-tip="Usuwa wszystkie dodane zaklęcia z tego przedmiotu."
+                  data-tip-en="Removes all enchantments from this item."
+                  data-tip-es="Elimina todos los encantamientos de este objeto."
+                  data-pl="Wyczyść zaklęcia"
+                  data-en="Clear enchants"
+                  data-es="Limpiar"
+                >Wyczyść zaklęcia</button>
               </div>
 
               <div id="enchantList" class="enchant-list"></div>
@@ -438,32 +598,58 @@
               <div class="field-grid-2">
                 <div class="field">
                   <span class="field-label" data-pl="Trwałość" data-en="Durability" data-es="Durabilidad">Trwałość</span>
-                  <label class="check-pill" style="width:fit-content;" data-tip="Przedmiot nigdy nie straci wytrzymałości podczas używania ani walki.">
+                  <label
+                    class="check-pill"
+                    style="width:fit-content;"
+                    data-tip="Przedmiot nigdy nie straci wytrzymałości podczas używania ani walki."
+                    data-tip-en="The item will never lose durability during use or combat."
+                    data-tip-es="El objeto nunca perderá durabilidad al usarlo."
+                  >
                     <input id="itemUnbreakable" type="checkbox" />
                     <span data-pl="Niezniszczalny (Unbreakable)" data-en="Unbreakable" data-es="Irrompible (Unbreakable)">Niezniszczalny (Unbreakable)</span>
                   </label>
                 </div>
                 <div class="field">
                   <label class="field-label" for="itemCustomModelData">
-                    <span data-pl="CustomModelData (Resource Pack)" data-en="CustomModelData (Resource Pack)" data-es="CustomModelData">CustomModelData (Resource Pack)</span>
-                    <span class="tip-dot" data-tip="Numer lub nazwa modelu z własnej paczki tekstur (Resource Pack), jeśli serwer używa niestandardowych grafik itemów.">?</span>
+                    <span data-pl="CustomModelData (Resource Pack)" data-en="CustomModelData (Resource Pack)" data-es="CustomModelData (Resource Pack)">CustomModelData (Resource Pack)</span>
+                    <span
+                      class="tip-dot"
+                      data-tip="Numer lub nazwa modelu z własnej paczki tekstur (Resource Pack)."
+                      data-tip-en="Model number or string ID from your custom Resource Pack."
+                      data-tip-es="Número o nombre de modelo de tu paquete de recursos (Resource Pack)."
+                    >?</span>
                   </label>
-                  <input id="itemCustomModelData" class="text-input" type="text" data-ph-pl="np. 1001 lub nazwa (1.21.4+)" data-ph-en="e.g. 1001 or string (1.21.4+)" data-ph-es="ej. 1001 o texto" placeholder="np. 1001 lub nazwa (1.21.4+)" autocomplete="off" />
+                  <input id="itemCustomModelData" class="text-input" type="text" data-ph-pl="np. 1001 lub nazwa (1.21.4+)" data-ph-en="e.g. 1001 or string (1.21.4+)" data-ph-es="ej. 1001 o texto (1.21.4+)" placeholder="np. 1001 lub nazwa (1.21.4+)" autocomplete="off" />
                 </div>
               </div>
 
               <div class="field">
                 <span class="field-label">
                   <span data-pl="Ukrywanie elementów opisu (HideFlags)" data-en="Hide tooltip elements (HideFlags)" data-es="Ocultar elementos (HideFlags)">Ukrywanie elementów opisu (HideFlags)</span>
-                  <span class="tip-dot" data-tip="Pozwala ukryć wybrane sekcje dymku (np. listę enchantów lub atrybutów), przy zachowaniu ich pełnego działania w grze.">?</span>
+                  <span
+                    class="tip-dot"
+                    data-tip="Pozwala ukryć wybrane sekcje dymku (np. listę enchantów lub atrybutów), przy zachowaniu ich działania w grze."
+                    data-tip-en="Hides selected tooltip sections (enchants, attributes, etc.) while keeping their effects active."
+                    data-tip-es="Oculta secciones del tooltip manteniendo activos todos los efectos."
+                  >?</span>
                 </span>
                 <div id="itemHideFlagsGrid" class="check-grid"></div>
               </div>
 
               <div class="mc-panel-inset" style="display:flex;flex-direction:column;gap:8px;">
                 <div class="rte-head">
-                  <span class="rte-title" data-pl="Modyfikatory atrybutów (Obrażenia, HP, Pancerz, Skala)" data-en="Attribute Modifiers (Damage, HP, Armor, Scale)" data-es="Modificadores de atributos">Modyfikatory atrybutów (Obrażenia, HP, Pancerz, Skala)</span>
-                  <button id="btnAddAttr" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-tip="Dodaje bonus do statystyk gracza (np. +15 obrażeń, +10 HP, szybsze bieganie lub powiększenie skali postaci)." data-pl="+ Dodaj atrybut" data-en="+ Add attribute" data-es="+ Añadir atributo">+ Dodaj atrybut</button>
+                  <span class="rte-title" data-pl="Modyfikatory atrybutów (Obrażenia, HP, Pancerz, Skala)" data-en="Attribute Modifiers (Damage, HP, Armor, Scale)" data-es="Modificadores de atributos (Daño, HP, Armadura)">Modyfikatory atrybutów (Obrażenia, HP, Pancerz, Skala)</span>
+                  <button
+                    id="btnAddAttr"
+                    type="button"
+                    class="mc-btn mc-btn-sm mc-btn-green"
+                    data-tip="Dodaje bonus do statystyk gracza (np. +15 obrażeń, +10 HP, szybkość lub skalę postaci)."
+                    data-tip-en="Adds a stat bonus when held or worn (damage, HP, speed, entity scale)."
+                    data-tip-es="Añade un bono de estadísticas (daño, vida, velocidad o escala)."
+                    data-pl="+ Dodaj atrybut"
+                    data-en="+ Add attribute"
+                    data-es="+ Añadir atributo"
+                  >+ Dodaj atrybut</button>
                 </div>
                 <div id="itemAttrList" class="attr-list"></div>
               </div>
@@ -486,14 +672,24 @@
                 <div class="field">
                   <label class="field-label" for="bookTarget">
                     <span data-pl="Odbiorca (@p / nick)" data-en="Target (@p / player)" data-es="Objetivo (@p / jugador)">Odbiorca (@p / nick)</span>
-                    <span class="tip-dot" data-tip="Komu przekazać zapisaną książkę (@p, @s, @a lub nick gracza).">?</span>
+                    <span
+                      class="tip-dot"
+                      data-tip="Komu przekazać zapisaną książkę (@p, @s, @a lub nick gracza)."
+                      data-tip-en="Who receives this written book (@p, @s, @a, or a username)."
+                      data-tip-es="Quién recibe este libro escrito (@p, @s, @a o un jugador)."
+                    >?</span>
                   </label>
                   <input id="bookTarget" class="text-input" type="text" value="@p" list="mcTargetPresets" autocomplete="off" />
                 </div>
                 <div class="field">
                   <label class="field-label" for="bookGeneration">
                     <span data-pl="Pokolenie książki" data-en="Book generation" data-es="Generación del libro">Pokolenie książki</span>
-                    <span class="tip-dot" data-tip="Etykieta wyświetlana pod nazwą autora w ekwipunku (Oryginał, Kopia oryginału, Kopia kopii, Podarta).">?</span>
+                    <span
+                      class="tip-dot"
+                      data-tip="Etykieta wyświetlana pod nazwą autora w ekwipunku (Oryginał, Kopia oryginału, Kopia kopii, Podarta)."
+                      data-tip-en="Label shown under the author name in inventory (Original, Copy, Tattered)."
+                      data-tip-es="Etiqueta mostrada bajo el autor en el inventario (Original, Copia, Destrozado)."
+                    >?</span>
                   </label>
                   <select id="bookGeneration" class="select-input">
                     <option value="0" data-pl="Oryginał (0)" data-en="Original (0)" data-es="Original (0)">Oryginał (0)</option>
@@ -526,15 +722,15 @@
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                 <div id="bookPagesBar" class="book-pages-bar"></div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button id="btnBookAddPage" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-tip="Dodaje nową pustą stronę na końcu książki." data-pl="+ Strona" data-en="+ Page" data-es="+ Página">+ Strona</button>
-                  <button id="btnBookDupPage" type="button" class="mc-btn mc-btn-sm" data-tip="Tworzy kopię aktualnie edytowanej strony." data-pl="Duplikuj" data-en="Duplicate" data-es="Duplicar">Duplikuj</button>
-                  <button id="btnBookDelPage" type="button" class="mc-btn mc-btn-sm mc-btn-danger" data-tip="Usuwa bieżącą stronę z książki." data-pl="Usuń" data-en="Delete" data-es="Eliminar">Usuń</button>
+                  <button id="btnBookAddPage" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-tip="Dodaje nową pustą stronę na końcu książki." data-tip-en="Adds a new blank page at the end of the book." data-tip-es="Añade una nueva página vacía al final." data-pl="+ Strona" data-en="+ Page" data-es="+ Página">+ Strona</button>
+                  <button id="btnBookDupPage" type="button" class="mc-btn mc-btn-sm" data-tip="Tworzy kopię aktualnie edytowanej strony." data-tip-en="Duplicates the currently active page." data-tip-es="Duplica la página actual." data-pl="Duplikuj" data-en="Duplicate" data-es="Duplicar">Duplikuj</button>
+                  <button id="btnBookDelPage" type="button" class="mc-btn mc-btn-sm mc-btn-danger" data-tip="Usuwa bieżącą stronę z książki." data-tip-en="Deletes the current page." data-tip-es="Elimina la página actual." data-pl="Usuń" data-en="Delete" data-es="Eliminar">Usuń</button>
                 </div>
               </div>
 
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button id="btnBookInsertNewline" type="button" class="btn-outline" data-tip="Wstawia znak przejścia do nowej linii (Enter) na bieżącej stronie." data-pl="↵ Nowa linia" data-en="↵ Newline" data-es="↵ Salto de línea">↵ Nowa linia</button>
-                <button id="btnBookInsertButton" type="button" class="btn-outline" data-tip="Dodaje gotowy klikalny przycisk z przykładową komendą i dymkiem po najechaniu." data-pl="Wstaw klikalny guzik" data-en="Insert clickable button" data-es="Insertar botón clicable">Wstaw klikalny guzik</button>
+                <button id="btnBookInsertNewline" type="button" class="btn-outline" data-tip="Wstawia znak przejścia do nowej linii (Enter) na bieżącej stronie." data-tip-en="Inserts a line break (Enter) on the current page." data-tip-es="Inserta un salto de línea en la página actual." data-pl="↵ Nowa linia" data-en="↵ Newline" data-es="↵ Salto de línea">↵ Nowa linia</button>
+                <button id="btnBookInsertButton" type="button" class="btn-outline" data-tip="Dodaje gotowy klikalny przycisk z przykładową komendą i dymkiem po najechaniu." data-tip-en="Inserts a ready clickable button with a sample command and hover tooltip." data-tip-es="Inserta un botón clicable con comando de ejemplo y tooltip." data-pl="Wstaw klikalny guzik" data-en="Insert clickable button" data-es="Insertar botón clicable">Wstaw klikalny guzik</button>
               </div>
 
               <div id="rteBookPage"></div>
@@ -557,7 +753,7 @@
                 <div class="field">
                   <label class="field-label" for="signMode">
                     <span data-pl="Sposób uzyskania" data-en="Generation mode" data-es="Modo de generación">Sposób uzyskania</span>
-                    <span class="tip-dot" data-tip="Możesz dać sobie gotową tabliczkę do ekwipunku (/give) albo od razu postawić ją w świecie (/setblock).">?</span>
+                    <span class="tip-dot" data-tip="Możesz dać sobie gotową tabliczkę do ekwipunku (/give) albo od razu postawić ją w świecie (/setblock)." data-tip-en="Receive the sign in your inventory (/give) or place it directly in the world (/setblock)." data-tip-es="Recibe el cartel en tu inventario (/give) o colócalo directamente (/setblock).">?</span>
                   </label>
                   <select id="signMode" class="select-input"></select>
                 </div>
@@ -568,7 +764,7 @@
                 <div id="signCoordsWrap" class="field" style="display:none;">
                   <label class="field-label" for="signCoords">
                     <span data-pl="Współrzędne (/setblock)" data-en="Coordinates (/setblock)" data-es="Coordenadas (/setblock)">Współrzędne (/setblock)</span>
-                    <span class="tip-dot" data-tip="Pozycja bloku (np. ~ ~1 ~ stawia tabliczkę 1 blok nad miejscem wykonania komendy).">?</span>
+                    <span class="tip-dot" data-tip="Pozycja bloku (np. ~ ~1 ~ stawia tabliczkę 1 blok nad miejscem wykonania komendy)." data-tip-en="Block position (e.g. ~ ~1 ~ places the sign 1 block above the command location)." data-tip-es="Posición del bloque (ej. ~ ~1 ~ lo coloca 1 bloque arriba).">?</span>
                   </label>
                   <input id="signCoords" class="text-input" type="text" value="~ ~1 ~" autocomplete="off" />
                 </div>
@@ -580,15 +776,15 @@
               </div>
 
               <div class="check-grid">
-                <label class="check-pill" data-tip="Blokuje edycję tabliczki jak po użyciu plastra miodu — wymagane w 1.20+, aby klikanie PPM odpalało komendę zamiast okna edycji.">
+                <label class="check-pill" data-tip="Blokuje edycję tabliczki — wymagane w 1.20+, aby klikanie PPM odpalało komendę zamiast okna edycji." data-tip-en="Locks editing like Honeycomb — required in 1.20+ so right-clicking triggers commands." data-tip-es="Bloquea la edición — necesario en 1.20+ para que el clic derecho ejecute comandos.">
                   <input id="signWaxed" type="checkbox" checked />
                   <span data-pl="Woskowana (zablokuj edycję — wymagane do klikania w 1.20+)" data-en="Waxed (lock editing — required for clicking in 1.20+)" data-es="Encerado (necesario para clic en 1.20+)">Woskowana (zablokuj edycję — wymagane do klikania w 1.20+)</span>
                 </label>
-                <label class="check-pill" data-tip="Efekt świecącego atramentu (Glow Ink Sac) na przedniej stronie tabliczki.">
+                <label class="check-pill" data-tip="Efekt świecącego atramentu (Glow Ink Sac) na przedniej stronie tabliczki." data-tip-en="Glow Ink Sac effect on the front side of the sign." data-tip-es="Efecto de tinta brillante en la cara frontal del cartel.">
                   <input id="signGlowingFront" type="checkbox" />
                   <span data-pl="Świecący tekst (Przód)" data-en="Glowing text (Front)" data-es="Texto brillante (Frente)">Świecący tekst (Przód)</span>
                 </label>
-                <label id="signGlowingBackWrap" class="check-pill" data-tip="Efekt świecącego atramentu na tylnej stronie tabliczki (1.20+).">
+                <label id="signGlowingBackWrap" class="check-pill" data-tip="Efekt świecącego atramentu na tylnej stronie tabliczki (1.20+)." data-tip-en="Glow Ink Sac effect on the back side of the sign (1.20+)." data-tip-es="Efecto de tinta brillante en el dorso del cartel (1.20+).">
                   <input id="signGlowingBack" type="checkbox" />
                   <span data-pl="Świecący tekst (Tył)" data-en="Glowing text (Back)" data-es="Texto brillante (Dorso)">Świecący tekst (Tył)</span>
                 </label>
@@ -606,7 +802,7 @@
               </div>
 
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                <div id="signSideSeg" class="seg-control" data-tip="Od wersji 1.20 tabliczki mogą mieć osobny napis z przodu i z tyłu.">
+                <div id="signSideSeg" class="seg-control" data-tip="Od wersji 1.20 tabliczki mogą mieć osobny napis z przodu i z tyłu." data-tip-en="Since 1.20, signs support separate text on front and back." data-tip-es="Desde la 1.20, los carteles soportan texto por delante y por detrás.">
                   <button type="button" class="seg-btn active" data-side="front" data-pl="Przód tabliczki" data-en="Front side" data-es="Frente">Przód tabliczki</button>
                   <button type="button" class="seg-btn" data-side="back" data-pl="Tył (1.20+)" data-en="Back (1.20+)" data-es="Dorso (1.20+)">Tył (1.20+)</button>
                 </div>
@@ -640,11 +836,11 @@
                 <div class="field">
                   <span class="field-label">
                     <span data-pl="Rodzaj komendy" data-en="Command type" data-es="Tipo de comando">Rodzaj komendy</span>
-                    <span class="tip-dot" data-tip="/tellraw wysyła klikalny tekst na czat, /title wyświetla wielki napis na środku ekranu, a Actionbar pokazuje pasek nad ekwipunkiem.">?</span>
+                    <span class="tip-dot" data-tip="/tellraw wysyła klikalny tekst na czat, /title wyświetla wielki napis na środku ekranu, a Actionbar pokazuje pasek nad ekwipunkiem." data-tip-en="/tellraw sends clickable chat text, /title shows a big screen banner, Actionbar displays text above the hotbar." data-tip-es="/tellraw envía texto clicable al chat, /title muestra un título grande y Actionbar texto sobre la barra rápida.">?</span>
                   </span>
                   <div id="chatModeSeg" class="seg-control">
-                    <button type="button" class="seg-btn active" data-chat-mode="tellraw">/tellraw (Czat)</button>
-                    <button type="button" class="seg-btn" data-chat-mode="title">/title (Ekran)</button>
+                    <button type="button" class="seg-btn active" data-chat-mode="tellraw" data-pl="/tellraw (Czat)" data-en="/tellraw (Chat)" data-es="/tellraw (Chat)">/tellraw (Czat)</button>
+                    <button type="button" class="seg-btn" data-chat-mode="title" data-pl="/title (Ekran)" data-en="/title (Screen)" data-es="/title (Pantalla)">/title (Ekran)</button>
                     <button type="button" class="seg-btn" data-chat-mode="actionbar">Actionbar</button>
                   </div>
                 </div>
@@ -655,13 +851,13 @@
               </div>
 
               <div id="chatTimesWrap" class="mc-panel-inset" style="display:none;flex-direction:column;gap:9px;">
-                <label class="check-pill" style="width:fit-content;" data-tip="Generuje dodatkową komendę /title ... times, ustawiającą jak długo napis ma się pojawiać, wisieć na ekranie i znikać.">
+                <label class="check-pill" style="width:fit-content;" data-tip="Generuje dodatkową komendę /title ... times ustawiającą czas wyświetlania napisu." data-tip-en="Includes an extra /title ... times command controlling fade-in, stay, and fade-out durations." data-tip-es="Incluye un comando extra /title ... times para controlar la duración en pantalla.">
                   <input id="chatIncludeTimes" type="checkbox" checked />
-                  <span data-pl="Dołącz komendę czasu wyświetlania (/title ... times)" data-en="Include timing command (/title ... times)" data-es="Incluir comando de tiempos">Dołącz komendę czasu wyświetlania (/title ... times)</span>
+                  <span data-pl="Dołącz komendę czasu wyświetlania (/title ... times)" data-en="Include timing command (/title ... times)" data-es="Incluir comando de tiempos (/title ... times)">Dołącz komendę czasu wyświetlania (/title ... times)</span>
                 </label>
                 <div class="field-grid-3">
                   <div class="field">
-                    <label class="field-label" for="chatFadeIn" data-pl="Pojawienie (ticki, 20=1s)" data-en="Fade In (ticks, 20=1s)" data-es="Entrada (20=1s)">Pojawienie (ticki, 20=1s)</label>
+                    <label class="field-label" for="chatFadeIn" data-pl="Pojawienie (ticki, 20=1s)" data-en="Fade In (ticks, 20=1s)" data-es="Entrada (ticks, 20=1s)">Pojawienie (ticki, 20=1s)</label>
                     <input id="chatFadeIn" class="num-input" type="number" value="10" min="0" max="1200" />
                   </div>
                   <div class="field">
@@ -683,7 +879,7 @@
                 <span class="mc-gui-title">
                   <span id="chatMainEditorHeading" data-pl="Etap 2 — Treść komunikatu (Rich Text)" data-en="Step 2 — Message Content (Rich Text)" data-es="Paso 2 — Contenido del mensaje">Etap 2 — Treść komunikatu (Rich Text)</span>
                 </span>
-                <button id="btnChatInsertButton" type="button" class="mc-btn mc-btn-sm" data-tip="Wstawia na końcu wiadomości gotowy klikalny guzik z komendą i podpowiedzią." data-pl="Dodaj klikalny guzik" data-en="Add clickable button" data-es="Añadir botón clicable">Dodaj klikalny guzik</button>
+                <button id="btnChatInsertButton" type="button" class="mc-btn mc-btn-sm" data-tip="Wstawia na końcu wiadomości gotowy klikalny guzik z komendą i podpowiedzią." data-tip-en="Appends a ready clickable button with a command and hover tooltip." data-tip-es="Añade un botón clicable con comando y tooltip al final." data-pl="Dodaj klikalny guzik" data-en="Add clickable button" data-es="Añadir botón clicable">Dodaj klikalny guzik</button>
               </div>
               <div id="rteChatMain"></div>
             </div>
@@ -702,37 +898,80 @@
 
         <!-- ==================== MODUŁ 5 (DODATKOWY): FAJERWERKI ==================== -->
         <section id="panel-firework" class="gen-panel" aria-label="Generator fajerwerków">
-          <!-- ETAP 1: RAKIETA I PRESETY -->
+          <!-- ETAP 1: RAKIETA, TRYB (/give vs /summon) I PRESETY -->
           <div class="wizard-step active" data-step="0">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
                 <span class="mc-gui-title">
-                  <span data-pl="Etap 1 — Rakieta, moc lotu i szybkie miksy" data-en="Step 1 — Rocket, Flight Power & Mixes" data-es="Paso 1 — Cohete, vuelo y mezclas">Etap 1 — Rakieta, moc lotu i szybkie miksy</span>
+                  <span data-pl="Etap 1 — Rakieta, tryb i szybkie miksy" data-en="Step 1 — Rocket, Launch Mode & Mixes" data-es="Paso 1 — Cohete, modo y mezclas">Etap 1 — Rakieta, tryb i szybkie miksy</span>
                 </span>
-                <span class="mc-gui-badge">firework_rocket</span>
+                <button
+                  id="btnFwRandomMix"
+                  type="button"
+                  class="mc-btn mc-btn-sm mc-btn-green"
+                  data-tip="Losuje nowy, kolorowy 2–3 warstwowy miks wybuchów i od razu odpala go w symulatorze."
+                  data-tip-en="Generates a random colorful 2–3 layer mix and launches it in the simulator."
+                  data-tip-es="Genera una mezcla aleatoria de 2–3 capas y la lanza en el simulador."
+                  data-pl="Losowy miks"
+                  data-en="Random mix"
+                  data-es="Mezcla aleatoria"
+                >Losowy miks</button>
               </div>
 
-              <div class="field">
-                <span class="field-label" data-pl="Gotowe miksy wielowarstwowe (kliknij, aby podejrzeć)" data-en="Ready multi-layer mixes" data-es="Mezclas listas">Gotowe miksy wielowarstwowe (kliknij, aby podejrzeć)</span>
-                <div id="fwPresetsBar" class="cat-pills"></div>
-              </div>
-
-              <div class="field-grid-3">
+              <div class="field-grid-2">
                 <div class="field">
-                  <label class="field-label" for="fwTarget" data-pl="Odbiorca (@p / nick)" data-en="Target (@p / player)" data-es="Objetivo">Odbiorca (@p / nick)</label>
-                  <input id="fwTarget" class="text-input" type="text" value="@p" list="mcTargetPresets" autocomplete="off" />
-                </div>
-                <div class="field">
-                  <label class="field-label" for="fwCount" data-pl="Ilość rakiet" data-en="Count" data-es="Cantidad">Ilość rakiet</label>
-                  <input id="fwCount" class="num-input" type="number" value="16" min="1" max="6400" />
+                  <span class="field-label">
+                    <span data-pl="Tryb komendy" data-en="Command mode" data-es="Modo de comando">Tryb komendy</span>
+                    <span class="tip-dot" data-tip="/give daje rakiety do ekwipunku; /summon od razu wystrzeliwuje fajerwerkę w powietrze (idealne do Command Blocków i pokazów)." data-tip-en="/give puts rockets in inventory; /summon launches the firework immediately in the world (great for Command Block shows)." data-tip-es="/give entrega cohetes al inventario; /summon lanza el cohete al instante (ideal para shows con Bloques de Comandos).">?</span>
+                  </span>
+                  <div id="fwModeSeg" class="seg-control">
+                    <button type="button" class="seg-btn active" data-fw-mode="give">Daj rakietę (/give)</button>
+                    <button type="button" class="seg-btn" data-fw-mode="summon">Wystrzel od razu (/summon)</button>
+                  </div>
                 </div>
                 <div class="field">
                   <label class="field-label" for="fwFlight">
-                    <span data-pl="Moc lotu (Proch 1–3)" data-en="Flight duration (1–3)" data-es="Duración (1–3)">Moc lotu (Proch 1–3)</span>
+                    <span data-pl="Moc lotu (Proch 1–3)" data-en="Flight duration (1–3)" data-es="Potencia de vuelo (1–3)">Moc lotu (Proch 1–3)</span>
                     <span id="fwFlightLabel" style="color:var(--accent);">2</span>
                   </label>
-                  <input id="fwFlight" class="mc-range" type="range" min="1" max="3" step="1" value="2" data-tip="Określa wysokość lotu przed wybuchem (1 = nisko, 2 = średnio, 3 = wysoko)." />
+                  <input id="fwFlight" class="mc-range" type="range" min="1" max="3" step="1" value="2" data-tip="Wysokość lotu rakiety przed wybuchem (1 = nisko, 2 = średnio, 3 = wysoko)." data-tip-en="Rocket flight height before detonation (1 = low, 2 = medium, 3 = high)." data-tip-es="Altura de vuelo antes de explotar (1 = bajo, 2 = medio, 3 = alto)." />
                 </div>
+              </div>
+
+              <div id="fwGiveWrap" class="field-grid-2">
+                <div class="field">
+                  <label class="field-label" for="fwTarget" data-pl="Odbiorca (@p / nick)" data-en="Target (@p / player)" data-es="Objetivo (@p / jugador)">Odbiorca (@p / nick)</label>
+                  <input id="fwTarget" class="text-input" type="text" value="@p" list="mcTargetPresets" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="fwCount" data-pl="Ilość rakiet" data-en="Rocket count" data-es="Cantidad de cohetes">Ilość rakiet</label>
+                  <input id="fwCount" class="num-input" type="number" value="16" min="1" max="6400" />
+                </div>
+              </div>
+
+              <div id="fwSummonWrap" class="field-grid-3" style="display:none;align-items:end;">
+                <div class="field">
+                  <label class="field-label" for="fwCoords" data-pl="Współrzędne wystrzału" data-en="Launch coordinates" data-es="Coordenadas de lanzamiento">Współrzędne wystrzału</label>
+                  <input id="fwCoords" class="text-input" type="text" value="~ ~1 ~" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="fwLifeTime">
+                    <span data-pl="Czas do wybuchu (ticki)" data-en="Fuse LifeTime (ticks)" data-es="Tiempo de mecha (ticks)">Czas do wybuchu (ticki)</span>
+                    <span class="tip-dot" data-tip="20 ticków = 1 sekunda. Wartość 0 powoduje natychmiastowy wybuch w miejscu spawnu." data-tip-en="20 ticks = 1 second. Value 0 detonates immediately at spawn coordinates." data-tip-es="20 ticks = 1 segundo. El valor 0 explota al instante.">?</span>
+                  </label>
+                  <input id="fwLifeTime" class="num-input" type="number" value="30" min="0" max="400" />
+                </div>
+                <div class="field">
+                  <label class="check-pill" data-tip="Pozwala wystrzeliwać rakietę pod kątem (jak z kuszy)." data-tip-en="Enables angled trajectory (like shooting from a crossbow)." data-tip-es="Permite lanzamiento en ángulo (como con ballesta).">
+                    <input id="fwShotAtAngle" type="checkbox" />
+                    <span data-pl="Lot pod kątem" data-en="Shot at angle" data-es="Disparo en ángulo">Lot pod kątem</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label" data-pl="Gotowe miksy wielowarstwowe (kliknij, aby wczytać)" data-en="Ready multi-layer mixes (click to load)" data-es="Mezclas multicapa listas (pulsa para cargar)">Gotowe miksy wielowarstwowe (kliknij, aby wczytać)</span>
+                <div id="fwPresetsBar" class="cat-pills"></div>
               </div>
 
               <div class="field">
@@ -755,9 +994,9 @@
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                 <div id="fwLayersBar" class="fw-layers-bar"></div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button id="btnFwAddLayer" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-tip="Dodaje kolejną warstwę wybuchu do tej samej rakiety — wszystkie warstwy wybuchną razem w jednym momencie." data-pl="+ Dodaj ładunek" data-en="+ Add star" data-es="+ Añadir carga">+ Dodaj ładunek</button>
-                  <button id="btnFwDupLayer" type="button" class="mc-btn mc-btn-sm" data-tip="Duplikuje aktualny ładunek z jego kolorami i efektami." data-pl="Duplikuj" data-en="Duplicate" data-es="Duplicar">Duplikuj</button>
-                  <button id="btnFwDelLayer" type="button" class="mc-btn mc-btn-sm mc-btn-danger" data-tip="Usuwa aktualnie zaznaczony ładunek z rakiety." data-pl="Usuń" data-en="Delete" data-es="Eliminar">Usuń</button>
+                  <button id="btnFwAddLayer" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-tip="Dodaje kolejną warstwę wybuchu do tej samej rakiety — wszystkie warstwy wybuchną jednocześnie." data-tip-en="Adds another explosion star to the same rocket — all stars detonate together." data-tip-es="Añade otra capa de explosión al mismo cohete — todas explotan a la vez." data-pl="+ Dodaj ładunek" data-en="+ Add star" data-es="+ Añadir carga">+ Dodaj ładunek</button>
+                  <button id="btnFwDupLayer" type="button" class="mc-btn mc-btn-sm" data-tip="Duplikuje aktualny ładunek z jego kolorami i efektami." data-tip-en="Duplicates the active explosion star with its colors and effects." data-tip-es="Duplica la carga activa con sus colores y efectos." data-pl="Duplikuj" data-en="Duplicate" data-es="Duplicar">Duplikuj</button>
+                  <button id="btnFwDelLayer" type="button" class="mc-btn mc-btn-sm mc-btn-danger" data-tip="Usuwa aktualnie zaznaczony ładunek z rakiety." data-tip-en="Deletes the selected explosion star." data-tip-es="Elimina la carga seleccionada." data-pl="Usuń" data-en="Delete" data-es="Eliminar">Usuń</button>
                 </div>
               </div>
 
@@ -770,13 +1009,13 @@
                 <div class="field">
                   <span class="field-label" data-pl="Efekty specjalne warstwy" data-en="Special effects" data-es="Efectos especiales">Efekty specjalne warstwy</span>
                   <div class="check-grid">
-                    <label class="check-pill" data-tip="Dodaje efekt iskrzącego migotania pod koniec wybuchu (Glowstone Dust).">
+                    <label class="check-pill" data-tip="Dodaje efekt iskrzącego migotania pod koniec wybuchu (Glowstone Dust)." data-tip-en="Adds sparkling twinkle effect near the end of the burst (Glowstone Dust)." data-tip-es="Añade efecto de parpadeo brillante al final (Polvo de piedra luminosa).">
                       <input id="fwFlicker" type="checkbox" />
                       <span data-pl="Migotanie (Twinkle / Flicker)" data-en="Twinkle / Flicker" data-es="Parpadeo (Twinkle)">Migotanie (Twinkle / Flicker)</span>
                     </label>
-                    <label class="check-pill" data-tip="Każda cząsteczka zostawia za sobą świetlisty ogon podczas lotu (Diament).">
+                    <label class="check-pill" data-tip="Każda cząsteczka zostawia za sobą świetlisty ogon podczas lotu (Diament)." data-tip-en="Every particle leaves a glowing comet trail (Diamond)." data-tip-es="Cada partícula deja una estela brillante (Diamante).">
                       <input id="fwTrail" type="checkbox" />
-                      <span data-pl="Świetlista smuga (Trail)" data-en="Glowing Trail" data-es="Estela (Trail)">Świetlista smuga (Trail)</span>
+                      <span data-pl="Świetlista smuga (Trail)" data-en="Glowing Trail" data-es="Estela brillante (Trail)">Świetlista smuga (Trail)</span>
                     </label>
                   </div>
                 </div>
@@ -789,14 +1028,24 @@
             <div class="mc-gui-window">
               <div class="mc-gui-header">
                 <span class="mc-gui-title">
-                  <span data-pl="Etap 3 — Kolory wybuchu i zanikanie (Fade)" data-en="Step 3 — Explosion Colors & Fade" data-es="Paso 3 — Colores y fundido">Etap 3 — Kolory wybuchu i zanikanie (Fade)</span>
+                  <span data-pl="Etap 3 — Kolory wybuchu i zanikanie (Fade)" data-en="Step 3 — Explosion Colors & Fade" data-es="Paso 3 — Colores y fundido (Fade)">Etap 3 — Kolory wybuchu i zanikanie (Fade)</span>
                 </span>
                 <span class="mc-gui-badge">HEX + 16 Dyes</span>
               </div>
 
-              <div id="fwColorStepEmpty" style="display:none;font-size:0.8rem;color:var(--text-muted);padding:10px 2px;">
-                Wróć do Etapu 2 i dodaj przynajmniej jeden ładunek, aby ustawić jego kolory.
+              <!-- Przełącznik warstw dostępny również tutaj, żeby szybko kolorować każdą warstwę -->
+              <div class="field">
+                <span class="field-label" data-pl="Edytowana warstwa ładunku" data-en="Active explosion star layer" data-es="Capa de carga activa">Edytowana warstwa ładunku</span>
+                <div id="fwColorLayersBar" class="fw-layers-bar"></div>
               </div>
+
+              <div
+                id="fwColorStepEmpty"
+                style="display:none;font-size:0.8rem;color:var(--text-muted);padding:10px 2px;"
+                data-pl="Wróć do Etapu 2 i dodaj przynajmniej jeden ładunek, aby ustawić jego kolory."
+                data-en="Go back to Step 2 and add at least one explosion star to customize its colors."
+                data-es="Vuelve al Paso 2 y añade al menos una carga para configurar sus colores."
+              >Wróć do Etapu 2 i dodaj przynajmniej jeden ładunek, aby ustawić jego kolory.</div>
 
               <div id="fwColorStepBody" style="display:flex;flex-direction:column;gap:12px;">
                 <div class="mc-panel-inset" style="display:flex;flex-direction:column;gap:9px;">
@@ -804,7 +1053,7 @@
                     <span class="rte-title" data-pl="Kolory główne (wybuch)" data-en="Primary colors" data-es="Colores principales">Kolory główne (wybuch)</span>
                     <div style="display:flex;align-items:center;gap:6px;">
                       <label class="color-picker-pill"><span>HEX:</span><input id="fwHexMain" type="color" value="#38bdf8" /></label>
-                      <button id="btnFwAddHexMain" type="button" class="mc-btn mc-btn-sm" data-tip="Dodaje dowolny kolor HEX spoza standardowej palety 16 barwników Minecrafta.">+ Dodaj HEX</button>
+                      <button id="btnFwAddHexMain" type="button" class="mc-btn mc-btn-sm" data-tip="Dodaje dowolny kolor HEX spoza standardowej palety 16 barwników." data-tip-en="Adds any custom HEX color outside the standard 16 Minecraft dyes." data-tip-es="Añade cualquier color HEX fuera de los 16 tintes estándar." data-pl="+ Dodaj HEX" data-en="+ Add HEX" data-es="+ Añadir HEX">+ Dodaj HEX</button>
                     </div>
                   </div>
                   <div id="fwColorsList" class="fw-colors-list"></div>
@@ -813,10 +1062,10 @@
 
                 <div class="mc-panel-inset" style="display:flex;flex-direction:column;gap:9px;">
                   <div class="rte-head">
-                    <span class="rte-title" data-pl="Kolory zanikania (Fade — zmiana barwy w trakcie gaśnięcia)" data-en="Fade colors (color shift)" data-es="Colores de fundido (Fade)">Kolory zanikania (Fade — zmiana barwy w trakcie gaśnięcia)</span>
+                    <span class="rte-title" data-pl="Kolory zanikania (Fade — zmiana barwy przy gaśnięciu)" data-en="Fade colors (color shift on fade)" data-es="Colores de fundido (Fade)">Kolory zanikania (Fade — zmiana barwy przy gaśnięciu)</span>
                     <div style="display:flex;align-items:center;gap:6px;">
                       <label class="color-picker-pill"><span>HEX:</span><input id="fwHexFade" type="color" value="#f472b6" /></label>
-                      <button id="btnFwAddHexFade" type="button" class="mc-btn mc-btn-sm" data-tip="Dodaje własny kolor HEX, w który zmienią się iskry tuż przed zgaśnięciem.">+ Dodaj HEX</button>
+                      <button id="btnFwAddHexFade" type="button" class="mc-btn mc-btn-sm" data-tip="Dodaje własny kolor HEX, w który zmienią się iskry przed zgaśnięciem." data-tip-en="Adds a custom HEX fade color that sparks transition into." data-tip-es="Añade un color HEX hacia el cual cambian las chispas." data-pl="+ Dodaj HEX" data-en="+ Add HEX" data-es="+ Añadir HEX">+ Dodaj HEX</button>
                     </div>
                   </div>
                   <div id="fwFadeList" class="fw-colors-list"></div>
@@ -829,31 +1078,30 @@
 
         <!-- ==================== MODUŁ 6 (DODATKOWY): HOLOGRAMY ==================== -->
         <section id="panel-hologram" class="gen-panel" aria-label="Generator hologramów">
-          <!-- ETAP 1: SILNIK, SKALA, TŁO -->
           <div class="wizard-step active" data-step="0">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
                 <span class="mc-gui-title">
                   <span data-pl="Etap 1 — Typ hologramu, skala i tło" data-en="Step 1 — Hologram Engine, Scale & Background" data-es="Paso 1 — Tipo, escala y fondo">Etap 1 — Typ hologramu, skala i tło</span>
                 </span>
-                <button id="btnHoloCopyKill" type="button" class="mc-btn mc-btn-sm mc-btn-danger" data-tip="Kopiuje gotową komendę /kill do szybkiego usunięcia najbliższego hologramu w grze." data-pl="Kopiuj /kill" data-en="Copy /kill" data-es="Copiar /kill">Kopiuj /kill</button>
+                <button id="btnHoloCopyKill" type="button" class="mc-btn mc-btn-sm mc-btn-danger" data-tip="Kopiuje gotową komendę /kill do szybkiego usunięcia najbliższego hologramu w grze." data-tip-en="Copies a ready /kill command to remove the nearest hologram in-game." data-tip-es="Copia un comando /kill para eliminar el holograma más cercano." data-pl="Kopiuj /kill" data-en="Copy /kill" data-es="Copiar /kill">Kopiuj /kill</button>
               </div>
 
               <div class="field-grid-2">
                 <div class="field">
                   <span class="field-label">
                     <span data-pl="Technologia hologramu" data-en="Hologram engine" data-es="Motor de holograma">Technologia hologramu</span>
-                    <span class="tip-dot" data-tip="text_display (1.19.4+) robi wieloliniowy napis jedną komendą ze skalowaniem i tłem. Armor Stand działa na wszystkich starych wersjach (1.8–1.19.3).">?</span>
+                    <span class="tip-dot" data-tip="text_display (1.19.4+) robi wieloliniowy napis jedną komendą ze skalowaniem i tłem. Armor Stand działa na starszych wersjach (1.8–1.19.3)." data-tip-en="text_display (1.19.4+) creates multi-line text in 1 command with scale & background. Armor Stand works on older versions (1.8–1.19.3)." data-tip-es="text_display (1.19.4+) crea texto multilínea en un comando. Armor Stand funciona en versiones antiguas.">?</span>
                   </span>
                   <div id="holoEngineSeg" class="seg-control">
                     <button type="button" class="seg-btn active" data-holo-engine="text_display">text_display (1.19.4+)</button>
-                    <button type="button" class="seg-btn" data-holo-engine="armor_stand">Armor Stand (Klasyk)</button>
+                    <button type="button" class="seg-btn" data-holo-engine="armor_stand" data-pl="Armor Stand (Klasyk)" data-en="Armor Stand (Legacy)" data-es="Armor Stand (Clásico)">Armor Stand (Klasyk)</button>
                   </div>
                 </div>
                 <div class="field">
                   <label class="field-label" for="holoCoords">
                     <span data-pl="Współrzędne spawnu" data-en="Spawn coordinates" data-es="Coordenadas">Współrzędne spawnu</span>
-                    <span class="tip-dot" data-tip="Domyślnie ~ ~2 ~ stawia hologram 2 bloki nad miejscem wykonania komendy.">?</span>
+                    <span class="tip-dot" data-tip="Domyślnie ~ ~2 ~ stawia hologram 2 bloki nad miejscem wykonania komendy." data-tip-en="By default ~ ~2 ~ spawns the hologram 2 blocks above the command sender." data-tip-es="Por defecto ~ ~2 ~ coloca el holograma 2 bloques arriba.">?</span>
                   </label>
                   <input id="holoCoords" class="text-input" type="text" value="~ ~2 ~" autocomplete="off" />
                 </div>
@@ -864,7 +1112,7 @@
                   <div class="field">
                     <label class="field-label" for="holoBillboard">
                       <span data-pl="Obracanie do gracza (Billboard)" data-en="Billboard mode" data-es="Modo Billboard">Obracanie do gracza (Billboard)</span>
-                      <span class="tip-dot" data-tip="center = napis zawsze patrzy prosto na gracza; vertical = kręci się tylko w lewo/prawo; fixed = wisi sztywno jak plakat na ścianie.">?</span>
+                      <span class="tip-dot" data-tip="center = zawsze patrzy na gracza; vertical = obraca się tylko w poziomie; fixed = nieruchomy jak plakat." data-tip-en="center = always faces player; vertical = rotates horizontally only; fixed = stationary like a poster." data-tip-es="center = siempre mira al jugador; vertical = giro horizontal; fixed = fijo en el espacio.">?</span>
                     </label>
                     <select id="holoBillboard" class="select-input"></select>
                   </div>
@@ -884,8 +1132,8 @@
                   </div>
                   <div class="field">
                     <label class="field-label" for="holoLineWidth">
-                      <span data-pl="Maks. szerokość linii (px)" data-en="Max line width (px)" data-es="Ancho máximo">Maks. szerokość linii (px)</span>
-                      <span class="tip-dot" data-tip="Gdy linia przekroczy tę szerokość w pikselach, Minecraft automatycznie zawinie ją do kolejnego wiersza.">?</span>
+                      <span data-pl="Maks. szerokość linii (px)" data-en="Max line width (px)" data-es="Ancho máximo (px)">Maks. szerokość linii (px)</span>
+                      <span class="tip-dot" data-tip="Gdy linia przekroczy tę szerokość w pikselach, Minecraft automatycznie zawinie ją do kolejnego wiersza." data-tip-en="Lines wider than this pixel limit wrap automatically." data-tip-es="Las líneas que superen este ancho en píxeles se ajustarán automáticamente.">?</span>
                     </label>
                     <input id="holoLineWidth" class="num-input" type="number" min="60" max="600" value="240" />
                   </div>
@@ -901,7 +1149,7 @@
                   </div>
                   <div class="field">
                     <label class="field-label" for="holoBgAlpha">
-                      <span data-pl="Krycie tła (0% = brak tła)" data-en="Background opacity" data-es="Opacidad">Krycie tła (0% = brak tła)</span>
+                      <span data-pl="Krycie tła (0% = brak tła)" data-en="Background opacity (0% = none)" data-es="Opacidad fondo (0% = sin fondo)">Krycie tła (0% = brak tła)</span>
                       <span id="holoBgAlphaVal" style="color:var(--accent);">45%</span>
                     </label>
                     <input id="holoBgAlpha" class="mc-range" type="range" min="0" max="100" step="5" value="45" />
@@ -920,20 +1168,19 @@
                 </div>
 
                 <div class="check-grid">
-                  <label class="check-pill" data-tip="Dodaje ciemny cień pod literami — poprawia czytelność przy przezroczystym tle.">
+                  <label class="check-pill" data-tip="Dodaje ciemny cień pod literami — poprawia czytelność przy przezroczystym tle." data-tip-en="Adds a dark drop shadow behind letters for readability." data-tip-es="Añade sombra detrás de las letras para mejor lectura.">
                     <input id="holoShadow" type="checkbox" checked />
-                    <span data-pl="Cień tekstu (Shadow)" data-en="Text Shadow" data-es="Sombra">Cień tekstu (Shadow)</span>
+                    <span data-pl="Cień tekstu (Shadow)" data-en="Text Shadow" data-es="Sombra de texto">Cień tekstu (Shadow)</span>
                   </label>
-                  <label class="check-pill" data-tip="Sprawia, że hologram prześwituje przez ściany i bloki jak nicki graczy.">
+                  <label class="check-pill" data-tip="Sprawia, że hologram prześwituje przez ściany i bloki jak nicki graczy." data-tip-en="Makes the hologram visible through solid walls and blocks." data-tip-es="Hace que el holograma se vea a través de paredes y bloques.">
                     <input id="holoSeeThrough" type="checkbox" />
-                    <span data-pl="Widoczny przez ściany (see_through)" data-en="Visible through walls" data-es="Visible a través de muros">Widoczny przez ściany (see_through)</span>
+                    <span data-pl="Widoczny przez ściany (see_through)" data-en="Visible through walls (see_through)" data-es="Visible a través de muros">Widoczny przez ściany (see_through)</span>
                   </label>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- ETAP 2: LINIE TEKSTU HOLOGRAMU -->
           <div class="wizard-step" data-step="1">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
@@ -944,7 +1191,7 @@
               </div>
 
               <div class="rte-head">
-                <span class="rte-title" data-pl="Kolejność linii (kliknij linię, aby ją edytować poniżej)" data-en="Line order (click to edit)" data-es="Orden de líneas">Kolejność linii (kliknij linię, aby ją edytować poniżej)</span>
+                <span class="rte-title" data-pl="Kolejność linii (kliknij linię, aby ją edytować poniżej)" data-en="Line order (click a line to edit below)" data-es="Orden de líneas (pulsa para editar abajo)">Kolejność linii (kliknij linię, aby ją edytować poniżej)</span>
                 <button id="btnHoloAddLine" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-pl="+ Dodaj linię" data-en="+ Add line" data-es="+ Añadir línea">+ Dodaj linię</button>
               </div>
 
@@ -956,7 +1203,6 @@
 
         <!-- ==================== MODUŁ 7 (DODATKOWY): MOBY I BOSSOWIE ==================== -->
         <section id="panel-mob" class="gen-panel" aria-label="Generator mobów i bossów">
-          <!-- ETAP 1: WYBÓR MOBA I NAZWA -->
           <div class="wizard-step active" data-step="0">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
@@ -968,25 +1214,25 @@
 
               <div class="field-grid-2">
                 <div class="field">
-                  <label class="field-label" for="mobCoords" data-pl="Współrzędne spawnu (/summon)" data-en="Spawn coordinates" data-es="Coordenadas">Współrzędne spawnu (/summon)</label>
+                  <label class="field-label" for="mobCoords" data-pl="Współrzędne spawnu (/summon)" data-en="Spawn coordinates (/summon)" data-es="Coordenadas (/summon)">Współrzędne spawnu (/summon)</label>
                   <input id="mobCoords" class="text-input" type="text" value="~ ~1 ~" autocomplete="off" />
                 </div>
                 <div class="field">
                   <span class="field-label" data-pl="Widoczność nazwy" data-en="Nameplate visibility" data-es="Visibilidad">Widoczność nazwy</span>
-                  <label class="check-pill" style="width:fit-content;" data-tip="Zawsze pokazuje nazwę nad głową moba (nawet gdy gracz nie celuje w niego kursorem).">
+                  <label class="check-pill" style="width:fit-content;" data-tip="Zawsze pokazuje nazwę nad głową moba (nawet gdy gracz nie celuje w niego kursorem)." data-tip-en="Always displays the mob's nameplate even when not looking directly at it." data-tip-es="Muestra siempre el nombre del mob sobre su cabeza.">
                     <input id="mobNameVisible" type="checkbox" checked />
-                    <span data-pl="Zawsze widoczna nazwa (CustomNameVisible)" data-en="Always show name" data-es="Nombre siempre visible">Zawsze widoczna nazwa (CustomNameVisible)</span>
+                    <span data-pl="Zawsze widoczna nazwa (CustomNameVisible)" data-en="Always show name (CustomNameVisible)" data-es="Nombre siempre visible">Zawsze widoczna nazwa (CustomNameVisible)</span>
                   </label>
                 </div>
               </div>
 
               <div id="mobSpecialWrap" style="display:none;gap:10px;flex-wrap:wrap;align-items:center;">
-                <label id="mobPoweredCreeperWrap" class="check-pill" style="display:none;" data-tip="Tworzy Naładowanego Creepera (Charged Creeper) z niebieską aurą błyskawic.">
+                <label id="mobPoweredCreeperWrap" class="check-pill" style="display:none;" data-tip="Tworzy Naładowanego Creepera (Charged Creeper) z niebieską aurą błyskawic." data-tip-en="Creates a Charged Creeper with a blue lightning aura." data-tip-es="Crea un Creeper cargado con aura eléctrica azul.">
                   <input id="mobPoweredCreeper" type="checkbox" />
-                  <span>Naładowany Creeper (powered)</span>
+                  <span data-pl="Naładowany Creeper (powered)" data-en="Charged Creeper (powered)" data-es="Creeper cargado (powered)">Naładowany Creeper (powered)</span>
                 </label>
                 <div id="mobSlimeSizeWrap" class="field" style="display:none;max-width:190px;">
-                  <label class="field-label" for="mobSlimeSize">Rozmiar Szlamu (0–20)</label>
+                  <label class="field-label" for="mobSlimeSize" data-pl="Rozmiar Szlamu (0–20)" data-en="Slime size (0–20)" data-es="Tamaño Slime (0–20)">Rozmiar Szlamu (0–20)</label>
                   <input id="mobSlimeSize" class="num-input" type="number" min="0" max="20" value="4" />
                 </div>
               </div>
@@ -994,7 +1240,7 @@
               <div class="field-grid-2">
                 <div class="field">
                   <label class="field-label" for="mobSearch" data-pl="Szukaj moba" data-en="Search mob" data-es="Buscar mob">Szukaj moba</label>
-                  <input id="mobSearch" class="text-input" type="text" placeholder="np. warden, zombie, wither, szkielet..." autocomplete="off" />
+                  <input id="mobSearch" class="text-input" type="text" data-ph-pl="np. warden, zombie, wither, szkielet..." data-ph-en="e.g. warden, zombie, wither, skeleton..." data-ph-es="ej. warden, zombi, wither, esqueleto..." placeholder="np. warden, zombie, wither, szkielet..." autocomplete="off" />
                 </div>
                 <div class="field">
                   <span class="field-label" data-pl="Kategoria" data-en="Category" data-es="Categoría">Kategoria</span>
@@ -1005,31 +1251,30 @@
               <div id="mobGrid" class="mc-inv-grid" style="max-height:220px;"></div>
 
               <div class="field">
-                <span class="field-label" data-pl="Nazwa własna moba / bossa (HEX / Gradient)" data-en="Custom mob name" data-es="Nombre del mob">Nazwa własna moba / bossa (HEX / Gradient)</span>
+                <span class="field-label" data-pl="Nazwa własna moba / bossa (HEX / Gradient)" data-en="Custom mob / boss name (HEX / Gradient)" data-es="Nombre del mob / jefe (HEX / Degradado)">Nazwa własna moba / bossa (HEX / Gradient)</span>
                 <div id="rteMobName"></div>
               </div>
             </div>
           </div>
 
-          <!-- ETAP 2: STATYSTYKI, SKALA I FLAGI AI -->
           <div class="wizard-step" data-step="1">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
                 <span class="mc-gui-title">
-                  <span data-pl="Etap 2 — Statystyki bojowe, skala i flagi AI" data-en="Step 2 — Combat Stats, Scale & AI Flags" data-es="Paso 2 — Estadísticas e IA">Etap 2 — Statystyki bojowe, skala i flagi AI</span>
+                  <span data-pl="Etap 2 — Statystyki bojowe, skala i flagi AI" data-en="Step 2 — Combat Stats, Scale & AI Flags" data-es="Paso 2 — Estadísticas, escala e IA">Etap 2 — Statystyki bojowe, skala i flagi AI</span>
                 </span>
                 <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                  <button id="mobPresetMiniBoss" type="button" class="btn-link-subtle">Mini-Boss</button>
-                  <button id="mobPresetRaidBoss" type="button" class="btn-link-subtle">Raid Boss</button>
-                  <button id="mobPresetStatue" type="button" class="btn-link-subtle">Posąg / NPC</button>
+                  <button id="mobPresetMiniBoss" type="button" class="btn-link-subtle" data-pl="Mini-Boss" data-en="Mini-Boss" data-es="Mini-Jefe">Mini-Boss</button>
+                  <button id="mobPresetRaidBoss" type="button" class="btn-link-subtle" data-pl="Raid Boss" data-en="Raid Boss" data-es="Jefe Raid">Raid Boss</button>
+                  <button id="mobPresetStatue" type="button" class="btn-link-subtle" data-pl="Posąg / NPC" data-en="Statue / NPC" data-es="Estatua / NPC">Posąg / NPC</button>
                 </div>
               </div>
 
               <div class="field-grid-3">
                 <div class="field">
                   <label class="field-label" for="mobHp">
-                    <span>Zdrowie (HP)</span>
-                    <span class="tip-dot" data-tip="20 HP = 10 pełnych serc. Bossowie mają zwykle 150–1000 HP.">?</span>
+                    <span data-pl="Zdrowie (HP)" data-en="Health (HP)" data-es="Salud (HP)">Zdrowie (HP)</span>
+                    <span class="tip-dot" data-tip="20 HP = 10 pełnych serc. Bossowie mają zwykle 150–1000 HP." data-tip-en="20 HP = 10 full hearts. Bosses typically have 150–1000 HP." data-tip-es="20 HP = 10 corazones. Los jefes suelen tener 150–1000 HP.">?</span>
                   </label>
                   <input id="mobHp" class="num-input" type="number" min="1" max="100000" value="250" />
                 </div>
@@ -1038,7 +1283,7 @@
                   <input id="mobDmg" class="num-input" type="number" min="0" max="2048" step="0.5" value="14" />
                 </div>
                 <div class="field">
-                  <label class="field-label" for="mobArmor" data-pl="Punkty pancerza" data-en="Armor points" data-es="Armadura">Punkty pancerza</label>
+                  <label class="field-label" for="mobArmor" data-pl="Punkty pancerza" data-en="Armor points" data-es="Puntos de armadura">Punkty pancerza</label>
                   <input id="mobArmor" class="num-input" type="number" min="0" max="30" value="12" />
                 </div>
               </div>
@@ -1047,20 +1292,20 @@
                 <div class="field">
                   <label class="field-label" for="mobSpeed">
                     <span data-pl="Prędkość ruchu" data-en="Move speed" data-es="Velocidad">Prędkość ruchu</span>
-                    <span class="tip-dot" data-tip="Standardowy zombie ma 0.23, szybki mob 0.35–0.45.">?</span>
+                    <span class="tip-dot" data-tip="Standardowy zombie ma 0.23, szybki mob 0.35–0.45." data-tip-en="A normal zombie has 0.23; fast mobs use 0.35–0.45." data-tip-es="Un zombi normal tiene 0.23; un mob rápido usa 0.35–0.45.">?</span>
                   </label>
                   <input id="mobSpeed" class="num-input" type="number" min="0" max="3" step="0.01" value="0.28" />
                 </div>
                 <div class="field">
                   <label class="field-label" for="mobKbRes">
-                    <span data-pl="Odporność odrzut (0–1)" data-en="Knockback Res (0–1)" data-es="Res. empuje">Odporność odrzut (0–1)</span>
-                    <span class="tip-dot" data-tip="1.0 oznacza pełną odporność na odrzut od ciosów (jak Żelazny Golem).">?</span>
+                    <span data-pl="Odporność odrzut (0–1)" data-en="Knockback Res (0–1)" data-es="Res. empuje (0–1)">Odporność odrzut (0–1)</span>
+                    <span class="tip-dot" data-tip="1.0 oznacza pełną odporność na odrzut od ciosów (jak Żelazny Golem)." data-tip-en="1.0 grants full knockback immunity (like an Iron Golem)." data-tip-es="1.0 otorga inmunidad total al empuje (como el Gólem de hierro).">?</span>
                   </label>
                   <input id="mobKbRes" class="num-input" type="number" min="0" max="1" step="0.1" value="0.6" />
                 </div>
                 <div class="field">
                   <label class="field-label" for="mobScale">
-                    <span data-pl="Skala (1.20.5+)" data-en="Scale (1.20.5+)" data-es="Escala">Skala (1.20.5+)</span>
+                    <span data-pl="Skala (1.20.5+)" data-en="Scale (1.20.5+)" data-es="Escala (1.20.5+)">Skala (1.20.5+)</span>
                     <span id="mobScaleVal" style="color:var(--accent);">1.35×</span>
                   </label>
                   <input id="mobScale" class="mc-range" type="range" min="0.25" max="4" step="0.05" value="1.35" />
@@ -1074,34 +1319,32 @@
             </div>
           </div>
 
-          <!-- ETAP 3: EKWIPUNEK MOBA -->
           <div class="wizard-step" data-step="2">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
                 <span class="mc-gui-title">
-                  <span data-pl="Etap 3 — Broń, zbroja i szansa na drop" data-en="Step 3 — Weapons, Armor & Drop Chance" data-es="Paso 3 — Equipamiento y drop">Etap 3 — Broń, zbroja i szansa na drop</span>
+                  <span data-pl="Etap 3 — Broń, zbroja i szansa na drop" data-en="Step 3 — Weapons, Armor & Drop Chance" data-es="Paso 3 — Armas, armadura y drop">Etap 3 — Broń, zbroja i szansa na drop</span>
                 </span>
                 <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                  <button id="btnMobKitNetherite" type="button" class="btn-link-subtle">Zestaw Netheryt</button>
-                  <button id="btnMobKitDiamond" type="button" class="btn-link-subtle">Zestaw Diament</button>
-                  <button id="btnMobKitArcher" type="button" class="btn-link-subtle">Łucznik</button>
-                  <button id="btnMobKitClear" type="button" class="btn-link-subtle" style="color:#fca5a5;">Wyczyść</button>
+                  <button id="btnMobKitNetherite" type="button" class="btn-link-subtle" data-pl="Zestaw Netheryt" data-en="Netherite Kit" data-es="Kit Netherita">Zestaw Netheryt</button>
+                  <button id="btnMobKitDiamond" type="button" class="btn-link-subtle" data-pl="Zestaw Diament" data-en="Diamond Kit" data-es="Kit Diamante">Zestaw Diament</button>
+                  <button id="btnMobKitArcher" type="button" class="btn-link-subtle" data-pl="Łucznik" data-en="Archer" data-es="Arquero">Łucznik</button>
+                  <button id="btnMobKitClear" type="button" class="btn-link-subtle" style="color:#fca5a5;" data-pl="Wyczyść" data-en="Clear" data-es="Limpiar">Wyczyść</button>
                 </div>
               </div>
 
               <div class="field">
                 <label class="field-label" for="mobDropChance">
-                  <span data-pl="Szansa na wypadnięcie ekwipunku po zabiciu" data-en="Equipment drop chance on death" data-es="Probabilidad de drop">Szansa na wypadnięcie ekwipunku po zabiciu</span>
+                  <span data-pl="Szansa na wypadnięcie ekwipunku po zabiciu" data-en="Equipment drop chance on death" data-es="Probabilidad de drop al morir">Szansa na wypadnięcie ekwipunku po zabiciu</span>
                   <span id="mobDropChanceVal" style="color:var(--accent);">15%</span>
                 </label>
-                <input id="mobDropChance" class="mc-range" type="range" min="0" max="100" step="0.5" value="15" data-tip="0% = boss nigdy nie zrzuci swojej broni/zbroi; 100% = gwarantowany drop po pokonaniu." />
+                <input id="mobDropChance" class="mc-range" type="range" min="0" max="100" step="0.5" value="15" data-tip="0% = boss nigdy nie zrzuci swojej broni/zbroi; 100% = gwarantowany drop po pokonaniu." data-tip-en="0% = boss never drops gear; 100% = guaranteed drop upon defeat." data-tip-es="0% = el jefe nunca suelta su equipo; 100% = drop garantizado." />
               </div>
 
               <div id="mobEquipGrid" class="mob-equip-grid"></div>
             </div>
           </div>
 
-          <!-- ETAP 4: EFEKTY MIKSTUR NA MOBIE -->
           <div class="wizard-step" data-step="3">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
@@ -1117,12 +1360,11 @@
 
         <!-- ==================== MODUŁ 8 (DODATKOWY): KALKULATOR MC ==================== -->
         <section id="panel-calc" class="gen-panel" aria-label="Kalkulator portali i chunków">
-          <!-- ETAP 1: PORTALE I CHUNKI -->
           <div class="wizard-step active" data-step="0">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
                 <span class="mc-gui-title">
-                  <span data-pl="Etap 1 — Portale Netheru, chunki i plik regionu" data-en="Step 1 — Nether Portals, Chunks & Region" data-es="Paso 1 — Portales y Chunks">Etap 1 — Portale Netheru, chunki i plik regionu</span>
+                  <span data-pl="Etap 1 — Portale Netheru, chunki i plik regionu" data-en="Step 1 — Nether Portals, Chunks & Region" data-es="Paso 1 — Portales, Chunks y Región">Etap 1 — Portale Netheru, chunki i plik regionu</span>
                 </span>
                 <button id="btnCalcResetZero" type="button" class="btn-outline">0, 64, 0</button>
               </div>
@@ -1130,7 +1372,7 @@
               <div class="field">
                 <span class="field-label">
                   <span data-pl="Wymiar wpisywanych współrzędnych" data-en="Input dimension" data-es="Dimensión de entrada">Wymiar wpisywanych współrzędnych</span>
-                  <span class="tip-dot" data-tip="Wybierz, czy wpisujesz pozycję ze Świata Głównego (przeliczy na Nether ÷8), czy z Netheru (przeliczy na Overworld ×8).">?</span>
+                  <span class="tip-dot" data-tip="Wybierz, czy wpisujesz pozycję ze Świata Głównego (przeliczy na Nether ÷8), czy z Netheru (przeliczy na Overworld ×8)." data-tip-en="Choose whether you enter Overworld coords (converts to Nether ÷8) or Nether coords (converts to Overworld ×8)." data-tip-es="Elige si introduces coordenadas del Overworld (÷8 al Nether) o del Nether (×8 al Overworld).">?</span>
                 </span>
                 <div id="calcSourceSeg" class="seg-control">
                   <button type="button" class="seg-btn active" data-calc-src="overworld">Overworld → Nether (÷8)</button>
@@ -1140,15 +1382,15 @@
 
               <div class="field-grid-3">
                 <div class="field">
-                  <label class="field-label" for="calcX">Współrzędna X</label>
+                  <label class="field-label" for="calcX" data-pl="Współrzędna X" data-en="X Coordinate" data-es="Coordenada X">Współrzędna X</label>
                   <input id="calcX" class="num-input" type="number" value="1248" />
                 </div>
                 <div class="field">
-                  <label class="field-label" for="calcY">Wysokość Y</label>
+                  <label class="field-label" for="calcY" data-pl="Wysokość Y" data-en="Y Height" data-es="Altura Y">Wysokość Y</label>
                   <input id="calcY" class="num-input" type="number" min="-64" max="320" value="64" />
                 </div>
                 <div class="field">
-                  <label class="field-label" for="calcZ">Współrzędna Z</label>
+                  <label class="field-label" for="calcZ" data-pl="Współrzędna Z" data-en="Z Coordinate" data-es="Coordenada Z">Współrzędna Z</label>
                   <input id="calcZ" class="num-input" type="number" value="-832" />
                 </div>
               </div>
@@ -1158,18 +1400,17 @@
             </div>
           </div>
 
-          <!-- ETAP 2: DYSTANS I CZAS PODRÓŻY -->
           <div class="wizard-step" data-step="1">
             <div class="mc-gui-window">
               <div class="mc-gui-header">
                 <span class="mc-gui-title">
-                  <span data-pl="Etap 2 — Dystans 2D/3D i czas podróży (Overworld vs Nether)" data-en="Step 2 — Distance & Travel Time" data-es="Paso 2 — Distancia y viaje">Etap 2 — Dystans 2D/3D i czas podróży (Overworld vs Nether)</span>
+                  <span data-pl="Etap 2 — Dystans 2D/3D i czas podróży (Overworld vs Nether)" data-en="Step 2 — Distance & Travel Time (Overworld vs Nether)" data-es="Paso 2 — Distancia y tiempo de viaje">Etap 2 — Dystans 2D/3D i czas podróży (Overworld vs Nether)</span>
                 </span>
-                <button id="btnCalcUseFromStep1" type="button" class="btn-outline" data-tip="Podstawia współrzędne Overworld z Etapu 1 jako Punkt A.">Użyj z Etapu 1 jako A</button>
+                <button id="btnCalcUseFromStep1" type="button" class="btn-outline" data-tip="Podstawia współrzędne Overworld z Etapu 1 jako Punkt A." data-tip-en="Copies Overworld coordinates from Step 1 into Point A." data-tip-es="Copia las coordenadas de Overworld del Paso 1 al Punto A." data-pl="Użyj z Etapu 1 jako A" data-en="Use Step 1 as Point A" data-es="Usar Paso 1 como A">Użyj z Etapu 1 jako A</button>
               </div>
 
               <div class="mc-panel-inset" style="display:flex;flex-direction:column;gap:8px;">
-                <span class="rte-title">Punkt A (Start — Overworld)</span>
+                <span class="rte-title" data-pl="Punkt A (Start — Overworld)" data-en="Point A (Start — Overworld)" data-es="Punto A (Inicio — Overworld)">Punkt A (Start — Overworld)</span>
                 <div class="field-grid-3">
                   <div class="field"><label class="field-label" for="calcAX">X</label><input id="calcAX" class="num-input" type="number" value="1248" /></div>
                   <div class="field"><label class="field-label" for="calcAY">Y</label><input id="calcAY" class="num-input" type="number" value="64" /></div>
@@ -1178,7 +1419,7 @@
               </div>
 
               <div class="mc-panel-inset" style="display:flex;flex-direction:column;gap:8px;">
-                <span class="rte-title">Punkt B (Cel — Overworld)</span>
+                <span class="rte-title" data-pl="Punkt B (Cel — Overworld)" data-en="Point B (Destination — Overworld)" data-es="Punto B (Destino — Overworld)">Punkt B (Cel — Overworld)</span>
                 <div class="field-grid-3">
                   <div class="field"><label class="field-label" for="calcBX">X</label><input id="calcBX" class="num-input" type="number" value="-420" /></div>
                   <div class="field"><label class="field-label" for="calcBY">Y</label><input id="calcBY" class="num-input" type="number" value="72" /></div>
@@ -1205,14 +1446,14 @@
               <div class="field">
                 <label class="field-label" for="finishMcVersion">
                   <span data-pl="Wersja gry (Java Edition)" data-en="Game version (Java Edition)" data-es="Versión del juego (Java)">Wersja gry (Java Edition)</span>
-                  <span class="tip-dot" data-tip="Zsynchronizowane z górnym paskiem. Zmiana od razu przelicza składnię komendy (SNBT / Komponenty / NBT).">?</span>
+                  <span class="tip-dot" data-tip="Zsynchronizowane z górnym paskiem. Zmiana od razu przelicza składnię komendy (SNBT / Komponenty / NBT)." data-tip-en="Synced with the top bar. Changing it instantly recalculates command syntax (SNBT / Components / NBT)." data-tip-es="Sincronizado con la barra superior. Al cambiarlo recalcula la sintaxis al instante.">?</span>
                 </label>
                 <select id="finishMcVersion" class="select-input"></select>
               </div>
               <div class="field">
                 <label class="field-label" for="finishServerMode">
-                  <span data-pl="Silnik / Pluginy (Vanilla vs EssentialsX)" data-en="Engine / Plugins (Vanilla vs EssentialsX)" data-es="Motor / Plugins">Silnik / Pluginy (Vanilla vs EssentialsX)</span>
-                  <span class="tip-dot" data-tip="Wybierz Vanilla dla czystej gry, EssentialsX Bypass (/minecraft:) dla serwerów z pluginami lub natywną składnię EssentialsX.">?</span>
+                  <span data-pl="Silnik / Pluginy (Vanilla vs EssentialsX)" data-en="Engine / Plugins (Vanilla vs EssentialsX)" data-es="Motor / Plugins (Vanilla vs EssentialsX)">Silnik / Pluginy (Vanilla vs EssentialsX)</span>
+                  <span class="tip-dot" data-tip="Wybierz Vanilla dla czystej gry, EssentialsX Bypass (/minecraft:) dla serwerów z pluginami lub natywną składnię EssentialsX." data-tip-en="Pick Vanilla for standard servers, EssentialsX Bypass (/minecraft:) for plugin servers, or native EssentialsX syntax." data-tip-es="Elige Vanilla para juego estándar, Bypass (/minecraft:) para servidores con plugins o sintaxis EssentialsX.">?</span>
                 </label>
                 <select id="finishServerMode" class="select-input"></select>
               </div>
@@ -1221,18 +1462,18 @@
             <div id="outputCodeList" class="output-code-list"></div>
 
             <div class="output-actions">
-              <button id="btnCopyAllCommands" type="button" class="btn-primary" style="flex:1;" data-tip="Kopiuje wygenerowaną komendę do schowka — gotową do wklejenia w grze lub Bloku Poleceń." data-pl="Kopiuj komendę" data-en="Copy command" data-es="Copiar comando">Kopiuj komendę</button>
-              <button id="btnCopyCmdBlock" type="button" class="btn-outline" data-tip="Kopiuje komendę na przywołanie Bloku Poleceń (/give @p command_block), przydatną przy długich komendach powyżej 256 znaków." data-pl="Command Block" data-en="Command Block" data-es="Bloque de comandos">Command Block</button>
-              <button id="btnQuickSavePreset" type="button" class="btn-outline" data-tip="Zapisuje aktualny projekt w pamięci przeglądarki, żeby wrócić do niego później." data-pl="Zapisz projekt" data-en="Save preset" data-es="Guardar proyecto">Zapisz projekt</button>
+              <button id="btnCopyAllCommands" type="button" class="btn-primary" style="flex:1;" data-tip="Kopiuje wygenerowaną komendę do schowka — gotową do wklejenia w grze lub Bloku Poleceń." data-tip-en="Copies the generated command to clipboard — ready for in-game chat or a Command Block." data-tip-es="Copia el comando generado al portapapeles." data-pl="Kopiuj komendę" data-en="Copy command" data-es="Copiar comando">Kopiuj komendę</button>
+              <button id="btnCopyCmdBlock" type="button" class="btn-outline" data-tip="Kopiuje komendę na przywołanie Bloku Poleceń (/give @p command_block), przydatną powyżej 256 znaków." data-tip-en="Copies /give @p command_block for commands exceeding the 256-character chat limit." data-tip-es="Copia /give @p command_block para comandos largos (>256 caracteres)." data-pl="Command Block" data-en="Command Block" data-es="Bloque de comandos">Command Block</button>
+              <button id="btnQuickSavePreset" type="button" class="btn-outline" data-tip="Zapisuje aktualny projekt w pamięci przeglądarki, żeby wrócić do niego później." data-tip-en="Saves the current project locally in your browser." data-tip-es="Guarda el proyecto actual en tu navegador." data-pl="Zapisz projekt" data-en="Save preset" data-es="Guardar proyecto">Zapisz projekt</button>
             </div>
 
             <div id="outputAlerts" class="output-alerts"></div>
           </div>
         </section>
 
-        <!-- DOLNA NAWIGACJA ETAPOWA (WSTECZ / DALEJ / ZAKOŃCZ) -->
+        <!-- DOLNA NAWIGACJA ETAPOWA -->
         <div class="wizard-nav">
-          <button id="btnWizardPrev" type="button" class="btn-wizard-prev" data-tip="Wróć do poprzedniego etapu konfiguracji.">
+          <button id="btnWizardPrev" type="button" class="btn-wizard-prev" data-tip="Wróć do poprzedniego etapu konfiguracji." data-tip-en="Go back to the previous step." data-tip-es="Volver al paso anterior.">
             <span>←</span>
             <span data-pl="Wstecz" data-en="Back" data-es="Atrás">Wstecz</span>
           </button>
@@ -1240,7 +1481,7 @@
           <span id="wizardStepCounter" class="wizard-step-counter">Krok 1 z 5</span>
 
           <div class="wizard-nav-btns">
-            <button id="btnWizardNext" type="button" class="btn-wizard-next" data-tip="Przejdź do kolejnego etapu konfiguracji lub wygeneruj końcową komendę.">
+            <button id="btnWizardNext" type="button" class="btn-wizard-next" data-tip="Przejdź do kolejnego etapu konfiguracji lub wygeneruj końcową komendę." data-tip-en="Continue to the next step or copy the final command." data-tip-es="Avanzar al siguiente paso o copiar el comando final.">
               <span id="btnWizardNextLabel">Dalej</span>
               <span id="btnWizardNextArrow">→</span>
             </button>
@@ -1248,7 +1489,7 @@
         </div>
       </main>
 
-      <!-- PRAWA KOLUMNA: PRZYPIĘTY PODGLĄD NA ŻYWO DLA WSZYSTKICH 8 NARZĘDZI -->
+      <!-- PRAWA KOLUMNA: PRZYPIĘTY PODGLĄD NA ŻYWO -->
       <aside class="preview-column" aria-label="Podgląd w grze">
         <div class="mc-gui-window">
           <div class="mc-gui-header">
@@ -1333,10 +1574,21 @@
               <canvas id="fwPreviewCanvas"></canvas>
             </div>
             <div class="fw-sim-controls">
-              <button id="btnFwLaunchNow" type="button" class="mc-btn mc-btn-sm mc-btn-green" data-tip="Wystrzeliwuje rakietę z aktualnym miksem ładunków w podglądzie nieba.">Odpal rakietę</button>
-              <div style="display:flex;gap:5px;">
-                <button id="btnFwSalvoToggle" type="button" class="btn-outline" data-tip="Przełącza pomiędzy pojedynczą rakietą a salwą 3 rakiet pod rząd.">Tryb: 1 rakieta</button>
-                <button id="btnFwAutoToggle" type="button" class="btn-outline" data-tip="Włącza lub zatrzymuje automatyczne odpalanie fajerwerków co chwilę.">Auto: WŁ</button>
+              <button
+                id="btnFwLaunchNow"
+                type="button"
+                class="mc-btn mc-btn-sm mc-btn-green"
+                data-tip="Wystrzeliwuje rakietę z aktualnym miksem ładunków w podglądzie nieba."
+                data-tip-en="Launches a rocket with the current mix into the sky simulator."
+                data-tip-es="Lanza un cohete con tu mezcla actual en el simulador."
+                data-pl="Odpal rakietę"
+                data-en="Launch"
+                data-es="Lanzar"
+              >Odpal rakietę</button>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button id="btnFwSalvoToggle" type="button" class="btn-outline" data-tip="Przełącza pomiędzy pojedynczą rakietą a salwą 3 rakiet pod rząd." data-tip-en="Switch between single rocket and a 3-rocket salvo." data-tip-es="Alterna entre 1 cohete o una salva de 3 cohetes.">1 rakieta</button>
+                <button id="btnFwAutoToggle" type="button" class="btn-outline" data-tip="Włącza lub zatrzymuje automatyczne odpalanie fajerwerków." data-tip-en="Toggles automatic firework launching." data-tip-es="Activa o pausa el lanzamiento automático.">Auto: WŁ</button>
+                <button id="btnFwSoundToggle" type="button" class="btn-outline" data-tip="Włącza syntetyzowany dźwięk wybuchu fajerwerków." data-tip-en="Toggles synthesized firework burst sound." data-tip-es="Activa el sonido de explosión.">Dźwięk: WYŁ</button>
               </div>
             </div>
             <div id="fwPreviewMeta" class="fw-preview-meta"></div>
@@ -1380,8 +1632,8 @@
         <div class="preview-quick-copy">
           <span id="previewCharQuick" class="output-char-badge">0 / 256</span>
           <div style="display:flex;gap:6px;">
-            <button id="btnQuickCopyCmd" type="button" class="btn-outline" data-tip="Kopiuje bieżącą komendę od ręki bez przechodzenia do ostatniego kroku." data-pl="Szybkie kopiuj" data-en="Quick copy" data-es="Copia rápida">Szybkie kopiuj</button>
-            <button id="btnJumpToFinish" type="button" class="btn-primary" style="padding:7px 12px;font-size:0.77rem;" data-tip="Przeskakuje od razu na ekran końcowy z gotową komendą i wyborem silnika." data-pl="Zakończ →" data-en="Finish →" data-es="Finalizar →">Zakończ →</button>
+            <button id="btnQuickCopyCmd" type="button" class="btn-outline" data-tip="Kopiuje bieżącą komendę od ręki bez przechodzenia do ostatniego kroku." data-tip-en="Copies the current command immediately without jumping to the final step." data-tip-es="Copia el comando actual al instante." data-pl="Szybkie kopiuj" data-en="Quick copy" data-es="Copia rápida">Szybkie kopiuj</button>
+            <button id="btnJumpToFinish" type="button" class="btn-primary" style="padding:7px 12px;font-size:0.77rem;" data-tip="Przeskakuje od razu na ekran końcowy z gotową komendą i wyborem silnika." data-tip-en="Jumps straight to the final screen with the ready command and engine selector." data-tip-es="Salta directamente a la pantalla final con el comando listo." data-pl="Zakończ →" data-en="Finish →" data-es="Finalizar →">Zakończ →</button>
           </div>
         </div>
       </aside>
@@ -1405,7 +1657,7 @@
       </div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input id="presetNameInput" class="text-input" style="flex:1;min-width:180px;" type="text" maxlength="40" data-ph-pl="Nazwa projektu (np. Miecz VIP, Boss, Rakieta)..." data-ph-en="Preset name (e.g. VIP Sword, Boss, Rocket)..." data-ph-es="Nombre del proyecto..." placeholder="Nazwa projektu (np. Miecz VIP, Boss, Rakieta)..." autocomplete="off" />
+        <input id="presetNameInput" class="text-input" style="flex:1;min-width:180px;" type="text" maxlength="40" data-ph-pl="Nazwa projektu (np. Miecz VIP, Boss, Rakieta)..." data-ph-en="Preset name (e.g. VIP Sword, Boss, Rocket)..." data-ph-es="Nombre del proyecto (ej. Espada VIP, Jefe, Cohete)..." placeholder="Nazwa projektu (np. Miecz VIP, Boss, Rakieta)..." autocomplete="off" />
         <button id="btnSavePresetConfirm" class="btn-primary" type="button" data-pl="Zapisz bieżący" data-en="Save current" data-es="Guardar actual">Zapisz bieżący</button>
       </div>
 
@@ -1428,11 +1680,11 @@
   <div id="mcFloatingTip" class="mc-floating-tip" role="tooltip" aria-hidden="true"></div>
 
   <!-- SKRYPTY STUDIO KOMEND -->
-  <script src="mc-data.js?v=5" defer></script>
-  <script src="mc-engine.js?v=5" defer></script>
-  <script src="mc-extras-engine.js?v=5" defer></script>
-  <script src="mc-extras-ui.js?v=5" defer></script>
-  <script src="app.js?v=5" defer></script>
+  <script src="mc-data.js?v=6" defer></script>
+  <script src="mc-engine.js?v=6" defer></script>
+  <script src="mc-extras-engine.js?v=6" defer></script>
+  <script src="mc-extras-ui.js?v=6" defer></script>
+  <script src="app.js?v=6" defer></script>
 
   <!-- WSPÓLNE SKRYPTY EKOSYSTEMU MECEPY -->
   <script src="/motywy.js?v=3" defer></script>
