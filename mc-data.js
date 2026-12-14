@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MECEPY — Studio Komend Minecraft (Baza danych: ~650+ bloków i przedmiotów)
+   MECEPY — Studio Komend Minecraft (Baza danych + czyste ikonki SVG)
    Plik: mc-data.js
    Eksport globalny: window.MecepyMCData
    ========================================================================== */
@@ -120,7 +120,7 @@
   const SERVER_MODES = [
     {
       id: 'vanilla',
-      label: 'Czysta Vanilla',
+      label: 'Czysta Vanilla (Java)',
       shortLabel: 'Vanilla',
       prefix: '/',
       desc: 'Standardowe komendy gry (/give, /setblock, /tellraw, /title) dla singleplayera, Realms i czystych serwerów.'
@@ -164,20 +164,20 @@
   ];
 
   /* ------------------------------------------------------------------------
-     4. KATEGORIE I PEŁNY KATALOG PRZEDMIOTÓW I BLOKÓW (~650+ pozycji, bez emotek)
+     4. KATEGORIE I KATALOG PRZEDMIOTÓW / BLOKÓW (~650+ pozycji)
      ------------------------------------------------------------------------ */
   const ITEM_CATEGORIES = [
-    { id: 'all',      label: 'Wszystkie',          labelEn: 'All',                labelEs: 'Todos' },
-    { id: 'weapons',  label: 'Broń',               labelEn: 'Weapons',            labelEs: 'Armas' },
-    { id: 'tools',    label: 'Narzędzia',          labelEn: 'Tools',              labelEs: 'Herramientas' },
-    { id: 'armor',    label: 'Zbroja',             labelEn: 'Armor',              labelEs: 'Armadura' },
-    { id: 'blocks',   label: 'Bloki i teren',      labelEn: 'Blocks & Terrain',   labelEs: 'Bloques y terreno' },
-    { id: 'wood',     label: 'Drewno i rośliny',   labelEn: 'Wood & Nature',      labelEs: 'Madera y naturaleza' },
-    { id: 'colored',  label: 'Bloki kolorowe',     labelEn: 'Colored Blocks',     labelEs: 'Bloques de color' },
-    { id: 'redstone', label: 'Redstone i stacje',  labelEn: 'Redstone & Work',    labelEs: 'Redstone y mesas' },
-    { id: 'utility',  label: 'Surowce i użytkowe', labelEn: 'Materials & Items',  labelEs: 'Recursos y útiles' },
-    { id: 'food',     label: 'Jedzenie i mikstury', labelEn: 'Food & Potions',    labelEs: 'Comida y pociones' },
-    { id: 'admin',    label: 'Admin i jaja mobów', labelEn: 'Admin & Spawn Eggs', labelEs: 'Admin y huevos' }
+    { id: 'all',      label: 'Wszystkie',           labelEn: 'All',                labelEs: 'Todos' },
+    { id: 'weapons',  label: 'Broń',                labelEn: 'Weapons',            labelEs: 'Armas' },
+    { id: 'tools',    label: 'Narzędzia',           labelEn: 'Tools',              labelEs: 'Herramientas' },
+    { id: 'armor',    label: 'Zbroja',              labelEn: 'Armor',              labelEs: 'Armadura' },
+    { id: 'blocks',   label: 'Bloki i teren',       labelEn: 'Blocks & Terrain',   labelEs: 'Bloques y terreno' },
+    { id: 'wood',     label: 'Drewno i rośliny',    labelEn: 'Wood & Nature',      labelEs: 'Madera y naturaleza' },
+    { id: 'colored',  label: 'Bloki kolorowe',      labelEn: 'Colored Blocks',     labelEs: 'Bloques de color' },
+    { id: 'redstone', label: 'Redstone i stacje',   labelEn: 'Redstone & Work',    labelEs: 'Redstone y mesas' },
+    { id: 'utility',  label: 'Surowce i użytkowe',  labelEn: 'Materials & Items',  labelEs: 'Recursos y útiles' },
+    { id: 'food',     label: 'Jedzenie i mikstury', labelEn: 'Food & Potions',     labelEs: 'Comida y pociones' },
+    { id: 'admin',    label: 'Admin i jaja mobów',  labelEn: 'Admin & Spawn Eggs', labelEs: 'Admin y huevos' }
   ];
 
   const ITEMS = [];
@@ -201,235 +201,235 @@
     );
   }
 
-  // --- A. BROŃ I NARZĘDZIA (wszystkie 6 materiałów) ---
+  // --- A. BROŃ I NARZĘDZIA (6 materiałów) ---
   const TOOL_TIERS = [
-    ['netherite', 'Netherytowy', 'Netherytowa', '#574d56'],
+    ['netherite', 'Netherytowy', 'Netherytowa', '#716570'],
     ['diamond',   'Diamentowy',  'Diamentowa',  '#38bdf8'],
     ['iron',      'Żelazny',     'Żelazna',     '#d4d4d8'],
     ['golden',    'Złoty',       'Złota',       '#facc15'],
     ['stone',     'Kamienny',    'Kamienna',    '#9ca3af'],
-    ['wooden',    'Drewniany',   'Drewniana',   '#a16207']
+    ['wooden',    'Drewniany',   'Drewniana',   '#b47b44']
   ];
   TOOL_TIERS.forEach(([id, m, f, tint]) => {
-    addItem(`${id}_sword`, `${m} miecz`, 'weapons', 'sword', tint);
-    addItem(`${id}_axe`, `${f} siekiera`, 'weapons', 'axe', tint);
-    addItem(`${id}_pickaxe`, `${m} kilof`, 'tools', 'pickaxe', tint);
-    addItem(`${id}_shovel`, `${f} łopata`, 'tools', 'tool', tint);
-    addItem(`${id}_hoe`, `${f} motyka`, 'tools', 'tool', tint);
+    addItem(`${id}_sword`, `${m} miecz`, 'weapons', 'sword', tint, { svgType: 'sword' });
+    addItem(`${id}_axe`, `${f} siekiera`, 'weapons', 'axe', tint, { svgType: 'axe' });
+    addItem(`${id}_pickaxe`, `${m} kilof`, 'tools', 'pickaxe', tint, { svgType: 'pickaxe' });
+    addItem(`${id}_shovel`, `${f} łopata`, 'tools', 'tool', tint, { svgType: 'shovel' });
+    addItem(`${id}_hoe`, `${f} motyka`, 'tools', 'tool', tint, { svgType: 'hoe' });
   });
 
   [
-    ['bow', 'Łuk', 'weapons', 'bow', '#b45309'],
-    ['crossbow', 'Kusza', 'weapons', 'crossbow', '#92400e'],
-    ['trident', 'Trójząb', 'weapons', 'trident', '#2dd4bf'],
-    ['mace', 'Buzdygan (1.21+)', 'weapons', 'mace', '#94a3b8'],
-    ['shield', 'Tarcza', 'weapons', 'shield', '#a8a29e'],
-    ['fishing_rod', 'Wędka', 'tools', 'rod', '#ca8a04'],
-    ['carrot_on_a_stick', 'Marchewka na patyku', 'tools', 'all', '#f97316'],
-    ['warped_fungus_on_a_stick', 'Spaczony grzyb na patyku', 'tools', 'all', '#2dd4bf'],
-    ['shears', 'Nożyce', 'tools', 'tool', '#cbd5e1'],
-    ['flint_and_steel', 'Krzesiwo', 'tools', 'tool', '#fb923c'],
-    ['brush', 'Pędzel', 'tools', 'tool', '#d97706'],
-    ['spyglass', 'Luneta', 'tools', 'all', '#a855f7'],
-    ['compass', 'Kompas', 'tools', 'all', '#ef4444'],
-    ['recovery_compass', 'Kompas powrotny', 'tools', 'all', '#0d9488'],
-    ['clock', 'Zegar', 'tools', 'all', '#eab308'],
-    ['bucket', 'Wiadro', 'tools', 'all', '#cbd5e1'],
-    ['water_bucket', 'Wiadro wody', 'tools', 'all', '#38bdf8'],
-    ['lava_bucket', 'Wiadro lawy', 'tools', 'all', '#f97316'],
-    ['powder_snow_bucket', 'Wiadro sypkiego śniegu', 'tools', 'all', '#f8fafc'],
-    ['milk_bucket', 'Wiadro mleka', 'tools', 'all', '#e2e8f0'],
-    ['lead', 'Smycz', 'tools', 'all', '#b45309'],
-    ['name_tag', 'Znacznik (Name Tag)', 'tools', 'all', '#d6d3d1'],
-    ['saddle', 'Siodło', 'tools', 'all', '#92400e']
-  ].forEach((x) => addItem(x[0], x[1], x[2], x[3], x[4]));
+    ['bow', 'Łuk', 'weapons', 'bow', '#c08446', 'bow'],
+    ['crossbow', 'Kusza', 'weapons', 'crossbow', '#a66b38', 'crossbow'],
+    ['trident', 'Trójząb', 'weapons', 'trident', '#2dd4bf', 'trident'],
+    ['mace', 'Buzdygan (1.21+)', 'weapons', 'mace', '#94a3b8', 'mace'],
+    ['shield', 'Tarcza', 'weapons', 'shield', '#a8a29e', 'shield'],
+    ['fishing_rod', 'Wędka', 'tools', 'rod', '#ca8a04', 'rod'],
+    ['carrot_on_a_stick', 'Marchewka na patyku', 'tools', 'all', '#f97316', 'rod'],
+    ['warped_fungus_on_a_stick', 'Spaczony grzyb na patyku', 'tools', 'all', '#2dd4bf', 'rod'],
+    ['shears', 'Nożyce', 'tools', 'tool', '#cbd5e1', 'shears'],
+    ['flint_and_steel', 'Krzesiwo', 'tools', 'tool', '#fb923c', 'fire'],
+    ['brush', 'Pędzel', 'tools', 'tool', '#d97706', 'tool'],
+    ['spyglass', 'Luneta', 'tools', 'all', '#a855f7', 'tool'],
+    ['compass', 'Kompas', 'tools', 'all', '#ef4444', 'compass'],
+    ['recovery_compass', 'Kompas powrotny', 'tools', 'all', '#0d9488', 'compass'],
+    ['clock', 'Zegar', 'tools', 'all', '#eab308', 'compass'],
+    ['bucket', 'Wiadro', 'tools', 'all', '#cbd5e1', 'bucket'],
+    ['water_bucket', 'Wiadro wody', 'tools', 'all', '#38bdf8', 'bucket'],
+    ['lava_bucket', 'Wiadro lawy', 'tools', 'all', '#f97316', 'bucket'],
+    ['powder_snow_bucket', 'Wiadro sypkiego śniegu', 'tools', 'all', '#f8fafc', 'bucket'],
+    ['milk_bucket', 'Wiadro mleka', 'tools', 'all', '#e2e8f0', 'bucket'],
+    ['lead', 'Smycz', 'tools', 'all', '#b45309', 'tool'],
+    ['name_tag', 'Znacznik (Name Tag)', 'tools', 'all', '#d6d3d1', 'tag'],
+    ['saddle', 'Siodło', 'tools', 'all', '#92400e', 'tool']
+  ].forEach((x) => addItem(x[0], x[1], x[2], x[3], x[4], { svgType: x[5] }));
 
-  // --- B. ZBROJE (wszystkie zestawy) ---
+  // --- B. ZBROJE ---
   const ARMOR_TIERS = [
-    ['netherite', 'Netherytowy', 'Netherytowe', '#574d56'],
+    ['netherite', 'Netherytowy', 'Netherytowe', '#716570'],
     ['diamond',   'Diamentowy',  'Diamentowe',  '#38bdf8'],
     ['iron',      'Żelazny',     'Żelazne',     '#d4d4d8'],
     ['golden',    'Złoty',       'Złote',       '#facc15'],
     ['chainmail', 'Kolczy',      'Kolcze',      '#94a3b8'],
-    ['leather',   'Skórzany',    'Skórzane',    '#92400e']
+    ['leather',   'Skórzany',    'Skórzane',    '#a66a3c']
   ];
   ARMOR_TIERS.forEach(([id, s, p, tint]) => {
-    addItem(`${id}_helmet`, `${s} hełm`, 'armor', 'helmet', tint);
-    addItem(`${id}_chestplate`, `${s} napierśnik`, 'armor', 'armor', tint);
-    addItem(`${id}_leggings`, `${p} nogawice`, 'armor', 'leggings', tint);
-    addItem(`${id}_boots`, `${p} buty`, 'armor', 'boots', tint);
+    addItem(`${id}_helmet`, `${s} hełm`, 'armor', 'helmet', tint, { svgType: 'helmet' });
+    addItem(`${id}_chestplate`, `${s} napierśnik`, 'armor', 'armor', tint, { svgType: 'chestplate' });
+    addItem(`${id}_leggings`, `${p} nogawice`, 'armor', 'leggings', tint, { svgType: 'leggings' });
+    addItem(`${id}_boots`, `${p} buty`, 'armor', 'boots', tint, { svgType: 'boots' });
   });
-  addItem('turtle_helmet', 'Żółwia skorupa', 'armor', 'helmet', '#22c55e');
-  addItem('elytra', 'Elytra', 'armor', 'elytra', '#94a3b8');
-  addItem('wolf_armor', 'Zbroja dla wilka (1.20.5+)', 'armor', 'all', '#b45309');
-  addItem('diamond_horse_armor', 'Diamentowa zbroja końska', 'armor', 'all', '#38bdf8');
-  addItem('iron_horse_armor', 'Żelazna zbroja końska', 'armor', 'all', '#d4d4d8');
-  addItem('golden_horse_armor', 'Złota zbroja końska', 'armor', 'all', '#facc15');
-  addItem('leather_horse_armor', 'Skórzana zbroja końska', 'armor', 'all', '#92400e');
+  addItem('turtle_helmet', 'Żółwia skorupa', 'armor', 'helmet', '#22c55e', { svgType: 'helmet' });
+  addItem('elytra', 'Elytra', 'armor', 'elytra', '#94a3b8', { svgType: 'elytra' });
+  addItem('wolf_armor', 'Zbroja dla wilka (1.20.5+)', 'armor', 'all', '#b45309', { svgType: 'chestplate' });
+  addItem('diamond_horse_armor', 'Diamentowa zbroja końska', 'armor', 'all', '#38bdf8', { svgType: 'chestplate' });
+  addItem('iron_horse_armor', 'Żelazna zbroja końska', 'armor', 'all', '#d4d4d8', { svgType: 'chestplate' });
+  addItem('golden_horse_armor', 'Złota zbroja końska', 'armor', 'all', '#facc15', { svgType: 'chestplate' });
+  addItem('leather_horse_armor', 'Skórzana zbroja końska', 'armor', 'all', '#a66a3c', { svgType: 'chestplate' });
 
   // --- C. BLOKI PODSTAWOWE, TEREN, KAMIENIE, RUDY, NETHER, END ---
   [
-    ['dirt', 'Ziemia (Dirt)', '#8b5a2b'],
-    ['grass_block', 'Blok trawy', '#22c55e'],
-    ['coarse_dirt', 'Twarda ziemia', '#714824'],
-    ['rooted_dirt', 'Zakorzeniona ziemia', '#7c502b'],
-    ['podzol', 'Bielica (Podzol)', '#6b4423'],
-    ['mycelium', 'Grzybnia', '#8b7e8e'],
-    ['dirt_path', 'Ścieżka', '#a68246'],
-    ['farmland', 'Ziemia uprawna', '#6b4322'],
-    ['mud', 'Błoto', '#3f3b44'],
-    ['packed_mud', 'Ubity muł', '#876b54'],
-    ['mud_bricks', 'Cegły z błota', '#876b54'],
-    ['clay', 'Glina', '#94a3b8'],
-    ['sand', 'Piasek', '#e7d59b'],
-    ['red_sand', 'Czerwony piasek', '#c96f32'],
-    ['sandstone', 'Piaskowiec', '#dcc78a'],
-    ['smooth_sandstone', 'Gładki piaskowiec', '#e0cc91'],
-    ['chiseled_sandstone', 'Rzeźbiony piaskowiec', '#d9c384'],
-    ['red_sandstone', 'Czerwony piaskowiec', '#b85d28'],
-    ['gravel', 'Żwir', '#9ca3af'],
-    ['stone', 'Kamień', '#9ca3af'],
-    ['smooth_stone', 'Gładki kamień', '#a8aeb8'],
-    ['cobblestone', 'Bruk (Cobblestone)', '#7f8691'],
-    ['mossy_cobblestone', 'Zamszony bruk', '#65a30d'],
-    ['stone_bricks', 'Kamienne cegły', '#94a3b8'],
-    ['mossy_stone_bricks', 'Zamszone kamienne cegły', '#65a30d'],
-    ['cracked_stone_bricks', 'Popękane kamienne cegły', '#848d9b'],
-    ['chiseled_stone_bricks', 'Rzeźbione kamienne cegły', '#94a3b8'],
-    ['stone_stairs', 'Kamienne schody', '#9ca3af'],
-    ['stone_slab', 'Kamienna płyta', '#9ca3af'],
-    ['cobblestone_stairs', 'Brukowe schody', '#7f8691'],
-    ['cobblestone_slab', 'Brukowa płyta', '#7f8691'],
-    ['cobblestone_wall', 'Brukowy murek', '#7f8691'],
-    ['stone_brick_stairs', 'Schody z kamiennych cegieł', '#94a3b8'],
-    ['stone_brick_slab', 'Płyta z kamiennych cegieł', '#94a3b8'],
-    ['stone_brick_wall', 'Murek z kamiennych cegieł', '#94a3b8'],
-    ['granite', 'Granit', '#b47864'],
-    ['polished_granite', 'Wypolerowany granit', '#bc816d'],
-    ['diorite', 'Dioryt', '#cbd5e1'],
-    ['polished_diorite', 'Wypolerowany dioryt', '#d6dfe9'],
-    ['andesite', 'Andezyt', '#8c929c'],
-    ['polished_andesite', 'Wypolerowany andezyt', '#999fa8'],
-    ['deepslate', 'Łupek (Deepslate)', '#475569'],
-    ['cobbled_deepslate', 'Brukowany łupek', '#334155'],
-    ['polished_deepslate', 'Wypolerowany łupek', '#475569'],
-    ['deepslate_bricks', 'Łupkowe cegły', '#3f4959'],
-    ['deepslate_tiles', 'Łupkowe kafelki', '#333c4a'],
-    ['tuff', 'Tuf', '#6b7280'],
-    ['polished_tuff', 'Wypolerowany tuf', '#757d8c'],
-    ['tuff_bricks', 'Tufowe cegły', '#6e7685'],
-    ['calcite', 'Kalcyt', '#e2e8f0'],
-    ['dripstone_block', 'Blok nacieku', '#8a7462'],
+    ['dirt', 'Ziemia (Dirt)', '#8b5a2b', 'block'],
+    ['grass_block', 'Blok trawy', '#22c55e', 'block'],
+    ['coarse_dirt', 'Twarda ziemia', '#714824', 'block'],
+    ['rooted_dirt', 'Zakorzeniona ziemia', '#7c502b', 'block'],
+    ['podzol', 'Bielica (Podzol)', '#6b4423', 'block'],
+    ['mycelium', 'Grzybnia', '#8b7e8e', 'block'],
+    ['dirt_path', 'Ścieżka', '#a68246', 'block'],
+    ['farmland', 'Ziemia uprawna', '#6b4322', 'block'],
+    ['mud', 'Błoto', '#55505e', 'block'],
+    ['packed_mud', 'Ubity muł', '#876b54', 'block'],
+    ['mud_bricks', 'Cegły z błota', '#876b54', 'block'],
+    ['clay', 'Glina', '#94a3b8', 'block'],
+    ['sand', 'Piasek', '#e7d59b', 'block'],
+    ['red_sand', 'Czerwony piasek', '#c96f32', 'block'],
+    ['sandstone', 'Piaskowiec', '#dcc78a', 'block'],
+    ['smooth_sandstone', 'Gładki piaskowiec', '#e0cc91', 'block'],
+    ['chiseled_sandstone', 'Rzeźbiony piaskowiec', '#d9c384', 'block'],
+    ['red_sandstone', 'Czerwony piaskowiec', '#b85d28', 'block'],
+    ['gravel', 'Żwir', '#9ca3af', 'block'],
+    ['stone', 'Kamień', '#9ca3af', 'block'],
+    ['smooth_stone', 'Gładki kamień', '#a8aeb8', 'block'],
+    ['cobblestone', 'Bruk (Cobblestone)', '#7f8691', 'block'],
+    ['mossy_cobblestone', 'Zamszony bruk', '#65a30d', 'block'],
+    ['stone_bricks', 'Kamienne cegły', '#94a3b8', 'block'],
+    ['mossy_stone_bricks', 'Zamszone kamienne cegły', '#65a30d', 'block'],
+    ['cracked_stone_bricks', 'Popękane kamienne cegły', '#848d9b', 'block'],
+    ['chiseled_stone_bricks', 'Rzeźbione kamienne cegły', '#94a3b8', 'block'],
+    ['stone_stairs', 'Kamienne schody', '#9ca3af', 'block'],
+    ['stone_slab', 'Kamienna płyta', '#9ca3af', 'block'],
+    ['cobblestone_stairs', 'Brukowe schody', '#7f8691', 'block'],
+    ['cobblestone_slab', 'Brukowa płyta', '#7f8691', 'block'],
+    ['cobblestone_wall', 'Brukowy murek', '#7f8691', 'block'],
+    ['stone_brick_stairs', 'Schody z kamiennych cegieł', '#94a3b8', 'block'],
+    ['stone_brick_slab', 'Płyta z kamiennych cegieł', '#94a3b8', 'block'],
+    ['stone_brick_wall', 'Murek z kamiennych cegieł', '#94a3b8', 'block'],
+    ['granite', 'Granit', '#b47864', 'block'],
+    ['polished_granite', 'Wypolerowany granit', '#bc816d', 'block'],
+    ['diorite', 'Dioryt', '#cbd5e1', 'block'],
+    ['polished_diorite', 'Wypolerowany dioryt', '#d6dfe9', 'block'],
+    ['andesite', 'Andezyt', '#8c929c', 'block'],
+    ['polished_andesite', 'Wypolerowany andezyt', '#999fa8', 'block'],
+    ['deepslate', 'Łupek (Deepslate)', '#475569', 'block'],
+    ['cobbled_deepslate', 'Brukowany łupek', '#334155', 'block'],
+    ['polished_deepslate', 'Wypolerowany łupek', '#475569', 'block'],
+    ['deepslate_bricks', 'Łupkowe cegły', '#3f4959', 'block'],
+    ['deepslate_tiles', 'Łupkowe kafelki', '#333c4a', 'block'],
+    ['tuff', 'Tuf', '#6b7280', 'block'],
+    ['polished_tuff', 'Wypolerowany tuf', '#757d8c', 'block'],
+    ['tuff_bricks', 'Tufowe cegły', '#6e7685', 'block'],
+    ['calcite', 'Kalcyt', '#e2e8f0', 'block'],
+    ['dripstone_block', 'Blok nacieku', '#8a7462', 'block'],
     ['pointed_dripstone', 'Spiczasty naciek', '#8a7462'],
-    ['bricks', 'Cegły', '#b4533c'],
-    ['brick_stairs', 'Ceglane schody', '#b4533c'],
-    ['brick_slab', 'Ceglana płyta', '#b4533c'],
-    ['glass', 'Szkło', '#bae6fd'],
+    ['bricks', 'Cegły', '#b4533c', 'block'],
+    ['brick_stairs', 'Ceglane schody', '#b4533c', 'block'],
+    ['brick_slab', 'Ceglana płyta', '#b4533c', 'block'],
+    ['glass', 'Szkło', '#bae6fd', 'block'],
     ['glass_pane', 'Szyba', '#bae6fd'],
-    ['tinted_glass', 'Przyciemnione szkło', '#4c1d95'],
-    ['ice', 'Lód', '#7dd3fc'],
-    ['packed_ice', 'Zbity lód', '#60a5fa'],
-    ['blue_ice', 'Niebieski lód', '#3b82f6'],
-    ['snow_block', 'Blok śniegu', '#f8fafc'],
+    ['tinted_glass', 'Przyciemnione szkło', '#6d28d9', 'block'],
+    ['ice', 'Lód', '#7dd3fc', 'block'],
+    ['packed_ice', 'Zbity lód', '#60a5fa', 'block'],
+    ['blue_ice', 'Niebieski lód', '#3b82f6', 'block'],
+    ['snow_block', 'Blok śniegu', '#f8fafc', 'block'],
     ['snow', 'Śnieg (warstwa)', '#f8fafc'],
-    ['obsidian', 'Obsydian', '#312e81'],
-    ['crying_obsidian', 'Płaczący obsydian', '#7e22ce'],
-    ['bedrock', 'Skała macierzysta (Bedrock)', '#475569'],
-    ['netherrack', 'Netherrack', '#7f1d1d'],
-    ['soul_sand', 'Piasek dusz', '#574133'],
-    ['soul_soil', 'Gleba dusz', '#4c382c'],
-    ['basalt', 'Bazalt', '#52525b'],
-    ['polished_basalt', 'Wypolerowany bazalt', '#63636e'],
-    ['smooth_basalt', 'Gładki bazalt', '#484852'],
-    ['blackstone', 'Czernit (Blackstone)', '#27272a'],
-    ['polished_blackstone', 'Wypolerowany czernit', '#323238'],
-    ['polished_blackstone_bricks', 'Cegły z czernitu', '#2d2d33'],
-    ['nether_bricks', 'Netherowe cegły', '#451a24'],
-    ['red_nether_bricks', 'Czerwone netherowe cegły', '#691922'],
-    ['quartz_block', 'Blok kwarcu', '#f1ede6'],
-    ['smooth_quartz', 'Gładki kwarc', '#f5f2ec'],
-    ['quartz_pillar', 'Kwarcowy filar', '#ece8df'],
-    ['quartz_bricks', 'Kwarcowe cegły', '#ebe6dd'],
-    ['glowstone', 'Jasnogłaz (Glowstone)', '#f59e0b'],
-    ['magma_block', 'Blok magmy', '#ea580c'],
-    ['shroomlight', 'Grzybolampa', '#f59e0b'],
-    ['end_stone', 'Kamień Endu', '#e2de9b'],
-    ['end_stone_bricks', 'Cegły z kamienia Endu', '#ddd88e'],
-    ['purpur_block', 'Blok purpuru', '#a855f7'],
-    ['purpur_pillar', 'Filar purpuru', '#9d4edd'],
-    ['prismarine', 'Pryzmaryn', '#2dd4bf'],
-    ['prismarine_bricks', 'Pryzmarynowe cegły', '#14b8a6'],
-    ['dark_prismarine', 'Ciemny pryzmaryn', '#115e59'],
-    ['sea_lantern', 'Latarnia morska', '#7dd3fc'],
-    ['amethyst_block', 'Blok ametystu', '#9333ea'],
-    ['sponge', 'Gąbka', '#eab308'],
-    ['wet_sponge', 'Mokra gąbka', '#ca8a04'],
-    ['hay_block', 'Snop siana', '#ca8a04'],
-    ['bone_block', 'Blok kości', '#e7e5d6'],
-    ['bookshelf', 'Biblioteczka', '#92400e'],
-    ['chiseled_bookshelf', 'Rzeźbiona biblioteczka', '#92400e'],
+    ['obsidian', 'Obsydian', '#4338ca', 'block'],
+    ['crying_obsidian', 'Płaczący obsydian', '#7e22ce', 'block'],
+    ['bedrock', 'Skała macierzysta (Bedrock)', '#475569', 'block'],
+    ['netherrack', 'Netherrack', '#991b1b', 'block'],
+    ['soul_sand', 'Piasek dusz', '#6b4f3e', 'block'],
+    ['soul_soil', 'Gleba dusz', '#5c4435', 'block'],
+    ['basalt', 'Bazalt', '#52525b', 'block'],
+    ['polished_basalt', 'Wypolerowany bazalt', '#63636e', 'block'],
+    ['smooth_basalt', 'Gładki bazalt', '#484852', 'block'],
+    ['blackstone', 'Czernit (Blackstone)', '#3f3f46', 'block'],
+    ['polished_blackstone', 'Wypolerowany czernit', '#4b4b54', 'block'],
+    ['polished_blackstone_bricks', 'Cegły z czernitu', '#45454e', 'block'],
+    ['nether_bricks', 'Netherowe cegły', '#6b2737', 'block'],
+    ['red_nether_bricks', 'Czerwone netherowe cegły', '#88202c', 'block'],
+    ['quartz_block', 'Blok kwarcu', '#f1ede6', 'block'],
+    ['smooth_quartz', 'Gładki kwarc', '#f5f2ec', 'block'],
+    ['quartz_pillar', 'Kwarcowy filar', '#ece8df', 'block'],
+    ['quartz_bricks', 'Kwarcowe cegły', '#ebe6dd', 'block'],
+    ['glowstone', 'Jasnogłaz (Glowstone)', '#f59e0b', 'block'],
+    ['magma_block', 'Blok magmy', '#ea580c', 'block'],
+    ['shroomlight', 'Grzybolampa', '#f59e0b', 'block'],
+    ['end_stone', 'Kamień Endu', '#e2de9b', 'block'],
+    ['end_stone_bricks', 'Cegły z kamienia Endu', '#ddd88e', 'block'],
+    ['purpur_block', 'Blok purpuru', '#a855f7', 'block'],
+    ['purpur_pillar', 'Filar purpuru', '#9d4edd', 'block'],
+    ['prismarine', 'Pryzmaryn', '#2dd4bf', 'block'],
+    ['prismarine_bricks', 'Pryzmarynowe cegły', '#14b8a6', 'block'],
+    ['dark_prismarine', 'Ciemny pryzmaryn', '#115e59', 'block'],
+    ['sea_lantern', 'Latarnia morska', '#7dd3fc', 'block'],
+    ['amethyst_block', 'Blok ametystu', '#9333ea', 'block'],
+    ['sponge', 'Gąbka', '#eab308', 'block'],
+    ['wet_sponge', 'Mokra gąbka', '#ca8a04', 'block'],
+    ['hay_block', 'Snop siana', '#ca8a04', 'block'],
+    ['bone_block', 'Blok kości', '#e7e5d6', 'block'],
+    ['bookshelf', 'Biblioteczka', '#a16207', 'book'],
+    ['chiseled_bookshelf', 'Rzeźbiona biblioteczka', '#a16207', 'book'],
     ['cobweb', 'Pajęczyna', '#e2e8f0'],
     ['iron_bars', 'Żelazne kraty', '#94a3b8'],
     ['chain', 'Łańcuch', '#64748b'],
     ['ladder', 'Drabina', '#a16207'],
     ['scaffolding', 'Rusztowanie', '#d4a359'],
-    ['terracotta', 'Terakota (zwykła)', '#9a5b42'],
-    ['coal_ore', 'Ruda węgla', '#3f3f46'],
-    ['deepslate_coal_ore', 'Łupkowa ruda węgla', '#27272a'],
-    ['iron_ore', 'Ruda żelaza', '#d6b49c'],
-    ['deepslate_iron_ore', 'Łupkowa ruda żelaza', '#a88c79'],
-    ['copper_ore', 'Ruda miedzi', '#d97757'],
-    ['deepslate_copper_ore', 'Łupkowa ruda miedzi', '#b86246'],
-    ['gold_ore', 'Ruda złota', '#facc15'],
-    ['deepslate_gold_ore', 'Łupkowa ruda złota', '#ca8a04'],
-    ['redstone_ore', 'Ruda redstone', '#ef4444'],
-    ['deepslate_redstone_ore', 'Łupkowa ruda redstone', '#dc2626'],
-    ['emerald_ore', 'Ruda szmaragdu', '#10b981'],
-    ['deepslate_emerald_ore', 'Łupkowa ruda szmaragdu', '#059669'],
-    ['lapis_ore', 'Ruda lazurytu', '#2563eb'],
-    ['deepslate_lapis_ore', 'Łupkowa ruda lazurytu', '#1d4ed8'],
-    ['diamond_ore', 'Ruda diamentu', '#38bdf8'],
-    ['deepslate_diamond_ore', 'Łupkowa ruda diamentu', '#0284c7'],
-    ['nether_gold_ore', 'Netherowa ruda złota', '#eab308'],
-    ['nether_quartz_ore', 'Ruda kwarcu Netheru', '#e2e8f0'],
-    ['ancient_debris', 'Starożytne zgliszcza', '#6b4c43'],
-    ['coal_block', 'Blok węgla', '#18181b'],
-    ['iron_block', 'Blok żelaza', '#e4e4e7'],
-    ['raw_iron_block', 'Blok surowego żelaza', '#c4a484'],
-    ['copper_block', 'Blok miedzi', '#d97757'],
-    ['cut_copper', 'Rzeźbiona miedź', '#d97757'],
-    ['oxidized_copper', 'Utleniona miedź', '#2dd4bf'],
-    ['gold_block', 'Blok złota', '#facc15'],
-    ['raw_gold_block', 'Blok surowego złota', '#eab308'],
-    ['emerald_block', 'Blok szmaragdu', '#10b981'],
-    ['lapis_block', 'Blok lazurytu', '#1d4ed8'],
-    ['diamond_block', 'Blok diamentu', '#38bdf8'],
-    ['netherite_block', 'Blok netherytu', '#4c444c'],
-    ['sculk', 'Sculk', '#0f3d44'],
-    ['resin_bricks', 'Żywiczne cegły (1.21.4+)', '#d96b27']
-  ].forEach((x) => addItem(x[0], x[1], 'blocks', 'all', x[2]));
+    ['terracotta', 'Terakota (zwykła)', '#9a5b42', 'block'],
+    ['coal_ore', 'Ruda węgla', '#52525b', 'block'],
+    ['deepslate_coal_ore', 'Łupkowa ruda węgla', '#3f3f46', 'block'],
+    ['iron_ore', 'Ruda żelaza', '#d6b49c', 'block'],
+    ['deepslate_iron_ore', 'Łupkowa ruda żelaza', '#a88c79', 'block'],
+    ['copper_ore', 'Ruda miedzi', '#d97757', 'block'],
+    ['deepslate_copper_ore', 'Łupkowa ruda miedzi', '#b86246', 'block'],
+    ['gold_ore', 'Ruda złota', '#facc15', 'block'],
+    ['deepslate_gold_ore', 'Łupkowa ruda złota', '#ca8a04', 'block'],
+    ['redstone_ore', 'Ruda redstone', '#ef4444', 'block'],
+    ['deepslate_redstone_ore', 'Łupkowa ruda redstone', '#dc2626', 'block'],
+    ['emerald_ore', 'Ruda szmaragdu', '#10b981', 'block'],
+    ['deepslate_emerald_ore', 'Łupkowa ruda szmaragdu', '#059669', 'block'],
+    ['lapis_ore', 'Ruda lazurytu', '#2563eb', 'block'],
+    ['deepslate_lapis_ore', 'Łupkowa ruda lazurytu', '#1d4ed8', 'block'],
+    ['diamond_ore', 'Ruda diamentu', '#38bdf8', 'block'],
+    ['deepslate_diamond_ore', 'Łupkowa ruda diamentu', '#0284c7', 'block'],
+    ['nether_gold_ore', 'Netherowa ruda złota', '#eab308', 'block'],
+    ['nether_quartz_ore', 'Ruda kwarcu Netheru', '#e2e8f0', 'block'],
+    ['ancient_debris', 'Starożytne zgliszcza', '#855c50', 'block'],
+    ['coal_block', 'Blok węgla', '#3f3f46', 'block'],
+    ['iron_block', 'Blok żelaza', '#e4e4e7', 'block'],
+    ['raw_iron_block', 'Blok surowego żelaza', '#c4a484', 'block'],
+    ['copper_block', 'Blok miedzi', '#d97757', 'block'],
+    ['cut_copper', 'Rzeźbiona miedź', '#d97757', 'block'],
+    ['oxidized_copper', 'Utleniona miedź', '#2dd4bf', 'block'],
+    ['gold_block', 'Blok złota', '#facc15', 'block'],
+    ['raw_gold_block', 'Blok surowego złota', '#eab308', 'block'],
+    ['emerald_block', 'Blok szmaragdu', '#10b981', 'block'],
+    ['lapis_block', 'Blok lazurytu', '#2563eb', 'block'],
+    ['diamond_block', 'Blok diamentu', '#38bdf8', 'block'],
+    ['netherite_block', 'Blok netherytu', '#685d68', 'block'],
+    ['sculk', 'Sculk', '#0f766e', 'block'],
+    ['resin_bricks', 'Żywiczne cegły (1.21.4+)', '#d96b27', 'block']
+  ].forEach((x) => addItem(x[0], x[1], 'blocks', 'all', x[2], x[3] ? { svgType: x[3] } : null));
 
-  // --- D. DREWNO I ROŚLINY (wszystkie 12 gatunków + elementy budowlane) ---
+  // --- D. DREWNO I ROŚLINY (12 gatunków) ---
   const WOOD_FAMILIES = [
     { id: 'oak',      pl: 'Dębowy',     plF: 'Dębowa',      plP: 'Dębowe',      tint: '#b58d52', log: 'log',  wood: 'wood',   sapling: 'oak_sapling',     leaves: 'oak_leaves' },
     { id: 'spruce',   pl: 'Świerkowy',  plF: 'Świerkowa',   plP: 'Świerkowe',   tint: '#785532', log: 'log',  wood: 'wood',   sapling: 'spruce_sapling',  leaves: 'spruce_leaves' },
     { id: 'birch',    pl: 'Brzozowy',   plF: 'Brzozowa',    plP: 'Brzozowe',    tint: '#d5c48c', log: 'log',  wood: 'wood',   sapling: 'birch_sapling',   leaves: 'birch_leaves' },
     { id: 'jungle',   pl: 'Dżunglowy',  plF: 'Dżunglowa',   plP: 'Dżunglowe',   tint: '#a87654', log: 'log',  wood: 'wood',   sapling: 'jungle_sapling',  leaves: 'jungle_leaves' },
     { id: 'acacia',   pl: 'Akacjowy',   plF: 'Akacjowa',    plP: 'Akacjowe',    tint: '#b46237', log: 'log',  wood: 'wood',   sapling: 'acacia_sapling',  leaves: 'acacia_leaves' },
-    { id: 'dark_oak', pl: 'Ciemnodębowy', plF: 'Ciemnodębowa', plP: 'Ciemnodębowe', tint: '#4a311a', log: 'log', wood: 'wood', sapling: 'dark_oak_sapling', leaves: 'dark_oak_leaves' },
+    { id: 'dark_oak', pl: 'Ciemnodębowy', plF: 'Ciemnodębowa', plP: 'Ciemnodębowe', tint: '#5c3e22', log: 'log', wood: 'wood', sapling: 'dark_oak_sapling', leaves: 'dark_oak_leaves' },
     { id: 'mangrove', pl: 'Namorzynowy', plF: 'Namorzynowa', plP: 'Namorzynowe', tint: '#7e3533', log: 'log', wood: 'wood',   sapling: 'mangrove_propagule', leaves: 'mangrove_leaves' },
     { id: 'cherry',   pl: 'Wiśniowy',   plF: 'Wiśniowa',    plP: 'Wiśniowe',    tint: '#e5b5be', log: 'log',  wood: 'wood',   sapling: 'cherry_sapling',  leaves: 'cherry_leaves' },
     { id: 'pale_oak', pl: 'Bladodębowy', plF: 'Bladodębowa', plP: 'Bladodębowe', tint: '#d6d3cd', log: 'log', wood: 'wood',   sapling: 'pale_oak_sapling', leaves: 'pale_oak_leaves' },
     { id: 'bamboo',   pl: 'Bambusowy',  plF: 'Bambusowa',   plP: 'Bambusowe',   tint: '#c9b150', log: 'block', wood: null,    sapling: 'bamboo',          leaves: null },
-    { id: 'crimson',  pl: 'Karmazynowy', plF: 'Karmazynowa', plP: 'Karmazynowe', tint: '#6f324a', log: 'stem', wood: 'hyphae', sapling: 'crimson_fungus',  leaves: 'nether_wart_block' },
-    { id: 'warped',   pl: 'Spaczony',   plF: 'Spaczona',    plP: 'Spaczone',    tint: '#2b6f6a', log: 'stem', wood: 'hyphae', sapling: 'warped_fungus',   leaves: 'warped_wart_block' }
+    { id: 'crimson',  pl: 'Karmazynowy', plF: 'Karmazynowa', plP: 'Karmazynowe', tint: '#8c3d5c', log: 'stem', wood: 'hyphae', sapling: 'crimson_fungus',  leaves: 'nether_wart_block' },
+    { id: 'warped',   pl: 'Spaczony',   plF: 'Spaczona',    plP: 'Spaczone',    tint: '#2b7d77', log: 'stem', wood: 'hyphae', sapling: 'warped_fungus',   leaves: 'warped_wart_block' }
   ];
 
   WOOD_FAMILIES.forEach((w) => {
     const logLabel = w.log === 'stem' ? 'trzon' : (w.log === 'block' ? 'blok bambusa' : 'pień');
-    addItem(`${w.id}_${w.log}`, `${w.pl} ${logLabel}`, 'wood', 'all', w.tint);
-    if (w.wood) addItem(`${w.id}_${w.wood}`, `${w.plP} drewno`, 'wood', 'all', w.tint);
-    addItem(`${w.id}_planks`, `${w.plP} deski`, 'wood', 'all', w.tint);
+    addItem(`${w.id}_${w.log}`, `${w.pl} ${logLabel}`, 'wood', 'all', w.tint, { svgType: 'block' });
+    if (w.wood) addItem(`${w.id}_${w.wood}`, `${w.plP} drewno`, 'wood', 'all', w.tint, { svgType: 'block' });
+    addItem(`${w.id}_planks`, `${w.plP} deski`, 'wood', 'all', w.tint, { svgType: 'block' });
     addItem(`${w.id}_stairs`, `${w.plP} schody`, 'wood', 'all', w.tint);
     addItem(`${w.id}_slab`, `${w.plF} płyta`, 'wood', 'all', w.tint);
     addItem(`${w.id}_fence`, `${w.pl} płot`, 'wood', 'all', w.tint);
@@ -438,35 +438,35 @@
     addItem(`${w.id}_trapdoor`, `${w.plF} klapa`, 'wood', 'all', w.tint);
     addItem(`${w.id}_sign`, `${w.plF} tabliczka`, 'wood', 'all', w.tint);
     addItem(`${w.id}_hanging_sign`, `${w.plF} wisząca tabliczka`, 'wood', 'all', w.tint);
-    if (w.leaves) addItem(w.leaves, `${w.plP} liście / blok`, 'wood', 'all', '#22c55e');
+    if (w.leaves) addItem(w.leaves, `${w.plP} liście / blok`, 'wood', 'all', '#22c55e', { svgType: 'block' });
     if (w.sapling) addItem(w.sapling, `${w.plF} sadzonka / grzyb`, 'wood', 'all', '#4ade80');
   });
 
   [
-    ['moss_block', 'Blok mchu', '#4d7c0f'],
+    ['moss_block', 'Blok mchu', '#4d7c0f', 'block'],
     ['moss_carpet', 'Dywan z mchu', '#65a30d'],
-    ['cactus', 'Kaktus', '#15803d'],
+    ['cactus', 'Kaktus', '#15803d', 'block'],
     ['sugar_cane', 'Trzcina cukrowa', '#84cc16'],
     ['vine', 'Pnącza', '#16a34a'],
     ['lily_pad', 'Lilia wodna', '#15803d'],
-    ['pumpkin', 'Dynia', '#ea580c'],
-    ['carved_pumpkin', 'Wykrojona dynia', '#ea580c'],
-    ['jack_o_lantern', 'Jack o\'Lantern', '#f97316'],
-    ['melon', 'Arbuz (blok)', '#65a30d'],
+    ['pumpkin', 'Dynia', '#ea580c', 'block'],
+    ['carved_pumpkin', 'Wykrojona dynia', '#ea580c', 'block'],
+    ['jack_o_lantern', 'Jack o\'Lantern', '#f97316', 'block'],
+    ['melon', 'Arbuz (blok)', '#65a30d', 'block'],
     ['poppy', 'Mak', '#ef4444'],
     ['dandelion', 'Mlecz', '#facc15'],
     ['blue_orchid', 'Niebieska orchidea', '#38bdf8'],
     ['sunflower', 'Słonecznik', '#facc15'],
-    ['wither_rose', 'Róża Withera', '#27272a']
-  ].forEach((x) => addItem(x[0], x[1], 'wood', 'all', x[2]));
+    ['wither_rose', 'Róża Withera', '#52525b']
+  ].forEach((x) => addItem(x[0], x[1], 'wood', 'all', x[2], x[3] ? { svgType: x[3] } : null));
 
-  // --- E. BLOKI KOLOROWE (16 kolorów × 13 typów = 208 pozycji) ---
+  // --- E. BLOKI KOLOROWE (16 kolorów × 13 typów) ---
   const DYE_COLORS = [
     ['white',      'Biały',           'Biała',           'Białe',           '#f8fafc'],
     ['light_gray', 'Jasnoszary',      'Jasnoszara',      'Jasnoszare',      '#cbd5e1'],
     ['gray',       'Szary',           'Szara',           'Szare',           '#64748b'],
-    ['black',      'Czarny',          'Czarna',          'Czarne',          '#1e293b'],
-    ['brown',      'Brązowy',         'Brązowa',         'Brązowe',         '#854d0e'],
+    ['black',      'Czarny',          'Czarna',          'Czarne',          '#334155'],
+    ['brown',      'Brązowy',         'Brązowa',         'Brązowe',         '#9a6330'],
     ['red',        'Czerwony',        'Czerwona',        'Czerwone',        '#dc2626'],
     ['orange',     'Pomarańczowy',    'Pomarańczowa',    'Pomarańczowe',    '#f97316'],
     ['yellow',     'Żółty',           'Żółta',           'Żółte',           '#facc15'],
@@ -481,71 +481,71 @@
   ];
 
   DYE_COLORS.forEach(([c, m, f, n, hex]) => {
-    addItem(`${c}_wool`, `${f} wełna`, 'colored', 'all', hex);
-    addItem(`${c}_concrete`, `${m} beton`, 'colored', 'all', hex);
-    addItem(`${c}_concrete_powder`, `${m} cement`, 'colored', 'all', hex);
-    addItem(`${c}_terracotta`, `${f} terakota`, 'colored', 'all', hex);
-    addItem(`${c}_glazed_terracotta`, `${f} glazurowana terakota`, 'colored', 'all', hex);
-    addItem(`${c}_stained_glass`, `${n} barwione szkło`, 'colored', 'all', hex);
+    addItem(`${c}_wool`, `${f} wełna`, 'colored', 'all', hex, { svgType: 'block' });
+    addItem(`${c}_concrete`, `${m} beton`, 'colored', 'all', hex, { svgType: 'block' });
+    addItem(`${c}_concrete_powder`, `${m} cement`, 'colored', 'all', hex, { svgType: 'block' });
+    addItem(`${c}_terracotta`, `${f} terakota`, 'colored', 'all', hex, { svgType: 'block' });
+    addItem(`${c}_glazed_terracotta`, `${f} glazurowana terakota`, 'colored', 'all', hex, { svgType: 'block' });
+    addItem(`${c}_stained_glass`, `${n} barwione szkło`, 'colored', 'all', hex, { svgType: 'block' });
     addItem(`${c}_stained_glass_pane`, `${f} barwiona szyba`, 'colored', 'all', hex);
     addItem(`${c}_carpet`, `${m} dywan`, 'colored', 'all', hex);
     addItem(`${c}_bed`, `${n} łóżko`, 'colored', 'all', hex);
     addItem(`${c}_banner`, `${m} sztandar`, 'colored', 'all', hex);
-    addItem(`${c}_shulker_box`, `${f} shulkerowa skrzynia`, 'colored', 'all', hex);
+    addItem(`${c}_shulker_box`, `${f} shulkerowa skrzynia`, 'colored', 'all', hex, { svgType: 'chest' });
     addItem(`${c}_candle`, `${f} świeca`, 'colored', 'all', hex);
     addItem(`${c}_dye`, `${m} barwnik`, 'colored', 'all', hex);
   });
 
   // --- F. REDSTONE I STACJE ROBOCZE ---
   [
-    ['tnt', 'TNT', '#dc2626'],
-    ['redstone', 'Proszek redstone', '#ef4444'],
-    ['redstone_block', 'Blok redstone', '#dc2626'],
-    ['redstone_torch', 'Pochodnia redstone', '#ef4444'],
-    ['redstone_lamp', 'Lampa redstone', '#d97706'],
-    ['repeater', 'Przekaźnik (Repeater)', '#ef4444'],
-    ['comparator', 'Komparator', '#ef4444'],
-    ['piston', 'Tłok (Piston)', '#94a3b8'],
-    ['sticky_piston', 'Lepki tłok', '#22c55e'],
-    ['observer', 'Detektor (Observer)', '#64748b'],
-    ['hopper', 'Lej (Hopper)', '#52525b'],
-    ['dispenser', 'Dozownik (Dispenser)', '#71717a'],
-    ['dropper', 'Podajnik (Dropper)', '#71717a'],
-    ['crafter', 'Wytwarzacz (Crafter 1.21+)', '#94a3b8'],
-    ['copper_bulb', 'Miedziana żarówka (1.21+)', '#d97757'],
-    ['lever', 'Dźwignia', '#a16207'],
-    ['stone_button', 'Kamienny przycisk', '#94a3b8'],
-    ['oak_button', 'Dębowy przycisk', '#b58d52'],
+    ['tnt', 'TNT', '#dc2626', 'block'],
+    ['redstone', 'Proszek redstone', '#ef4444', 'redstone'],
+    ['redstone_block', 'Blok redstone', '#dc2626', 'block'],
+    ['redstone_torch', 'Pochodnia redstone', '#ef4444', 'redstone'],
+    ['redstone_lamp', 'Lampa redstone', '#d97706', 'block'],
+    ['repeater', 'Przekaźnik (Repeater)', '#ef4444', 'redstone'],
+    ['comparator', 'Komparator', '#ef4444', 'redstone'],
+    ['piston', 'Tłok (Piston)', '#94a3b8', 'redstone'],
+    ['sticky_piston', 'Lepki tłok', '#22c55e', 'redstone'],
+    ['observer', 'Detektor (Observer)', '#64748b', 'redstone'],
+    ['hopper', 'Lej (Hopper)', '#71717a', 'redstone'],
+    ['dispenser', 'Dozownik (Dispenser)', '#71717a', 'block'],
+    ['dropper', 'Podajnik (Dropper)', '#71717a', 'block'],
+    ['crafter', 'Wytwarzacz (Crafter 1.21+)', '#94a3b8', 'block'],
+    ['copper_bulb', 'Miedziana żarówka (1.21+)', '#d97757', 'block'],
+    ['lever', 'Dźwignia', '#a16207', 'redstone'],
+    ['stone_button', 'Kamienny przycisk', '#94a3b8', 'redstone'],
+    ['oak_button', 'Dębowy przycisk', '#b58d52', 'redstone'],
     ['stone_pressure_plate', 'Kamienna płyta naciskowa', '#94a3b8'],
     ['oak_pressure_plate', 'Dębowa płyta naciskowa', '#b58d52'],
     ['heavy_weighted_pressure_plate', 'Żelazna płyta naciskowa', '#d4d4d8'],
     ['light_weighted_pressure_plate', 'Złota płyta naciskowa', '#facc15'],
-    ['daylight_detector', 'Detektor światła dziennego', '#ca8a04'],
-    ['tripwire_hook', 'Zaczep na linkę (Klucz)', '#94a3b8'],
-    ['target', 'Tarcza strzelnicza', '#ef4444'],
-    ['sculk_sensor', 'Czujnik sculku', '#0d9488'],
-    ['calibrated_sculk_sensor', 'Skalibrowany czujnik sculku', '#9333ea'],
-    ['slime_block', 'Blok szlamu', '#4ade80'],
-    ['honey_block', 'Blok miodu', '#f59e0b'],
+    ['daylight_detector', 'Detektor światła dziennego', '#ca8a04', 'redstone'],
+    ['tripwire_hook', 'Zaczep na linkę (Klucz)', '#94a3b8', 'key'],
+    ['target', 'Tarcza strzelnicza', '#ef4444', 'block'],
+    ['sculk_sensor', 'Czujnik sculku', '#0d9488', 'redstone'],
+    ['calibrated_sculk_sensor', 'Skalibrowany czujnik sculku', '#9333ea', 'redstone'],
+    ['slime_block', 'Blok szlamu', '#4ade80', 'block'],
+    ['honey_block', 'Blok miodu', '#f59e0b', 'block'],
     ['rail', 'Tory', '#94a3b8'],
     ['powered_rail', 'Zasilane tory', '#facc15'],
     ['detector_rail', 'Tory z czujnikiem', '#ef4444'],
     ['activator_rail', 'Tory aktywacyjne', '#dc2626'],
     ['iron_door', 'Żelazne drzwi', '#d4d4d8'],
     ['iron_trapdoor', 'Żelazna klapa', '#d4d4d8'],
-    ['crafting_table', 'Stół rzemieślniczy', '#b45309'],
-    ['furnace', 'Piec', '#64748b'],
-    ['blast_furnace', 'Piec hutniczy', '#475569'],
-    ['smoker', 'Wędzarka', '#78716c'],
-    ['chest', 'Skrzynia', '#b45309'],
-    ['trapped_chest', 'Skrzynia-pułapka', '#b45309'],
-    ['barrel', 'Beczka', '#854d0e'],
-    ['ender_chest', 'Skrzynia Endu', '#0f766e'],
-    ['shulker_box', 'Shulkerowa skrzynia', '#a855f7'],
-    ['anvil', 'Kowadło', '#64748b'],
-    ['enchanting_table', 'Stół do zaklinania', '#7c3aed'],
-    ['brewing_stand', 'Statyw alchemiczny', '#f59e0b'],
-    ['smithing_table', 'Stół kowalski', '#475569'],
+    ['crafting_table', 'Stół rzemieślniczy', '#b45309', 'block'],
+    ['furnace', 'Piec', '#64748b', 'block'],
+    ['blast_furnace', 'Piec hutniczy', '#475569', 'block'],
+    ['smoker', 'Wędzarka', '#78716c', 'block'],
+    ['chest', 'Skrzynia', '#b45309', 'chest'],
+    ['trapped_chest', 'Skrzynia-pułapka', '#b45309', 'chest'],
+    ['barrel', 'Beczka', '#854d0e', 'chest'],
+    ['ender_chest', 'Skrzynia Endu', '#0f766e', 'chest'],
+    ['shulker_box', 'Shulkerowa skrzynia', '#a855f7', 'chest'],
+    ['anvil', 'Kowadło', '#64748b', 'block'],
+    ['enchanting_table', 'Stół do zaklinania', '#7c3aed', 'book'],
+    ['brewing_stand', 'Statyw alchemiczny', '#f59e0b', 'potion'],
+    ['smithing_table', 'Stół kowalski', '#475569', 'block'],
     ['grindstone', 'Kamień szlifierski', '#94a3b8'],
     ['stonecutter', 'Przecinarka', '#94a3b8'],
     ['cartography_table', 'Stół kartograficzny', '#b45309'],
@@ -553,70 +553,70 @@
     ['loom', 'Krosno', '#b58d52'],
     ['composter', 'Kompostownik', '#854d0e'],
     ['cauldron', 'Kocioł', '#52525b'],
-    ['lectern', 'Pulpit (Lectern)', '#b45309'],
-    ['jukebox', 'Szafa grająca', '#92400e'],
-    ['note_block', 'Blok dźwiękowy', '#a16207'],
+    ['lectern', 'Pulpit (Lectern)', '#b45309', 'book'],
+    ['jukebox', 'Szafa grająca', '#92400e', 'block'],
+    ['note_block', 'Blok dźwiękowy', '#a16207', 'block'],
     ['bell', 'Dzwon', '#facc15'],
-    ['beacon', 'Magiczna latarnia (Beacon)', '#38bdf8'],
-    ['conduit', 'Przewodnia (Conduit)', '#2dd4bf'],
-    ['respawn_anchor', 'Kotwica odrodzenia', '#7c3aed'],
-    ['lodestone', 'Magnetyt (Lodestone)', '#64748b'],
-    ['torch', 'Pochodnia', '#f59e0b'],
-    ['soul_torch', 'Pochodnia dusz', '#38bdf8'],
-    ['lantern', 'Latarenka', '#f59e0b'],
-    ['soul_lantern', 'Latarenka dusz', '#38bdf8'],
-    ['campfire', 'Ognisko', '#f97316'],
-    ['soul_campfire', 'Ognisko dusz', '#38bdf8'],
+    ['beacon', 'Magiczna latarnia (Beacon)', '#38bdf8', 'star'],
+    ['conduit', 'Przewodnia (Conduit)', '#2dd4bf', 'star'],
+    ['respawn_anchor', 'Kotwica odrodzenia', '#7c3aed', 'block'],
+    ['lodestone', 'Magnetyt (Lodestone)', '#64748b', 'block'],
+    ['torch', 'Pochodnia', '#f59e0b', 'fire'],
+    ['soul_torch', 'Pochodnia dusz', '#38bdf8', 'fire'],
+    ['lantern', 'Latarenka', '#f59e0b', 'fire'],
+    ['soul_lantern', 'Latarenka dusz', '#38bdf8', 'fire'],
+    ['campfire', 'Ognisko', '#f97316', 'fire'],
+    ['soul_campfire', 'Ognisko dusz', '#38bdf8', 'fire'],
     ['end_rod', 'Słupek Endu', '#f8fafc'],
     ['lightning_rod', 'Piorunochron', '#d97757']
-  ].forEach((x) => addItem(x[0], x[1], 'redstone', 'all', x[2]));
+  ].forEach((x) => addItem(x[0], x[1], 'redstone', 'all', x[2], x[3] ? { svgType: x[3] } : null));
 
   // --- G. SUROWCE, PRZEDMIOTY UŻYTKOWE I RZADKIE ---
   [
-    ['player_head', 'Głowa gracza (player_head)', '#f59e0b', { isHead: true }],
-    ['totem_of_undying', 'Totem nieśmiertelności', '#fbbf24'],
-    ['nether_star', 'Gwiazda Netheru', '#f8fafc'],
-    ['dragon_egg', 'Jajo smoka', '#581c87'],
-    ['dragon_head', 'Głowa smoka', '#3b0764'],
-    ['wither_skeleton_skull', 'Czaszka witherowego szkieleta', '#27272a'],
-    ['end_crystal', 'Kryształ Endu', '#d946ef'],
-    ['ender_pearl', 'Perła Endu', '#0d9488'],
-    ['ender_eye', 'Oko Endu', '#10b981'],
-    ['firework_rocket', 'Fajerwerka', '#f43f5e'],
-    ['fire_charge', 'Kula ognia', '#f97316'],
-    ['wind_charge', 'Ładunek wiatru (1.21+)', '#bae6fd'],
-    ['paper', 'Papier (kupon / bilet)', '#f1f5f9'],
-    ['book', 'Książka', '#b45309'],
-    ['writable_book', 'Książka z piórem', '#b45309'],
-    ['written_book', 'Zapisana książka', '#7c3aed'],
-    ['enchanted_book', 'Zaklęta książka', '#c084fc'],
-    ['map', 'Pusta mapa', '#e7d59b'],
-    ['stick', 'Patyk', '#a16207'],
-    ['blaze_rod', 'Płomienna różdżka', '#f97316'],
+    ['player_head', 'Głowa gracza (player_head)', '#f59e0b', { isHead: true, svgType: 'head' }],
+    ['totem_of_undying', 'Totem nieśmiertelności', '#fbbf24', { svgType: 'star' }],
+    ['nether_star', 'Gwiazda Netheru', '#f8fafc', { svgType: 'star' }],
+    ['dragon_egg', 'Jajo smoka', '#7c3aed', { svgType: 'egg' }],
+    ['dragon_head', 'Głowa smoka', '#6d28d9', { svgType: 'head' }],
+    ['wither_skeleton_skull', 'Czaszka witherowego szkieleta', '#52525b', { svgType: 'head' }],
+    ['end_crystal', 'Kryształ Endu', '#d946ef', { svgType: 'gem' }],
+    ['ender_pearl', 'Perła Endu', '#0d9488', { svgType: 'gem' }],
+    ['ender_eye', 'Oko Endu', '#10b981', { svgType: 'gem' }],
+    ['firework_rocket', 'Fajerwerka', '#f43f5e', { svgType: 'fire' }],
+    ['fire_charge', 'Kula ognia', '#f97316', { svgType: 'fire' }],
+    ['wind_charge', 'Ładunek wiatru (1.21+)', '#bae6fd', { svgType: 'star' }],
+    ['paper', 'Papier (kupon / bilet)', '#f1f5f9', { svgType: 'tag' }],
+    ['book', 'Książka', '#b45309', { svgType: 'book' }],
+    ['writable_book', 'Książka z piórem', '#b45309', { svgType: 'book' }],
+    ['written_book', 'Zapisana książka', '#7c3aed', { svgType: 'book' }],
+    ['enchanted_book', 'Zaklęta książka', '#c084fc', { svgType: 'book' }],
+    ['map', 'Pusta mapa', '#e7d59b', { svgType: 'tag' }],
+    ['stick', 'Patyk', '#a16207', { svgType: 'rod' }],
+    ['blaze_rod', 'Płomienna różdżka', '#f97316', { svgType: 'rod' }],
     ['blaze_powder', 'Płomienny proszek', '#fb923c'],
-    ['breeze_rod', 'Różdżka wichru (1.21+)', '#93c5fd'],
-    ['heavy_core', 'Ciężki rdzeń (1.21+)', '#64748b'],
-    ['trial_key', 'Klucz próby (1.21+)', '#d97706'],
-    ['ominous_trial_key', 'Złowieszczy klucz (1.21+)', '#0d9488'],
-    ['coal', 'Węgiel', '#27272a'],
-    ['charcoal', 'Węgiel drzewny', '#3f3f46'],
+    ['breeze_rod', 'Różdżka wichru (1.21+)', '#93c5fd', { svgType: 'rod' }],
+    ['heavy_core', 'Ciężki rdzeń (1.21+)', '#64748b', { svgType: 'block' }],
+    ['trial_key', 'Klucz próby (1.21+)', '#d97706', { svgType: 'key' }],
+    ['ominous_trial_key', 'Złowieszczy klucz (1.21+)', '#0d9488', { svgType: 'key' }],
+    ['coal', 'Węgiel', '#52525b', { svgType: 'gem' }],
+    ['charcoal', 'Węgiel drzewny', '#52525b'],
     ['raw_iron', 'Surowe żelazo', '#c4a484'],
-    ['iron_ingot', 'Sztabka żelaza', '#e4e4e7'],
+    ['iron_ingot', 'Sztabka żelaza', '#e4e4e7', { svgType: 'ingot' }],
     ['iron_nugget', 'Bryłka żelaza', '#d4d4d8'],
     ['raw_copper', 'Surowa miedź', '#d97757'],
-    ['copper_ingot', 'Sztabka miedzi', '#d97757'],
+    ['copper_ingot', 'Sztabka miedzi', '#d97757', { svgType: 'ingot' }],
     ['raw_gold', 'Surowe złoto', '#eab308'],
-    ['gold_ingot', 'Sztabka złota', '#facc15'],
+    ['gold_ingot', 'Sztabka złota', '#facc15', { svgType: 'ingot' }],
     ['gold_nugget', 'Bryłka złota', '#fde047'],
-    ['diamond', 'Diament', '#38bdf8'],
-    ['emerald', 'Szmaragd', '#10b981'],
-    ['lapis_lazuli', 'Lazuryt', '#2563eb'],
-    ['quartz', 'Kwarc Netheru', '#f1f5f9'],
-    ['amethyst_shard', 'Odłamek ametystu', '#a855f7'],
+    ['diamond', 'Diament', '#38bdf8', { svgType: 'gem' }],
+    ['emerald', 'Szmaragd', '#10b981', { svgType: 'gem' }],
+    ['lapis_lazuli', 'Lazuryt', '#2563eb', { svgType: 'gem' }],
+    ['quartz', 'Kwarc Netheru', '#f1f5f9', { svgType: 'gem' }],
+    ['amethyst_shard', 'Odłamek ametystu', '#a855f7', { svgType: 'gem' }],
     ['netherite_scrap', 'Odłamek netherytu', '#6b4c43'],
-    ['netherite_ingot', 'Sztabka netherytu', '#574d56'],
-    ['netherite_upgrade_smithing_template', 'Szablon ulepszenia netherytu', '#574d56'],
-    ['flint', 'Krzemień', '#52525b'],
+    ['netherite_ingot', 'Sztabka netherytu', '#716570', { svgType: 'ingot' }],
+    ['netherite_upgrade_smithing_template', 'Szablon ulepszenia netherytu', '#716570', { svgType: 'tag' }],
+    ['flint', 'Krzemień', '#64748b'],
     ['feather', 'Pióro', '#f1f5f9'],
     ['leather', 'Skóra', '#92400e'],
     ['string', 'Nić', '#e2e8f0'],
@@ -627,16 +627,16 @@
     ['phantom_membrane', 'Błona fantoma', '#cbd5e1'],
     ['shulker_shell', 'Skorupa shulkera', '#a855f7'],
     ['nautilus_shell', 'Muszla łodzika', '#e2e8f0'],
-    ['heart_of_the_sea', 'Serce morza', '#38bdf8'],
+    ['heart_of_the_sea', 'Serce morza', '#38bdf8', { svgType: 'gem' }],
     ['bone', 'Kość', '#e2e8f0'],
     ['bone_meal', 'Mączka kostna', '#f8fafc'],
     ['glowstone_dust', 'Pył jasnogłazu', '#facc15'],
     ['nether_wart', 'Netherowa brodawka', '#991b1b'],
-    ['arrow', 'Strzała', '#cbd5e1'],
-    ['spectral_arrow', 'Widmowa strzała', '#facc15'],
-    ['tipped_arrow', 'Strzała z efektem', '#c084fc'],
+    ['arrow', 'Strzała', '#cbd5e1', { svgType: 'bow' }],
+    ['spectral_arrow', 'Widmowa strzała', '#facc15', { svgType: 'bow' }],
+    ['tipped_arrow', 'Strzała z efektem', '#c084fc', { svgType: 'bow' }],
     ['snowball', 'Śnieżka', '#f8fafc'],
-    ['egg', 'Jajko', '#fef3c7'],
+    ['egg', 'Jajko', '#fef3c7', { svgType: 'egg' }],
     ['wheat', 'Pszenica', '#ca8a04'],
     ['wheat_seeds', 'Nasiona pszenicy', '#84cc16'],
     ['oak_boat', 'Dębowa łódka', '#a16207'],
@@ -651,7 +651,7 @@
     ['painting', 'Obraz', '#a16207'],
     ['flower_pot', 'Doniczka', '#b4533c'],
     ['goat_horn', 'Kozi róg', '#d6d3d1'],
-    ['bundle', 'Sakwa (Bundle)', '#b45309'],
+    ['bundle', 'Sakwa (Bundle)', '#b45309', { svgType: 'chest' }],
     ['music_disc_pigstep', 'Płyta muzyczna Pigstep', '#f59e0b'],
     ['music_disc_otherside', 'Płyta muzyczna Otherside', '#2dd4bf'],
     ['music_disc_cat', 'Płyta muzyczna Cat', '#4ade80']
@@ -659,86 +659,208 @@
 
   // --- H. JEDZENIE I MIKSTURY ---
   [
-    ['enchanted_golden_apple', 'Zaklęte złote jabłko (Kox)', '#f59e0b'],
-    ['golden_apple', 'Złote jabłko (Refil)', '#facc15'],
-    ['golden_carrot', 'Złota marchewka', '#fbbf24'],
-    ['cooked_beef', 'Befsztyk (Stek)', '#b45309'],
-    ['cooked_porkchop', 'Pieczony schab', '#d97706'],
-    ['cooked_chicken', 'Pieczony kurczak', '#ca8a04'],
-    ['cooked_mutton', 'Pieczona baranina', '#b45309'],
-    ['cooked_cod', 'Pieczony dorsz', '#d6d3d1'],
-    ['cooked_salmon', 'Pieczony łosoś', '#fb7185'],
-    ['bread', 'Chleb', '#ca8a04'],
-    ['baked_potato', 'Pieczony ziemniak', '#d97706'],
-    ['apple', 'Jabłko', '#ef4444'],
-    ['melon_slice', 'Kawałek arbuza', '#f43f5e'],
-    ['sweet_berries', 'Słodkie jagody', '#dc2626'],
-    ['glow_berries', 'Świecące jagody', '#f59e0b'],
-    ['carrot', 'Marchewka', '#f97316'],
-    ['potato', 'Ziemniak', '#ca8a04'],
-    ['cookie', 'Ciastko', '#a16207'],
-    ['cake', 'Ciasto', '#f43f5e'],
-    ['pumpkin_pie', 'Placek dyniowy', '#ea580c'],
-    ['mushroom_stew', 'Zupa grzybowa', '#b45309'],
-    ['suspicious_stew', 'Podejrzana potrawka', '#84cc16'],
-    ['honey_bottle', 'Butelka miodu', '#f59e0b'],
-    ['chorus_fruit', 'Owoc refrenusu', '#a855f7'],
-    ['rotten_flesh', 'Zgniłe mięso', '#854d0e'],
+    ['enchanted_golden_apple', 'Zaklęte złote jabłko (Kox)', '#f59e0b', 'food'],
+    ['golden_apple', 'Złote jabłko (Refil)', '#facc15', 'food'],
+    ['golden_carrot', 'Złota marchewka', '#fbbf24', 'food'],
+    ['cooked_beef', 'Befsztyk (Stek)', '#b45309', 'food'],
+    ['cooked_porkchop', 'Pieczony schab', '#d97706', 'food'],
+    ['cooked_chicken', 'Pieczony kurczak', '#ca8a04', 'food'],
+    ['cooked_mutton', 'Pieczona baranina', '#b45309', 'food'],
+    ['cooked_cod', 'Pieczony dorsz', '#d6d3d1', 'food'],
+    ['cooked_salmon', 'Pieczony łosoś', '#fb7185', 'food'],
+    ['bread', 'Chleb', '#ca8a04', 'food'],
+    ['baked_potato', 'Pieczony ziemniak', '#d97706', 'food'],
+    ['apple', 'Jabłko', '#ef4444', 'food'],
+    ['melon_slice', 'Kawałek arbuza', '#f43f5e', 'food'],
+    ['sweet_berries', 'Słodkie jagody', '#dc2626', 'food'],
+    ['glow_berries', 'Świecące jagody', '#f59e0b', 'food'],
+    ['carrot', 'Marchewka', '#f97316', 'food'],
+    ['potato', 'Ziemniak', '#ca8a04', 'food'],
+    ['cookie', 'Ciastko', '#a16207', 'food'],
+    ['cake', 'Ciasto', '#f43f5e', 'food'],
+    ['pumpkin_pie', 'Placek dyniowy', '#ea580c', 'food'],
+    ['mushroom_stew', 'Zupa grzybowa', '#b45309', 'food'],
+    ['suspicious_stew', 'Podejrzana potrawka', '#84cc16', 'food'],
+    ['honey_bottle', 'Butelka miodu', '#f59e0b', 'potion'],
+    ['chorus_fruit', 'Owoc refrenusu', '#a855f7', 'food'],
+    ['rotten_flesh', 'Zgniłe mięso', '#854d0e', 'food'],
     ['spider_eye', 'Oko pająka', '#991b1b'],
     ['pufferfish', 'Rozdymka', '#facc15'],
-    ['glass_bottle', 'Szklana butelka', '#bae6fd'],
-    ['potion', 'Mikstura', '#ec4899'],
-    ['splash_potion', 'Mikstura miotana', '#f472b6'],
-    ['lingering_potion', 'Mikstura trwała', '#c084fc'],
-    ['ominous_bottle', 'Złowieszcza butelka (1.21+)', '#0d9488'],
-    ['experience_bottle', 'Zaklęta butelka (EXP)', '#84cc16']
-  ].forEach((x) => addItem(x[0], x[1], 'food', 'all', x[2]));
+    ['glass_bottle', 'Szklana butelka', '#bae6fd', 'potion'],
+    ['potion', 'Mikstura', '#ec4899', 'potion'],
+    ['splash_potion', 'Mikstura miotana', '#f472b6', 'potion'],
+    ['lingering_potion', 'Mikstura trwała', '#c084fc', 'potion'],
+    ['ominous_bottle', 'Złowieszcza butelka (1.21+)', '#0d9488', 'potion'],
+    ['experience_bottle', 'Zaklęta butelka (EXP)', '#84cc16', 'potion']
+  ].forEach((x) => addItem(x[0], x[1], 'food', 'all', x[2], x[3] ? { svgType: x[3] } : null));
 
   // --- I. ADMIN, TECHNICZNE I JAJA PRZYZYWAJĄCE ---
   [
-    ['command_block', 'Blok poleceń (Command Block)', '#d97706'],
-    ['repeating_command_block', 'Powtarzający blok poleceń', '#7c3aed'],
-    ['chain_command_block', 'Łańcuchowy blok poleceń', '#059669'],
-    ['command_block_minecart', 'Wagonik z blokiem poleceń', '#d97706'],
-    ['barrier', 'Bariera (niewidzialny blok)', '#ef4444'],
-    ['light', 'Blok światła (1.17+)', '#fde047'],
-    ['debug_stick', 'Patyk debugowania', '#c084fc'],
-    ['structure_block', 'Blok struktur', '#6366f1'],
-    ['structure_void', 'Pustka struktur', '#38bdf8'],
-    ['jigsaw', 'Blok puzzli (Jigsaw)', '#8b5cf6'],
-    ['spawner', 'Spawner mobów', '#334155'],
-    ['trial_spawner', 'Spawner próby (1.21+)', '#0d9488'],
-    ['vault', 'Skarbiec (Vault 1.21+)', '#0284c7'],
-    ['end_portal_frame', 'Rama portalu Endu', '#0f766e'],
-    ['reinforced_deepslate', 'Wzmocniony łupek', '#334155'],
-    ['zombie_spawn_egg', 'Jajo przyzywające: Zombie', '#22c55e'],
-    ['skeleton_spawn_egg', 'Jajo przyzywające: Szkielet', '#cbd5e1'],
-    ['creeper_spawn_egg', 'Jajo przyzywające: Creeper', '#4ade80'],
-    ['spider_spawn_egg', 'Jajo przyzywające: Pająk', '#52525b'],
-    ['enderman_spawn_egg', 'Jajo przyzywające: Enderman', '#7c3aed'],
-    ['villager_spawn_egg', 'Jajo przyzywające: Osadnik', '#a16207'],
-    ['iron_golem_spawn_egg', 'Jajo przyzywające: Żelazny Golem', '#e4e4e7'],
-    ['pillager_spawn_egg', 'Jajo przyzywające: Rozbójnik', '#64748b'],
-    ['evoker_spawn_egg', 'Jajo przyzywające: Przywoływacz', '#475569'],
-    ['ravager_spawn_egg', 'Jajo przyzywające: Niszczyciel', '#52525b'],
-    ['warden_spawn_egg', 'Jajo przyzywające: Warden', '#0f766e'],
-    ['breeze_spawn_egg', 'Jajo przyzywające: Breeze (1.21+)', '#93c5fd'],
-    ['blaze_spawn_egg', 'Jajo przyzywające: Płomyk', '#f97316'],
-    ['ghast_spawn_egg', 'Jajo przyzywające: Ghast', '#f8fafc'],
-    ['piglin_spawn_egg', 'Jajo przyzywające: Piglin', '#f472b6'],
-    ['wither_skeleton_spawn_egg', 'Jajo przyzywające: Witherowy szkielet', '#27272a'],
-    ['shulker_spawn_egg', 'Jajo przyzywające: Shulker', '#a855f7'],
-    ['slime_spawn_egg', 'Jajo przyzywające: Szlam', '#4ade80'],
-    ['wolf_spawn_egg', 'Jajo przyzywające: Wilk', '#d6d3d1'],
-    ['cat_spawn_egg', 'Jajo przyzywające: Kot', '#f59e0b'],
-    ['horse_spawn_egg', 'Jajo przyzywające: Koń', '#92400e'],
-    ['cow_spawn_egg', 'Jajo przyzywające: Krowa', '#78350f'],
-    ['pig_spawn_egg', 'Jajo przyzywające: Świnia', '#f472b6'],
-    ['sheep_spawn_egg', 'Jajo przyzywające: Owca', '#f8fafc'],
-    ['chicken_spawn_egg', 'Jajo przyzywające: Kura', '#e2e8f0'],
-    ['axolotl_spawn_egg', 'Jajo przyzywające: Aksolotl', '#f472b6'],
-    ['allay_spawn_egg', 'Jajo przyzywające: Otuszek (Allay)', '#38bdf8']
-  ].forEach((x) => addItem(x[0], x[1], 'admin', 'all', x[2]));
+    ['command_block', 'Blok poleceń (Command Block)', '#d97706', 'cmdblock'],
+    ['repeating_command_block', 'Powtarzający blok poleceń', '#7c3aed', 'cmdblock'],
+    ['chain_command_block', 'Łańcuchowy blok poleceń', '#059669', 'cmdblock'],
+    ['command_block_minecart', 'Wagonik z blokiem poleceń', '#d97706', 'cmdblock'],
+    ['barrier', 'Bariera (niewidzialny blok)', '#ef4444', 'cmdblock'],
+    ['light', 'Blok światła (1.17+)', '#fde047', 'star'],
+    ['debug_stick', 'Patyk debugowania', '#c084fc', 'rod'],
+    ['structure_block', 'Blok struktur', '#6366f1', 'cmdblock'],
+    ['structure_void', 'Pustka struktur', '#38bdf8', 'cmdblock'],
+    ['jigsaw', 'Blok puzzli (Jigsaw)', '#8b5cf6', 'cmdblock'],
+    ['spawner', 'Spawner mobów', '#64748b', 'cmdblock'],
+    ['trial_spawner', 'Spawner próby (1.21+)', '#0d9488', 'cmdblock'],
+    ['vault', 'Skarbiec (Vault 1.21+)', '#0284c7', 'chest'],
+    ['end_portal_frame', 'Rama portalu Endu', '#0f766e', 'block'],
+    ['reinforced_deepslate', 'Wzmocniony łupek', '#475569', 'block'],
+    ['zombie_spawn_egg', 'Jajo przyzywające: Zombie', '#22c55e', 'egg'],
+    ['skeleton_spawn_egg', 'Jajo przyzywające: Szkielet', '#cbd5e1', 'egg'],
+    ['creeper_spawn_egg', 'Jajo przyzywające: Creeper', '#4ade80', 'egg'],
+    ['spider_spawn_egg', 'Jajo przyzywające: Pająk', '#52525b', 'egg'],
+    ['enderman_spawn_egg', 'Jajo przyzywające: Enderman', '#7c3aed', 'egg'],
+    ['villager_spawn_egg', 'Jajo przyzywające: Osadnik', '#a16207', 'egg'],
+    ['iron_golem_spawn_egg', 'Jajo przyzywające: Żelazny Golem', '#e4e4e7', 'egg'],
+    ['pillager_spawn_egg', 'Jajo przyzywające: Rozbójnik', '#64748b', 'egg'],
+    ['evoker_spawn_egg', 'Jajo przyzywające: Przywoływacz', '#475569', 'egg'],
+    ['ravager_spawn_egg', 'Jajo przyzywające: Niszczyciel', '#52525b', 'egg'],
+    ['warden_spawn_egg', 'Jajo przyzywające: Warden', '#0f766e', 'egg'],
+    ['breeze_spawn_egg', 'Jajo przyzywające: Breeze (1.21+)', '#93c5fd', 'egg'],
+    ['blaze_spawn_egg', 'Jajo przyzywające: Płomyk', '#f97316', 'egg'],
+    ['ghast_spawn_egg', 'Jajo przyzywające: Ghast', '#f8fafc', 'egg'],
+    ['piglin_spawn_egg', 'Jajo przyzywające: Piglin', '#f472b6', 'egg'],
+    ['wither_skeleton_spawn_egg', 'Jajo przyzywające: Witherowy szkielet', '#52525b', 'egg'],
+    ['shulker_spawn_egg', 'Jajo przyzywające: Shulker', '#a855f7', 'egg'],
+    ['slime_spawn_egg', 'Jajo przyzywające: Szlam', '#4ade80', 'egg'],
+    ['wolf_spawn_egg', 'Jajo przyzywające: Wilk', '#d6d3d1', 'egg'],
+    ['cat_spawn_egg', 'Jajo przyzywające: Kot', '#f59e0b', 'egg'],
+    ['horse_spawn_egg', 'Jajo przyzywające: Koń', '#92400e', 'egg'],
+    ['cow_spawn_egg', 'Jajo przyzywające: Krowa', '#854d0e', 'egg'],
+    ['pig_spawn_egg', 'Jajo przyzywające: Świnia', '#f472b6', 'egg'],
+    ['sheep_spawn_egg', 'Jajo przyzywające: Owca', '#f8fafc', 'egg'],
+    ['chicken_spawn_egg', 'Jajo przyzywające: Kura', '#e2e8f0', 'egg'],
+    ['axolotl_spawn_egg', 'Jajo przyzywające: Aksolotl', '#f472b6', 'egg'],
+    ['allay_spawn_egg', 'Jajo przyzywające: Otuszek (Allay)', '#38bdf8', 'egg']
+  ].forEach((x) => addItem(x[0], x[1], 'admin', 'all', x[2], { svgType: x[3] }));
+
+  /* ------------------------------------------------------------------------
+     4B. CZYSTE IKONKI SVG DLA NAJWAŻNIEJSZYCH PRZEDMIOTÓW I BLOKÓW
+     ------------------------------------------------------------------------ */
+  const SVG_PATHS = {
+    sword:
+      '<path d="M19 3l2 2-9.5 9.5-2-2L19 3z" fill="currentColor" opacity="0.95"/>' +
+      '<path d="M19 3l2 2-9.5 9.5-2-2L19 3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>' +
+      '<path d="M7 11l6 6M5 19l4-4M4 20l2-2" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>',
+    axe:
+      '<path d="M14 4c3 0 6 2 6 5.5 0 2-1.5 3.5-3.5 3.5H13V4h1z" fill="currentColor" opacity="0.92"/>' +
+      '<path d="M13 5L5 20" stroke="#c08446" stroke-width="2.2" stroke-linecap="round"/>',
+    pickaxe:
+      '<path d="M5 7c4-3.5 10-3.5 14 0l-2 2.5c-2.8-2-7.2-2-10 0L5 7z" fill="currentColor" opacity="0.95"/>' +
+      '<path d="M12 7v13" stroke="#c08446" stroke-width="2.2" stroke-linecap="round"/>',
+    shovel:
+      '<path d="M14.5 3.5l6 6-3 3a3.5 3.5 0 0 1-5 0l-1-1a3.5 3.5 0 0 1 0-5l3-3z" fill="currentColor" opacity="0.92"/>' +
+      '<path d="M12 12l-7.5 7.5" stroke="#c08446" stroke-width="2.2" stroke-linecap="round"/>',
+    hoe:
+      '<path d="M13 5h7v3.5h-4.5L13 10V5z" fill="currentColor" opacity="0.95"/>' +
+      '<path d="M13 6L6 20" stroke="#c08446" stroke-width="2.2" stroke-linecap="round"/>',
+    bow:
+      '<path d="M6 19C5 11 11 5 19 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M6 19L19 6" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="2 1"/>' +
+      '<path d="M8 8l8 8m0-5v5h-5" fill="none" stroke="#f8fafc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+    crossbow:
+      '<path d="M4 11c4-5 12-5 16 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M4 11l8 3 8-3" fill="none" stroke="#e2e8f0" stroke-width="1.3"/>' +
+      '<path d="M12 5v15" stroke="#c08446" stroke-width="2.2" stroke-linecap="round"/>',
+    trident:
+      '<path d="M12 4v16M7 5v4a5 5 0 0 0 10 0V5M7 5l-1 2M17 5l1 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    mace:
+      '<rect x="11" y="3" width="9" height="8" rx="1.5" fill="currentColor" opacity="0.95"/>' +
+      '<path d="M13 11l-7.5 8.5" stroke="#c08446" stroke-width="2.4" stroke-linecap="round"/>',
+    shield:
+      '<path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6l7-3z" fill="currentColor" opacity="0.28" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M12 4v15" stroke="currentColor" stroke-width="1.4" opacity="0.7"/>',
+    helmet:
+      '<path d="M5 13a7 7 0 0 1 14 0v5h-4v-3H9v3H5v-5z" fill="currentColor" opacity="0.9"/>',
+    chestplate:
+      '<path d="M7 4l3 2h4l3-2 3 3-2 4h-2v9H8v-9H6L4 7l3-3z" fill="currentColor" opacity="0.9"/>',
+    leggings:
+      '<path d="M6 4h12v16h-4.5v-8h-3v8H6V4z" fill="currentColor" opacity="0.9"/>',
+    boots:
+      '<path d="M5 6h4v8h2v4H4v-3h1V6zm10 0h4v9h1v3h-7v-4h2V6z" fill="currentColor" opacity="0.9"/>',
+    elytra:
+      '<path d="M11 6C7 6 4 10 4 17l5 2 2-7V6zm2 0c4 0 7 4 7 11l-5 2-2-7V6z" fill="currentColor" opacity="0.88"/>',
+    block:
+      '<polygon points="12,3 20,7.5 12,12 4,7.5" fill="currentColor" opacity="0.98"/>' +
+      '<polygon points="4,7.5 12,12 12,21 4,16.5" fill="currentColor" opacity="0.68"/>' +
+      '<polygon points="20,7.5 12,12 12,21 20,16.5" fill="currentColor" opacity="0.45"/>' +
+      '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>',
+    redstone:
+      '<circle cx="12" cy="12" r="4" fill="currentColor"/>' +
+      '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    chest:
+      '<rect x="4" y="6" width="16" height="13" rx="2" fill="currentColor" opacity="0.85"/>' +
+      '<path d="M4 11h16" stroke="rgba(0,0,0,0.55)" stroke-width="1.6"/>' +
+      '<rect x="10.5" y="9.5" width="3" height="3.5" rx="0.6" fill="#f8fafc"/>',
+    book:
+      '<path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z" fill="currentColor" opacity="0.88"/>' +
+      '<path d="M7 16h11v4H7a2 2 0 0 1 0-4z" fill="#f1ede6"/>',
+    food:
+      '<path d="M12 7c2.8-1 6 1 6 5.5 0 4.5-3 7.5-6 7.5s-6-3-6-7.5C6 8 9.2 6 12 7z" fill="currentColor" opacity="0.92"/>' +
+      '<path d="M12 7c0-2 1.5-3.5 3-4" fill="none" stroke="#84cc16" stroke-width="2" stroke-linecap="round"/>',
+    potion:
+      '<path d="M9 3h6v2h-1v3.2l4.2 5.8A3 3 0 0 1 15.8 19H8.2a3 3 0 0 1-2.4-5L10 8.2V5H9V3z" fill="currentColor" opacity="0.88" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>',
+    gem:
+      '<polygon points="12,3 20,10 12,21 4,10" fill="currentColor" opacity="0.92" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>',
+    ingot:
+      '<polygon points="6,10 15,6 19,9 10,13" fill="currentColor" opacity="0.98"/>' +
+      '<polygon points="4,14 6,10 10,13 8,17" fill="currentColor" opacity="0.72"/>' +
+      '<polygon points="10,13 19,9 20,13 8,17" fill="currentColor" opacity="0.52"/>',
+    egg:
+      '<path d="M12 3c-3.8 0-6.5 5.5-6.5 10.2C5.5 17.5 8.3 20.5 12 20.5s6.5-3 6.5-7.3C18.5 8.5 15.8 3 12 3z" fill="currentColor" opacity="0.88"/>' +
+      '<circle cx="10" cy="11" r="1.4" fill="rgba(0,0,0,0.35)"/><circle cx="14" cy="14" r="1.8" fill="rgba(0,0,0,0.3)"/>',
+    head:
+      '<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" opacity="0.9"/>' +
+      '<rect x="8" y="10" width="2.5" height="2" fill="#0f172a"/><rect x="13.5" y="10" width="2.5" height="2" fill="#0f172a"/>' +
+      '<rect x="10" y="14" width="4" height="1.8" fill="#0f172a" opacity="0.7"/>',
+    cmdblock:
+      '<rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor" opacity="0.85" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>' +
+      '<rect x="8.5" y="8.5" width="7" height="7" rx="1" fill="#0f172a" opacity="0.7"/>' +
+      '<circle cx="12" cy="12" r="1.6" fill="#38bdf8"/>',
+    rod:
+      '<path d="M5 19L19 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+    star:
+      '<polygon points="12,3 14.7,8.7 21,9.5 16.3,13.9 17.5,20 12,17 6.5,20 7.7,13.9 3,9.5 9.3,8.7" fill="currentColor" opacity="0.94"/>',
+    key:
+      '<circle cx="8.5" cy="9.5" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/>' +
+      '<path d="M11.5 12.5L19 20M16 17l2.5-2.5M14 15l2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    fire:
+      '<path d="M12 3c2 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4.5 2.5-6 0 2 1 3 2 3-0.5-2.5 0-5 0.5-7z" fill="currentColor" opacity="0.94"/>',
+    compass:
+      '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/>' +
+      '<polygon points="12,6.5 14,12 12,17.5 10,12" fill="currentColor"/>',
+    bucket:
+      '<path d="M6 7h12l-1.5 12h-9L6 7z" fill="currentColor" opacity="0.85"/>' +
+      '<path d="M8 7a4 4 0 0 1 8 0" fill="none" stroke="#cbd5e1" stroke-width="1.8"/>',
+    shears:
+      '<circle cx="7.5" cy="16.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>' +
+      '<circle cx="16.5" cy="16.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>' +
+      '<path d="M9.5 14.5L17 5M14.5 14.5L7 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    tag:
+      '<path d="M4 11V5h6l9.5 9.5-6 6L4 11z" fill="currentColor" opacity="0.88"/>' +
+      '<circle cx="8" cy="8.5" r="1.4" fill="#0f172a"/>',
+    tool:
+      '<path d="M14.5 6.5a4 4 0 0 0 3 3l-9.5 9.5-3-3 9.5-9.5z" fill="currentColor" opacity="0.88"/>'
+  };
+
+  function getItemIconSvg(itemOrId, size) {
+    const px = size || 20;
+    const item = typeof itemOrId === 'string' ? getItem(itemOrId) : itemOrId;
+    const type = item && item.svgType ? item.svgType : null;
+    const color = item && item.tint ? item.tint : '#94a3b8';
+
+    if (!type || !SVG_PATHS[type]) {
+      // Dla mniej popularnych przedmiotów bez osobnej ikonki — czysty, dyskretny znacznik koloru
+      return `<span class="mc-item-dot-fallback" style="background:${color};"></span>`;
+    }
+    return `<svg class="mc-item-svg" width="${px}" height="${px}" viewBox="0 0 24 24" aria-hidden="true" style="color:${color};">${SVG_PATHS[type]}</svg>`;
+  }
 
   /* ------------------------------------------------------------------------
      5. PEŁNA LISTA ZAKLĘĆ (42 oficjalne — z ID pod 1.12.2 i EssentialsX)
@@ -828,13 +950,13 @@
      7. FLAGI UKRYWANIA TOOLTIPU, TABLICZKI, KOMPONENTY TEKSTU
      ------------------------------------------------------------------------ */
   const HIDE_FLAGS = [
-    { id: 'enchantments', label: 'Ukryj zaklęcia',          bit: 1,  component: 'minecraft:enchantments' },
-    { id: 'attributes',   label: 'Ukryj atrybuty',          bit: 2,  component: 'minecraft:attribute_modifiers' },
-    { id: 'unbreakable',  label: 'Ukryj „Niezniszczalny”',  bit: 4,  component: 'minecraft:unbreakable' },
-    { id: 'can_destroy',  label: 'Ukryj „Może zniszczyć”',  bit: 8,  component: 'minecraft:can_break' },
-    { id: 'can_place',    label: 'Ukryj „Może położyć”',    bit: 16, component: 'minecraft:can_place_on' },
-    { id: 'additional',   label: 'Ukryj dodatkowe opisy',   bit: 32, component: 'minecraft:potion_contents' },
-    { id: 'dyed',         label: 'Ukryj kolor barwnika',    bit: 64, component: 'minecraft:dyed_color' }
+    { id: 'enchantments', label: 'Ukryj zaklęcia',          bit: 1,  component: 'minecraft:enchantments',        tip: 'Nie pokazuje listy zaklęć w opisie przedmiotu (efekt nadal działa).' },
+    { id: 'attributes',   label: 'Ukryj atrybuty',          bit: 2,  component: 'minecraft:attribute_modifiers', tip: 'Ukrywa niebieskie napisy typu +7 Obrażeń w dymku.' },
+    { id: 'unbreakable',  label: 'Ukryj „Niezniszczalny”',  bit: 4,  component: 'minecraft:unbreakable',         tip: 'Ukrywa napis Niezniszczalny (przedmiot nadal się nie niszczy).' },
+    { id: 'can_destroy',  label: 'Ukryj „Może zniszczyć”',  bit: 8,  component: 'minecraft:can_break',           tip: 'Ukrywa listę bloków możliwych do zniszczenia w trybie Adventure.' },
+    { id: 'can_place',    label: 'Ukryj „Może położyć”',    bit: 16, component: 'minecraft:can_place_on',        tip: 'Ukrywa listę bloków, na których można położyć przedmiot.' },
+    { id: 'additional',   label: 'Ukryj dodatkowe opisy',   bit: 32, component: 'minecraft:potion_contents',     tip: 'Ukrywa efekty mikstur, fajerwerków i wzory sztandarów.' },
+    { id: 'dyed',         label: 'Ukryj kolor barwnika',    bit: 64, component: 'minecraft:dyed_color',          tip: 'Ukrywa etykietę koloru na skórzanej zbroi.' }
   ];
 
   const SIGN_WOODS = [
@@ -1005,6 +1127,7 @@
     formatIdToEnglish,
     getItemDisplayName,
     getCategoryLabel,
+    getItemIconSvg,
     getVersion,
     getServerMode,
     getItem,
